@@ -35,6 +35,7 @@ const DEFAULT_SOURCES = [
 
 const CACHE_SECONDS = 5 * 60;
 const STALE_SECONDS = 60 * 60;
+const CONTENT_SCHEMA_VERSION = "20261208-item-updated-at";
 const YUQUE_API_BASE = "https://www.yuque.com/api/v2/repos";
 const YUQUE_TABLE_API_BASE = "https://www.yuque.com/api/modules/table/doc";
 const TABLE_RECORD_LIMIT = 5000;
@@ -161,7 +162,7 @@ export async function onRequest({ request, env, waitUntil }) {
   if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, "no-store");
 
   const edgeCache = globalThis.caches?.default;
-  const cacheKey = new Request(new URL("/api/content?schema=20261102-media-cache", request.url).toString());
+  const cacheKey = new Request(new URL(`/api/content?schema=${CONTENT_SCHEMA_VERSION}`, request.url).toString());
   if (edgeCache) {
     const cachedResponse = await edgeCache.match(cacheKey);
     if (cachedResponse) return cachedResponse;
@@ -539,6 +540,7 @@ function normalizeYuqueTableRecord(record, context) {
     url: link,
     dateAdded: dateOnly(record.created_at || data.createdAt || context.doc.updated_at || context.doc.created_at),
     createdAt: record.created_at || data.createdAt || "",
+    updatedAt: record.updated_at || record.updatedAt || field("updatedAt") || readItemUpdatedAt(data),
     details: buildDetailRows(sourceText, type),
     materials: normalizeTableMaterials(field("cover"), field("video")),
     mediaStatus: blockedVideoAsset && !video ? "pending-media" : "",
@@ -641,6 +643,7 @@ function normalizeJsonItem(item, source, doc, reference, index = 0) {
     url,
     dateAdded: dateOnly(pick(item, ["dateAdded", "createdAt", "添加日期", "上传时间"]) || doc.updated_at || doc.created_at),
     createdAt: pick(item, ["createdAt", "uploadedAt", "上传时间"]) || "",
+    updatedAt: readItemUpdatedAt(item),
     details: normalizeDetailsValue(item.details || item.detailRows || item.详情字段, item, sourceText, type),
     materials,
     size: pick(item, ["size", "ratio", "卡片比例", "尺寸"]) || "",
@@ -680,6 +683,7 @@ function normalizeBlockItem(block, context) {
     url: fields.url || context.reference,
     dateAdded: fields.dateAdded || dateOnly(context.docUpdatedAt || new Date().toISOString()),
     createdAt: fields.createdAt || "",
+    updatedAt: fields.updatedAt || "",
     details: fields.details.length ? fields.details : buildDetailRows(fields.source, fields.type, fields.extraDetails),
     materials,
     size: fields.size || inferSize(firstImage, firstVideo, fields.section || context.source.section),
@@ -815,6 +819,10 @@ function normalizeKey(key) {
     details: "details",
     createdat: "createdAt",
     uploadedat: "createdAt",
+    updatedat: "updatedAt",
+    updated_at: "updatedAt",
+    modifiedat: "updatedAt",
+    modified_at: "updatedAt",
     dateadded: "dateAdded",
     size: "size",
     ratio: "size",
@@ -853,6 +861,11 @@ function normalizeKey(key) {
     添加日期: "dateAdded",
     收录时间: "dateAdded",
     上传时间: "createdAt",
+    更新时间: "updatedAt",
+    更新日期: "updatedAt",
+    最后更新时间: "updatedAt",
+    修改时间: "updatedAt",
+    最后修改时间: "updatedAt",
     尺寸: "size",
     卡片比例: "size",
     布局: "layout",
@@ -911,6 +924,17 @@ function readTableField(data, fieldId) {
   const cell = data?.[fieldId];
   if (cell && typeof cell === "object" && "value" in cell) return cell.value;
   return cell || "";
+}
+
+function readItemUpdatedAt(item) {
+  // Only item/row metadata is eligible; a document edit must not renew every card.
+  for (const key of ["updatedAt", "updated_at", "modifiedAt", "modified_at", "更新时间", "更新日期", "最后更新时间", "修改时间", "最后修改时间"]) {
+    const value = readTableField(item, key);
+    if ((typeof value === "string" && value.trim()) || (typeof value === "number" && Number.isFinite(value))) {
+      return value;
+    }
+  }
+  return "";
 }
 
 function findTableString(data, predicate) {

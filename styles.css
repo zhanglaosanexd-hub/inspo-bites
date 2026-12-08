@@ -1350,6 +1350,13 @@ h1 {
   backdrop-filter: blur(8px);
 }
 
+.app-recap-card .new-badge {
+  top: auto;
+  left: auto;
+  right: 12px;
+  bottom: 12px;
+}
+
 .tag {
   display: inline-flex;
   align-items: center;

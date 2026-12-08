@@ -13,6 +13,7 @@ import importlib.util
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
@@ -60,6 +61,7 @@ def main():
     year = str(manifest["year"])
     source_year = args.source_year.resolve()
     index = archive.read_assignment(ROOT / "data/app-recap-index.js")
+    previous_items = {item["id"]: item for item in index["items"]}
     report_path = ROOT / "data/app-recap-details/import-report.json"
     report = json.loads(report_path.read_text())
     imported, mappings, tasks, seen_products = [], [], [], set()
@@ -114,18 +116,34 @@ def main():
             material.update({key: asset[key] for key in ("file", "width", "height", "preview")})
         name, category = product["product"], product["category"]
         detail_path = ROOT / "data/app-recap-details" / f"{item_id}.json"
+        previous = previous_items.get(item_id)
+        previous_detail = json.loads(detail_path.read_text()) if detail_path.exists() else {}
         detail = {"id": item_id, "productName": name, "appYear": year, "materials": materials}
         save_json(detail_path, detail)
-        new_items.append({"id": item_id, "section": "app-recap", "layout": "app-recap",
+        published_at = product.get("publishedAt", manifest["publishedAt"])
+        item = {"id": item_id, "section": "app-recap", "layout": "app-recap",
                           "title": name, "productName": name, "appYear": year, "type": category,
                           "tags": [category, year], "author": name, "source": "本地年度报告素材",
-                          "url": "", "dateAdded": manifest["publishedAt"][:10], "createdAt": manifest["publishedAt"],
+                          "url": "", "dateAdded": previous.get("dateAdded", published_at[:10]) if previous else published_at[:10],
+                          "createdAt": previous.get("createdAt", published_at) if previous else published_at,
                           "description": f"{len(materials)} 张 {year} 年度回顾截图",
                           "cover": cover["file"], "coverWidth": cover["width"], "coverHeight": cover["height"],
                           "preview": cover["preview"], "imageCount": len(materials), "appIcon": product["icon"],
                           "materialsUrl": archive.local_url(detail_path),
                           "details": [{"label":"年份","value":year},{"label":"产品","value":name},{"label":"类别","value":category}],
-                          "size": "portrait"})
+                          "size": "portrait"}
+        if previous:
+            # Previews/cache rebuilds are technical changes, not editorial updates.
+            changed = any(previous.get(field) != item.get(field)
+                          for field in ("title", "type", "cover", "appIcon", "imageCount"))
+            changed = changed or [m["file"] for m in previous_detail.get("materials", [])] != [m["file"] for m in materials]
+            if changed:
+                item["updatedAt"] = product.get("updatedAt") or datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+            elif previous.get("updatedAt"):
+                item["updatedAt"] = previous["updatedAt"]
+        elif product.get("updatedAt"):
+            item["updatedAt"] = product["updatedAt"]
+        new_items.append(item)
     replaced = {item["id"] for item in new_items}
     index["items"] = new_items + [item for item in index["items"] if item["id"] not in replaced]
     index["items"].sort(key=lambda item: -int(item["appYear"]))

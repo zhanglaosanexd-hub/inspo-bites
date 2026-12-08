@@ -63,6 +63,11 @@ In production, `/admin/` falls back to Decap CMS and writes changes back to the 
 ## App Recap media
 
 The 2022–2026 archive uses a lightweight `data/app-recap-index.js` catalog.
+Cards in all sections show `new` for 48 hours after the latest valid creation or
+item-level update time. Labels expire automatically without reloading media.
+Yuque document timestamps do not mark every record as updated. Incremental archive
+imports preserve creation dates and update timestamps only for editorial changes;
+regenerating thumbnails or caches does not restart the badge window.
 Each card identifies its product and report year; year groups are displayed
 newest first. Screenshot metadata lives in `data/app-recap-details/<id>.json`
 and is fetched only when that product is opened. The gallery loads small WebP

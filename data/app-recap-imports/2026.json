@@ -1,12 +1,13 @@
 {
   "year": 2026,
-  "version": "20261208-recap-loading-v2",
+  "version": "20261208-youtube-new48",
   "publishedAt": "2026-12-08T00:00:00.000Z",
   "products": [
     {"folder":"01 Bonjour","product":"Bonjour","category":"效率","cover":"0.png","expectedImages":16,"icon":"./assets/app-recap-icons/2026/bonjour.webp"},
     {"folder":"02 Duolinguo","product":"多邻国","category":"教育","cover":"01-年度封面.png","expectedImages":10,"icon":"./assets/app-recap-icons/2026/duolingo.webp"},
     {"folder":"03 Spotify","product":"Spotify","category":"音乐","cover":"02-开场标志.png","expectedImages":66,"icon":"./assets/app-recap-icons/2026/spotify.webp"},
     {"folder":"04 Apple Podcasts","product":"Apple Podcasts","category":"娱乐","cover":"IMG_4917.PNG","expectedImages":8,"icon":"./assets/app-recap-icons/2026/apple-podcasts.webp"},
-    {"folder":"05 Apple Music","product":"Apple Music","category":"音乐","cover":"02-欢迎来到音乐回忆.png","expectedImages":13,"icon":"./assets/app-recap-icons/2026/apple-music.webp"}
+    {"folder":"05 Apple Music","product":"Apple Music","category":"音乐","cover":"02-欢迎来到音乐回忆.png","expectedImages":13,"icon":"./assets/app-recap-icons/2026/apple-music.webp"},
+    {"folder":"06 YouTube","product":"YouTube","category":"娱乐","cover":"01-年度回顾开场.png","expectedImages":20,"icon":"./assets/app-recap-icons/2026/youtube.webp","publishedAt":"2026-12-08T09:44:02.000Z"}
   ]
 }

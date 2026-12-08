@@ -1,0 +1,22 @@
+{
+  "product": "YouTube",
+  "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6c/4b/03/6c4b03a5-e5ed-bc74-e71f-e9f2bb3ec97b/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg",
+  "sourceUrl": "https://apps.apple.com/us/app/youtube/id544007664?uo=4",
+  "sourceKind": "Apple App Store official catalog",
+  "catalogUrl": "https://itunes.apple.com/lookup?id=544007664&country=us",
+  "storeName": "YouTube",
+  "developer": "Google LLC",
+  "artistName": "Google",
+  "bundleId": "com.google.ios.youtube",
+  "trackId": 544007664,
+  "version": "21.49.5",
+  "currentVersionReleaseDate": "2026-12-06T19:22:54Z",
+  "verifiedAt": "2026-12-08",
+  "originalWidth": 512,
+  "originalHeight": 512,
+  "file": "./assets/app-recap-icons/2026/youtube.webp",
+  "width": 128,
+  "height": 128,
+  "bytes": 1238,
+  "sha256": "e1e8b6d8284e891d7be7c3921e44a49c5890f55571246c5b72597b470b88a3c3"
+}

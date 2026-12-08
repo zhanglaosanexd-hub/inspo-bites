@@ -20,6 +20,7 @@ let sections = {};
 let sectionList = [];
 let resizeFrame = 0;
 let visibleItems = [];
+let newBadgeRefreshTimer = 0;
 let detailItems = [];
 let detailReturnFocus = null;
 let activeDetailIndex = 0;
@@ -123,7 +124,7 @@ const FILTER_LABELS = {
 };
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
-const NEW_WINDOW_MS = 36 * 60 * 60 * 1000;
+const NEW_WINDOW_MS = 48 * HOUR_MS;
 const GALLERY_GAP = 14;
 const GALLERY_DEFAULT_COLUMNS = 4;
 const GALLERY_MIN_CARD_WIDTH = 260;
@@ -140,7 +141,7 @@ const SINGLE_CARD_MAX_WIDTH = 430;
 const DETAIL_PREVIEW_MAX_WIDTH = 1060;
 const DETAIL_PREVIEW_VERTICAL_GUTTER = 112;
 const DETAIL_EXIT_MS = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 360;
-const DATA_VERSION = "20261102-media-cache";
+const DATA_VERSION = "20261208-youtube-new48";
 const REMOTE_CONTENT_TIMEOUT_MS = 15 * 1000;
 const REMOTE_CONTENT_CACHE_KEY = `inspo-remote-content:${DATA_VERSION}`;
 const REMOTE_CONTENT_CACHE_MAX_AGE_MS = 60 * 1000;
@@ -353,6 +354,7 @@ function getCollectionFingerprint() {
         item.cover,
         item.video,
         item.createdAt,
+        item.updatedAt,
         item.dateAdded,
       ].join(":"),
     )
@@ -413,6 +415,7 @@ function mergeItem(previous, incoming) {
     source: incoming.source || previous.source,
     dateAdded: incoming.dateAdded || previous.dateAdded,
     createdAt: incoming.createdAt || previous.createdAt,
+    updatedAt: getLatestUpdateAt({ updatedAt: incoming.updatedAt, createdAt: previous.updatedAt })?.toISOString() || "",
     reference: incoming.reference || previous.reference,
     mediaAspectRatio: incoming.mediaAspectRatio || previous.mediaAspectRatio,
   };
@@ -607,6 +610,9 @@ function switchSection(sectionId, { updateUrl = true } = {}) {
 }
 
 function bindEvents() {
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshNewBadges();
+  });
   document.addEventListener("visibilitychange", refreshMediaPlayback);
   document.addEventListener("pointerdown", refreshMediaPlayback, { passive: true });
   yearFilterStrip.addEventListener("click", (event) => {
@@ -1036,6 +1042,7 @@ function renderGallery() {
   if (state.section === "app-recap") bindAppRecapGalleryImages();
   else bindGalleryImageLoading();
   emptyState.hidden = filtered.length > 0;
+  scheduleNewBadgeExpiry();
 }
 
 function getDisplayItemCount(filtered) {
@@ -1078,6 +1085,9 @@ function getVisibleItems() {
     }
     if (state.sort === "title") return a.title.localeCompare(b.title);
     if (state.sort === "source") return a.source.localeCompare(b.source);
+    if (state.section === "app-recap") {
+      return (getLatestUpdateAt(b)?.getTime() || 0) - (getLatestUpdateAt(a)?.getTime() || 0);
+    }
     return new Date(b.dateAdded) - new Date(a.dateAdded);
   });
 }
@@ -1104,7 +1114,7 @@ function createCard(item, priorityIndex = 0) {
   const media = createMediaMarkup(item, { eager: shouldEagerLoadCard(priorityIndex), preview: true });
   const itemUrl = escapeHtml(item.url || "");
   const itemTitle = escapeHtml(item.title || "未命名内容");
-  const newBadge = isNewItem(item) ? `<span class="new-badge" aria-label="新内容">新</span>` : "";
+  const newBadge = createNewBadge(item);
   const aspectStyle = getCardAspectStyle(item);
   const externalAction = item.url
     ? `
@@ -1156,6 +1166,7 @@ function createAppRecapCard(item, priorityIndex = 0) {
         </button>
         <span class="app-recap-type">${category}</span>
         <span class="app-recap-count">${count}张</span>
+        ${createNewBadge(item)}
         ${
           icon
             ? `<span class="app-recap-icon"><img ${isEager ? "src" : "data-recap-gallery-src"}="${icon}" alt="" loading="eager" referrerpolicy="no-referrer" /></span>`
@@ -2343,7 +2354,7 @@ function createMotionCover(item) {
 function getRecentDate(sourceItems) {
   if (!sourceItems.length) return null;
   return sourceItems
-    .map(getCreatedAt)
+    .map(getLatestUpdateAt)
     .filter(Boolean)
     .sort((a, b) => b - a)[0];
 }
@@ -2359,10 +2370,42 @@ function formatUpdatedText(date) {
 }
 
 function isNewItem(item) {
-  const createdAt = getCreatedAt(item);
-  if (!createdAt) return false;
-  const age = Date.now() - createdAt.getTime();
+  const updatedAt = getLatestUpdateAt(item);
+  if (!updatedAt) return false;
+  const age = Date.now() - updatedAt.getTime();
   return age >= 0 && age <= NEW_WINDOW_MS;
+}
+
+function getLatestUpdateAt(item) {
+  const dates = [item.updatedAt, item.createdAt, dateToCreatedAt(item.dateAdded)]
+    .filter(Boolean).map((value) => new Date(value))
+    .filter((date) => Number.isFinite(date.getTime()));
+  return dates.length ? new Date(Math.max(...dates.map((date) => date.getTime()))) : null;
+}
+
+function createNewBadge(item) {
+  return isNewItem(item) ? `<span class="new-badge" aria-label="48 小时内更新">new</span>` : "";
+}
+
+function refreshNewBadges() {
+  const byId = new Map(visibleItems.map((item) => [item.id, item]));
+  gallery.querySelectorAll("[data-detail-id]").forEach((trigger) => {
+    const item = byId.get(trigger.dataset.detailId);
+    const frame = trigger.closest(".media-frame");
+    if (!item || !frame) return;
+    const badge = frame.querySelector(".new-badge");
+    if (isNewItem(item) && !badge) frame.insertAdjacentHTML("beforeend", createNewBadge(item));
+    else if (!isNewItem(item)) badge?.remove();
+  });
+  scheduleNewBadgeExpiry();
+}
+
+function scheduleNewBadgeExpiry() {
+  clearTimeout(newBadgeRefreshTimer);
+  const expirations = visibleItems.filter(isNewItem)
+    .map((item) => getLatestUpdateAt(item).getTime() + NEW_WINDOW_MS + 1);
+  if (!expirations.length) return;
+  newBadgeRefreshTimer = window.setTimeout(refreshNewBadges, Math.max(1, Math.min(...expirations) - Date.now()));
 }
 
 function getCreatedAt(item) {

@@ -55,5 +55,6 @@ window.INSPO_APP_RECAP_ICONS = {
   "喜加一": "./assets/app-recap-cache/XiaoHeiHe/icon.png.webp",
   "Bonjour": "./assets/app-recap-icons/2026/bonjour.webp",
   "Spotify": "./assets/app-recap-icons/2026/spotify.webp",
-  "Apple Podcasts": "./assets/app-recap-icons/2026/apple-podcasts.webp"
+  "Apple Podcasts": "./assets/app-recap-icons/2026/apple-podcasts.webp",
+  "YouTube": "./assets/app-recap-icons/2026/youtube.webp"
 };

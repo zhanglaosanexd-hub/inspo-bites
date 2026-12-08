@@ -1,14 +1,14 @@
 {
-  "version": "20261208-recap-loading-v2",
+  "version": "20261208-youtube-new48",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
-      "products": 5,
-      "images": 113,
-      "uniqueImageFiles": 113,
-      "sourceBytes": 290749762,
-      "imageBytes": 20124220,
-      "previewBytes": 993120
+      "products": 6,
+      "images": 133,
+      "uniqueImageFiles": 133,
+      "sourceBytes": 298681319,
+      "imageBytes": 20979896,
+      "previewBytes": 1173262
     },
     "2025": {
       "products": 58,
@@ -50,9 +50,9 @@
     "2023:images": 35,
     "2022:pages": 957,
     "2022:images": 31,
-    "2026:images": 113
+    "2026:images": 133
   },
-  "sourceImagesMapped": 3087,
+  "sourceImagesMapped": 3107,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -25108,6 +25108,186 @@
       "sha256": "6c9514cb4038aaee641d3c567d7446c1b49f5c1e4e7de6d35900c1eb4426efe1",
       "sourceBytes": 1216081,
       "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/6c9514cb4038aaee641d.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/01-年度回顾开场.png",
+      "sha256": "655e7d49e16f459f4d012782513258af714738c5527853e8f27dbab10311b74a",
+      "sourceBytes": 415674,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/655e7d49e16f459f4d01.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/02-收藏频道引言.png",
+      "sha256": "dec68fb02c1a0a3b6986d52875ef135c91a51659d3cf83f2363f5fe14e9d1f98",
+      "sourceBytes": 410073,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/dec68fb02c1a0a3b6986.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/03-特别关注的频道.png",
+      "sha256": "6277f680a5c5bdcc629ac99b5399a457fba6166d872af679a3c68ada1fe302eb",
+      "sourceBytes": 421593,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/6277f680a5c5bdcc629a.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/04-频道观众排名.png",
+      "sha256": "1ff647c1e659e7aa08635eb0b2d7df72aace57f5cf6ad9ca59a0c0095b10aab9",
+      "sourceBytes": 369100,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/1ff647c1e659e7aa0863.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/05-观看时段引言.png",
+      "sha256": "3a030eea259c6349fae1f7de55101af550e9a54b28eaec4053a9fd54f4ded8e9",
+      "sourceBytes": 389549,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/3a030eea259c6349fae1.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/06-属于你的日常.png",
+      "sha256": "0df9854d495ce5490a2b490b632e561611d7497d195f6c3bbbbf500c0b8d9fcc",
+      "sourceBytes": 521322,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/0df9854d495ce5490a2b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/07-年度大事记引言.png",
+      "sha256": "1a71621f727e046d6a922e7c74793edf530fc8f062cb73b8f631b9e4515e3bd4",
+      "sourceBytes": 325581,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/1a71621f727e046d6a92.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/08-年度大事记总览.png",
+      "sha256": "2f0da8154b8fee63aa53004c6e8b6a6c5221db35861e888a7dbb1f68414561b3",
+      "sourceBytes": 335154,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/2f0da8154b8fee63aa53.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/09-大事记-七月港式经典.png",
+      "sha256": "d81b224859eb7b95f182066c869c857649008c15a1a63c581d56284e75ef3fb9",
+      "sourceBytes": 335107,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/d81b224859eb7b95f182.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/10-大事记-七月怪兽对决.png",
+      "sha256": "b9b93e3321ce91bcea9f8518eecd8385f0cdd197e342ff28ddd6fddd2d25f3c0",
+      "sourceBytes": 371397,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/b9b93e3321ce91bcea9f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/11-大事记-八月.png",
+      "sha256": "9384f4ad1ab0804f015142dbcdfdeb1f5f5b16507cb58776298961254f8cfa79",
+      "sourceBytes": 344625,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/9384f4ad1ab0804f0151.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/12-大事记-十二月.png",
+      "sha256": "0ac9c10ff31dac77c2486a7a4ac1c98f843ac67910239b1e0cb986bda1f99eed",
+      "sourceBytes": 284235,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/0ac9c10ff31dac77c248.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/13-年度观看主题数量.png",
+      "sha256": "131850b7ba725e3e396838565de47192f5936439f62fef4d51e971b655795db4",
+      "sourceBytes": 368255,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/131850b7ba725e3e3968.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/14-最爱的主题.png",
+      "sha256": "f63cd1b371583e96fca262cf1cd56d85c1022c0d605d9c110ee9c47e8b60257e",
+      "sourceBytes": 382518,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/f63cd1b371583e96fca2.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/15-历年回顾引言.png",
+      "sha256": "950e27fd267bed789d839799ae51eab709d889c351fa06a9ba6f759adbeb64d1",
+      "sourceBytes": 514391,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/950e27fd267bed789d83.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/16-2023观看回顾.png",
+      "sha256": "ee35b70659310b54a5a0b0582654f9dfe1069aa4fef6640afd160160c3e17408",
+      "sourceBytes": 395618,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/ee35b70659310b54a5a0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/17-2024观看回顾.png",
+      "sha256": "00f8f6b077ef20a74fe5018384a321dc0b4503d4ebb6293c00e06b661d56cb81",
+      "sourceBytes": 400834,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/00f8f6b077ef20a74fe5.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/18-2025观看回顾.png",
+      "sha256": "be6fdc15d61f845d9d03f220abdca5218095f8586e6199b3e391a226878b3b6b",
+      "sourceBytes": 370343,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/be6fdc15d61f845d9d03.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/19-2026观看回顾.png",
+      "sha256": "7eed77f03495571114af27d2fd30174cb5ef1ab35c4061588dd2768b2eff32c8",
+      "sourceBytes": 418560,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/7eed77f03495571114af.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube",
+      "variant": "YouTube",
+      "source": "2026/06 YouTube/20-历年回顾卡片集.png",
+      "sha256": "acb81f3b028a69f3780a080777922e4042b6ed193bf35924610a6e3c9e9c9517",
+      "sourceBytes": 557628,
+      "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/acb81f3b028a69f3780a.webp"
     }
   ]
 }
