@@ -1,9 +1,9 @@
 window.INSPO_APP_RECAP_ICONS = {
-  "多邻国": "./assets/app-recap-icons/app-b9f60ea5c2.webp",
+  "多邻国": "./assets/app-recap-icons/2026/duolingo.webp",
   "StressWatch": "./assets/app-recap-icons/stresswatch-484a6f2f57.webp",
   "Gentler Streak": "./assets/app-recap-icons/gentler-streak-06f2e73a80.webp",
   "PeakWatch": "./assets/app-recap-icons/peakwatch-b975d2afa4.webp",
-  "Apple Music": "./assets/app-recap-icons/apple-music-3b00b32d64.webp",
+  "Apple Music": "./assets/app-recap-icons/2026/apple-music.webp",
   "得到": "./assets/app-recap-icons/app-6805c7479b.webp",
   "菜鸟裹裹": "./assets/app-recap-icons/app-c7ac7f57e1.webp",
   "酷狗音乐": "./assets/app-recap-icons/app-7d0e831758.webp",
@@ -52,5 +52,8 @@ window.INSPO_APP_RECAP_ICONS = {
   "PS5": "./assets/app-recap-icons/ps5-215a8ba2ed.webp",
   "瑞云渲染": "./assets/app-recap-icons/app-28e1899920.webp",
   "Delysium": "./assets/app-recap-icons/delysium-77ace03aca.webp",
-  "喜加一": "./assets/app-recap-cache/XiaoHeiHe/icon.png.webp"
+  "喜加一": "./assets/app-recap-cache/XiaoHeiHe/icon.png.webp",
+  "Bonjour": "./assets/app-recap-icons/2026/bonjour.webp",
+  "Spotify": "./assets/app-recap-icons/2026/spotify.webp",
+  "Apple Podcasts": "./assets/app-recap-icons/2026/apple-podcasts.webp"
 };

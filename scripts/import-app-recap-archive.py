@@ -187,6 +187,11 @@ def main():
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     source_root = args.source_root.resolve()
+    catalog_path = ROOT / "data" / "app-recap-index.js"
+    if catalog_path.exists():
+        extra_years = {int(item["appYear"]) for item in read_assignment(catalog_path)["items"]} - {2022, 2023, 2024, 2025}
+        if extra_years:
+            raise SystemExit("Later report years already exist. Use import-app-recap-year.py to preserve those collections.")
     data = read_assignment(ROOT / "data" / "content.js")
     existing = [item for item in data["items"]["items"] if item.get("section") == "app-recap" and str(item.get("appYear")) == "2025"]
     media = read_assignment(ROOT / "data" / "app-recap-media.js")

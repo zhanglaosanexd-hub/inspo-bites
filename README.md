@@ -62,7 +62,7 @@ In production, `/admin/` falls back to Decap CMS and writes changes back to the 
 
 ## App Recap media
 
-The 2022–2025 archive uses a lightweight `data/app-recap-index.js` catalog.
+The 2022–2026 archive uses a lightweight `data/app-recap-index.js` catalog.
 Each card identifies its product and report year; year groups are displayed
 newest first. Screenshot metadata lives in `data/app-recap-details/<id>.json`
 and is fetched only when that product is opened. The gallery loads small WebP
@@ -80,7 +80,21 @@ icon or the local overrides in `data/app-recap-icons.js`; verified source URLs
 are recorded in `assets/app-recap-icons/sources.json`. Rebuild those small WebP
 icons with `python3 scripts/cache-app-recap-icons.py --selection assets/app-recap-icons/sources.json`.
 
-To rebuild the local 2022–2024 source archive after adding or changing material:
+To add or refresh the reviewed 2026 screenshot folders without rebuilding other years:
+
+```bash
+python3 scripts/import-app-recap-year.py --manifest data/app-recap-imports/2026.json --source-year '/path/to/年度报告素材/2026'
+node scripts/validate-app-recap-archive.mjs
+```
+
+The 2026 manifest records product names, category, cover, screenshot count and local
+icon. Screenshots use natural filename order (including Spotify's numbered card
+backs); logos and videos are excluded. Source mappings and dimensions are recorded
+in the import report. Original screenshots remain untouched. Current 2026 icon
+provenance is in `assets/app-recap-icons/2026/sources.json`; publish all generated
+assets and detail JSON with the versioned index/icons/static data in `index.html`.
+
+The original 2022–2025 bootstrap importer is retained for reference:
 
 ```bash
 python3 scripts/import-app-recap-archive.py --source-root ../年度报告素材
@@ -98,7 +112,7 @@ remain separate collections. Original videos are not uploaded.
 The preserved 2025 WebP screenshots remain in `assets/app-recap-cache/` so
 readers do not depend on the original image host. `data/app-recap-media.js`
 retains the original cover/icon aliases for compatibility with cached pages.
-Current archive imports use the importer above; screenshot order, captions and
+New archive imports use the incremental year importer; screenshot order, captions and
 dimensions are saved in each product's detail JSON.
 
 ## Yuque CMS

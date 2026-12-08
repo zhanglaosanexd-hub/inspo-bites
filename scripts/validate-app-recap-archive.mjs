@@ -7,8 +7,12 @@ const read=async relative=>JSON.parse(await readFile(path.join(root,relative),'u
 const script=await readFile(path.join(root,'data/app-recap-index.js'),'utf8');
 const index=JSON.parse(script.slice(script.indexOf('=')+1).trim().replace(/;$/,''));
 const report=await read('data/app-recap-details/import-report.json');
-assert.equal(index.version,'20261023-recap-archive');
-assert.equal(index.items.length,189);
+assert.equal(index.version,report.version);
+assert.equal(index.items.length,Object.values(report.years).reduce((sum,year)=>sum+year.products,0));
+// Existing annual collections must survive incremental imports unchanged.
+for(const [year,counts]of Object.entries({2022:[46,988],2023:[48,978],2024:[37,1008],2025:[58,833]})){
+  assert.deepEqual([report.years[year].products,report.years[year].images],counts);
+}
 const ids=new Set(),materials=new Set(),assetPaths=new Set();
 const years={};
 async function verifyAsset(url){
@@ -24,7 +28,7 @@ for(const item of index.items){
   assert.ok(!ids.has(item.id),`Duplicate card id: ${item.id}`);ids.add(item.id);
   assert.ok(item.productName&&item.title&&item.coverWidth>0&&item.coverHeight>0,'Missing product/aspect data');
   assert.ok(!item.materials,'Images must stay outside the initial catalog');
-  assert.ok([2025,2024,2023,2022].includes(Number(item.appYear)),'Missing report year');
+  assert.ok(/^20\d{2}$/.test(String(item.appYear))&&report.years[item.appYear],'Missing report year');
   assert.ok(item.tags.includes(String(item.appYear)),'Missing year filter');
   await verifyAsset(item.cover);await verifyAsset(item.preview);
   if(item.appIcon)await verifyAsset(item.appIcon);
@@ -47,9 +51,8 @@ for(const [year,counts]of Object.entries(years)){
   assert.equal(counts.products,report.years[year].products);
   assert.equal(counts.images,report.years[year].images);
 }
-assert.equal(materials.size,3807);
-assert.equal(report.sourceImagesMapped,2974);
+assert.equal(materials.size,Object.values(report.years).reduce((sum,year)=>sum+year.images,0));
 assert.equal(report.missingFiles.length,0);
 const sources=report.sourceMapping;
-assert.equal(sources.length,2974);assert.equal(new Set(sources.map(i=>i.source)).size,2974);
+assert.equal(sources.length,report.sourceImagesMapped);assert.equal(new Set(sources.map(i=>i.source)).size,sources.length);
 console.log(JSON.stringify({cards:ids.size,images:materials.size,checkedAssets:assetPaths.size,years,missing:0,externalImageDependencies:0},null,2));

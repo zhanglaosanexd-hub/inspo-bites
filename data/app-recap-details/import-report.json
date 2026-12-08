@@ -1,7 +1,15 @@
 {
-  "version": "20261023-recap-archive",
+  "version": "20261208-recap-2026",
   "sourceRoot": "年度报告素材",
   "years": {
+    "2026": {
+      "products": 5,
+      "images": 113,
+      "uniqueImageFiles": 113,
+      "sourceBytes": 290749762,
+      "imageBytes": 20124220,
+      "previewBytes": 117842
+    },
     "2025": {
       "products": 58,
       "images": 833,
@@ -41,9 +49,10 @@
     "2023:pages": 943,
     "2023:images": 35,
     "2022:pages": 957,
-    "2022:images": 31
+    "2022:images": 31,
+    "2026:images": 113
   },
-  "sourceImagesMapped": 2974,
+  "sourceImagesMapped": 3087,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -24082,6 +24091,1023 @@
       "source": "2022/57-企业微信/截图-01.png",
       "sha256": "dc7ba87a046e1682617c28ee54d04d11ceb9da8c101618be21907bd85f8bf15c",
       "file": "./assets/app-recap-archive/2022/app-f3943a7b36/dc7ba87a046e1682617c.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/0.png",
+      "sha256": "18272ae1e1662743c7bc8e1882715e054614b1107bd74b93dc0f1dc5c670f400",
+      "sourceBytes": 127658,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/18272ae1e1662743c7bc.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/1.png",
+      "sha256": "bdabff10eeeb7f490e54c0229219267cb7b49c1385093b72362879bea276a9b8",
+      "sourceBytes": 110806,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/bdabff10eeeb7f490e54.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/2.png",
+      "sha256": "81ac13444046dcdf72726d5c6f045a9621e6390d612affc11f5e70bcacd5f234",
+      "sourceBytes": 113904,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/81ac13444046dcdf7272.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/3.png",
+      "sha256": "15d4b6c5164bf968914e5fca0d317878eae5bcef45d82ba2d08c9abf91823d4e",
+      "sourceBytes": 188614,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/15d4b6c5164bf968914e.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/4.png",
+      "sha256": "ef30be70866db33146f6c4b87de374487b20845798221d653f4284f340bbab5f",
+      "sourceBytes": 192492,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/ef30be70866db33146f6.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/5.png",
+      "sha256": "dfd6f6aa9b9796e3b6d1e47f3712f4e86b3ffec327893ab2d56e191a6909fc1b",
+      "sourceBytes": 359309,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/dfd6f6aa9b9796e3b6d1.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/6.png",
+      "sha256": "f5b1542935d8602981b2b44e3c2467632b8f9308bbd91644c6625f9767228056",
+      "sourceBytes": 175433,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/f5b1542935d8602981b2.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/7.png",
+      "sha256": "7d1ea22aed868fe026065ab7c26b0bd5e4842e3d5392d0a0a1939a233d65d739",
+      "sourceBytes": 180408,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/7d1ea22aed868fe02606.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/8.png",
+      "sha256": "f1b98ad2e2a47cc3a743f8fc50a8b82b9d92e4296b42a96019ada29158e26de0",
+      "sourceBytes": 192558,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/f1b98ad2e2a47cc3a743.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/9.png",
+      "sha256": "8bf974b5b38362126d6327aafa231a01732084f7bdc07afa1adb5f314ec66fa7",
+      "sourceBytes": 211594,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/8bf974b5b38362126d63.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/10.png",
+      "sha256": "f1f6c771fd3a5640b4f5de06802715d54c5d88ef888ecc22317fc413b35b0fab",
+      "sourceBytes": 212910,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/f1f6c771fd3a5640b4f5.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/11.png",
+      "sha256": "d358475573b7278c4bb002980c54e9cfdf16a874b8553b3a69ec970bec5f50d6",
+      "sourceBytes": 212879,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/d358475573b7278c4bb0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/12.png",
+      "sha256": "2fa8236dc6a5994d23d73b708594d7a8f7843e513e6b12a2b557947a6de0284f",
+      "sourceBytes": 326447,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/2fa8236dc6a5994d23d7.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/13.png",
+      "sha256": "00711f32f026c0569b8c4f8751c53a17fcc239088416219bf22b6a52e14db211",
+      "sourceBytes": 373086,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/00711f32f026c0569b8c.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/14.png",
+      "sha256": "0d2c7dc7e9b00bbd2212c4e50e6a5e2e2140a3afa9f1a4a7bfa48502e7928472",
+      "sourceBytes": 885873,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/0d2c7dc7e9b00bbd2212.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Bonjour",
+      "variant": "Bonjour",
+      "source": "2026/01 Bonjour/15.png",
+      "sha256": "d9e35ad7baf2e5c590539290c824c45ae4f28942523b36b085d293b62933c966",
+      "sourceBytes": 1170431,
+      "file": "./assets/app-recap-archive/2026/bonjour-9172e8eec9/d9e35ad7baf2e5c59053.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/01-年度封面.png",
+      "sha256": "4d55684529818cb972fed7ee8551fce935b29f507dbc7da0779d222b5e53920d",
+      "sourceBytes": 347367,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/4d55684529818cb972fe.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/02-日语单元.png",
+      "sha256": "e38de64dddec8b078a9d8e550fb089ed73caf8aaffa3e383c5f1ef2b110e9d37",
+      "sourceBytes": 116211,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/e38de64dddec8b078a9d.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/03-日语分数.png",
+      "sha256": "40eaee427fbf9af000730a6d733e734db4c69e8fbcba9a77af7b59c8460a791f",
+      "sourceBytes": 208564,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/40eaee427fbf9af00073.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/04-经验值.png",
+      "sha256": "a1ae9658cbb9148001e021fc597fb4bd6a642f7c49f61b09aba4cd14611ecca5",
+      "sourceBytes": 166322,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/a1ae9658cbb9148001e0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/05-学习时长.png",
+      "sha256": "e6a5ccbbbb23bc3b1ab084e1b07fb86dccf3172d62b4b26e9931e4ba79890c3c",
+      "sourceBytes": 214901,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/e6a5ccbbbb23bc3b1ab0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/06-最长连胜.png",
+      "sha256": "8b91e15ccb0f1c2f3abd2eb7aa93365e82a6183d2c1e2a03678d08a9d4f727ce",
+      "sourceBytes": 224876,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/8b91e15ccb0f1c2f3abd.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/07-联赛奖杯.png",
+      "sha256": "0545db045b104330bfeb3892741abf0785b0c09761f3c1a3128cab926952f96c",
+      "sourceBytes": 175656,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/0545db045b104330bfeb.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/08-徽章揭晓.png",
+      "sha256": "0b7f539aaf445cb0574cb54c7426e446499687d1b9de566a3bd64eb63158415e",
+      "sourceBytes": 167458,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/0b7f539aaf445cb0574c.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/09-长胜之王.png",
+      "sha256": "811061af96a876cb1725c3a619c991489eb9c242d5ac0678fa5b3683e7f96203",
+      "sourceBytes": 429061,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/811061af96a876cb1725.webp"
+    },
+    {
+      "year": 2026,
+      "product": "多邻国",
+      "variant": "多邻国",
+      "source": "2026/02 Duolinguo/10-年度成绩卡.png",
+      "sha256": "ef188c846cee383e5153fa59151997c9e5d0b39c2c3c4a2e3beb8af5e5edea01",
+      "sourceBytes": 410649,
+      "file": "./assets/app-recap-archive/2026/app-b9f60ea5c2/ef188c846cee383e5153.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/02-开场标志.png",
+      "sha256": "af8adb214091a4b1b3a302d92821bd3152a8dc606cdc20e3fe2684e94f4ab207",
+      "sourceBytes": 4305657,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/af8adb214091a4b1b3a3.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/03-开场问候.png",
+      "sha256": "15452a97d33d9d7e0afa18bfed44e61f6ffe8c9f1f05c284bb92a17f48eae6a5",
+      "sourceBytes": 3595792,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/15452a97d33d9d7e0afa.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/04-上滑引导.png",
+      "sha256": "be5c3ef23d8644c673e8bcbd293b19006f4ae747558f9577446f738283c1b681",
+      "sourceBytes": 1749902,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/be5c3ef23d8644c673e8.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/05-开场计数.png",
+      "sha256": "d5022a820c6c8a5963bead8cc65000ed00c12d50a8ef249ef7c3ddb777972eb7",
+      "sourceBytes": 3427856,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/d5022a820c6c8a5963be.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/06-第一首歌时间轴.png",
+      "sha256": "a134fc366dc87d8b916fe6fd56b7cefadf580154795c0a8c4e972b684a190401",
+      "sourceBytes": 2802704,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/a134fc366dc87d8b916f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/07-第一首歌.png",
+      "sha256": "eb20f5b670948a09ba1bcbba2536356318b0460a3daac4812b88ef30d3765e85",
+      "sourceBytes": 3909804,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/eb20f5b670948a09ba1b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/08-歌曲分享面板.png",
+      "sha256": "cc2c05a722acd6743706ea8a5cd66ad287528ed82abf378fdbe97a9bef21f3b3",
+      "sourceBytes": 1739276,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/cc2c05a722acd6743706.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/09-收听时长引言.png",
+      "sha256": "96d4c655e7672c2bfadd3866a6b92b7fb42ee41018c190f5ceeec1be109d1ba7",
+      "sourceBytes": 4011777,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/96d4c655e7672c2bfadd.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/10-年度收听分钟数.png",
+      "sha256": "3117bec3dc8292393c2ff4cc034b114f1c83a8543b19f259abec1ebf102e2b11",
+      "sourceBytes": 3147940,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/3117bec3dc8292393c2f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/11-收听年龄引言.png",
+      "sha256": "d4a1800b1fa3ca46d0c47d1647894dce4fc32185a6d75a6ece0841d2b1781f4c",
+      "sourceBytes": 3152401,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/d4a1800b1fa3ca46d0c4.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/12-收听年龄竞猜.png",
+      "sha256": "2ac348a60ae099243eebd03debacea715b06a406a8d9c509c03575d89d3ff8a0",
+      "sourceBytes": 3129919,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/2ac348a60ae099243eeb.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/13-收听年龄揭晓.png",
+      "sha256": "72ccd7aa988d3f1e53fd46af0597dd667137d6d75fd2fc7381133f2445905d4c",
+      "sourceBytes": 3751046,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/72ccd7aa988d3f1e53fd.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/14-曲风数量.png",
+      "sha256": "fcbf0b16e53ee9b3eb75c562a445054dbf8ce9a1dba2490e207f3750aefc14c6",
+      "sourceBytes": 3678655,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/fcbf0b16e53ee9b3eb75.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/15-最爱曲风榜.png",
+      "sha256": "e4ea9af70786064264762014321c95f0fa58f67ea57b773a556cf26dea30282e",
+      "sourceBytes": 3386531,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/e4ea9af7078606426476.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/16-音乐化学反应.png",
+      "sha256": "2bc5c849aff44d7e7fa00c6bc6f5b316a129aa0bca4e1e3b8026ad53b6a21047",
+      "sourceBytes": 4147240,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/2bc5c849aff44d7e7fa0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/17-年度情绪.png",
+      "sha256": "346ce700c3e92f98aebfa4cc4afc42c0f13b85658e217a07f3a335258d886fba",
+      "sourceBytes": 3521134,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/346ce700c3e92f98aebf.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/18-歌曲数量.png",
+      "sha256": "cca1d6eb632c997a8fb311791753fed7434008ec093eaf88e553bb7b6377eb3f",
+      "sourceBytes": 3407399,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/cca1d6eb632c997a8fb3.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/19-歌曲第三名.png",
+      "sha256": "7c325c7264f5855790fe52e1de568af115f372c0167f17c4acf25091ede5a23b",
+      "sourceBytes": 3371040,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/7c325c7264f5855790fe.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/20-歌曲第二名.png",
+      "sha256": "c952812693cb6d1ade38c315e0d6208b88ed04308cab9f36b63eff9f5119b84e",
+      "sourceBytes": 2735591,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/c952812693cb6d1ade38.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/21-年度最爱歌曲.png",
+      "sha256": "b952ecca949110c44d3cbf9003106d343c8f09ed830982e564171d20ba166ea0",
+      "sourceBytes": 4066106,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/b952ecca949110c44d3c.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/22-最爱歌曲榜.png",
+      "sha256": "e411fc4c2709962898a810f5c9c022c3c60813e58bee70facaa9a08710cc1cfd",
+      "sourceBytes": 3390041,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/e411fc4c2709962898a8.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/23-年度最爱歌曲歌单.png",
+      "sha256": "00dc840482e8f3a2bf4056e33a727e57dfbd67f65d8df1aff7ddd8ec5bf584dd",
+      "sourceBytes": 4262275,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/00dc840482e8f3a2bf40.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/24-歌单篇引言.png",
+      "sha256": "10dcfdabcddefd6074bab957ef7e075bde259fa294d1503c86df96d171badcc9",
+      "sourceBytes": 3790356,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/10dcfdabcddefd6074ba.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/25-最爱歌单榜.png",
+      "sha256": "0591c1eb492095a42292f3b2094a5dde3ea4fbea8d0dc457f792f9c6cd96f6dd",
+      "sourceBytes": 3634480,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/0591c1eb492095a42292.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/26-每日推荐.png",
+      "sha256": "90e00c90518f0d74bb049fda60658b07494d2c464bf8c608c9048dd87332c449",
+      "sourceBytes": 2524228,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/90e00c90518f0d74bb04.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/27-新歌雷达.png",
+      "sha256": "952a835f0e6938d4b1f93b264deb7e52094e8dc8da97db632f72c7d8cea973bd",
+      "sourceBytes": 3318855,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/952a835f0e6938d4b1f9.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/28-歌单202609.png",
+      "sha256": "5511731a656b6742d003c51474ea64d42b425b44691c05e957733fc8849730d6",
+      "sourceBytes": 3420184,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/5511731a656b6742d003.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/29-歌单202608.png",
+      "sha256": "962673977449661f15156a449aa944104b234108d3f428346f3f2ea2ea8f89c9",
+      "sourceBytes": 2656175,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/962673977449661f1515.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/30-专辑篇引言.png",
+      "sha256": "343e39f1301aaa42c13b47679dff81f4c1722082b7d905ba3e6ddcdf797d683a",
+      "sourceBytes": 3772116,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/343e39f1301aaa42c13b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/31-专辑轮播.png",
+      "sha256": "dba6701272b73a7badd57f111022c307a9f9c568a4f25dadaf390913e554a56e",
+      "sourceBytes": 3794839,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/dba6701272b73a7badd5.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/32-最爱专辑.png",
+      "sha256": "77eb42d2fd8dc32dd118cde9320e04a30ab4371b2f1e324529b508efc4e845b6",
+      "sourceBytes": 3154592,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/77eb42d2fd8dc32dd118.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/33-推荐收听空间.png",
+      "sha256": "7b80e045f8d1efdbd81cbd54875bf7612b403ce99373a34662f49c0503772a3a",
+      "sourceBytes": 4080559,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/7b80e045f8d1efdbd81c.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/34-收听空间全景.png",
+      "sha256": "a2b029f6ea02ee491c87519874131899144290fb8c06ca2aad63f8be53c1a9f0",
+      "sourceBytes": 2845797,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/a2b029f6ea02ee491c87.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/35-收听空间细节.png",
+      "sha256": "5ad849d4f107b914f71d828605986e1785fe48f23fae5140508a6151bbc5374b",
+      "sourceBytes": 3056643,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/5ad849d4f107b914f71d.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/36-艺人数量.png",
+      "sha256": "b72809a5bae3a30d90f612402176ebf962e632b587d49692dc67c660e12376ea",
+      "sourceBytes": 2475440,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/b72809a5bae3a30d90f6.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/37-最爱艺人封面.png",
+      "sha256": "b827d09fd2791104a96b05642c66cba310aac0c13df8a26870f437f5c975754b",
+      "sourceBytes": 3005617,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/b827d09fd2791104a96b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/38-最爱艺人.png",
+      "sha256": "d59eaf60be9acc2604c5b5ddbc8294049fa65e920fe63c8f7069e50282c0fbb5",
+      "sourceBytes": 2990076,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/d59eaf60be9acc2604c5.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/39-最爱艺人榜.png",
+      "sha256": "2f3f9d83e49f48b5af0fb006151577f0abf02f7948fefc9b1679054eeb282119",
+      "sourceBytes": 3214204,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/2f3f9d83e49f48b5af0f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/40-艺人第一名.png",
+      "sha256": "eb5937812968aa07c15fffe2c52a1fa992c220dc6b268a7a8d09264863f43323",
+      "sourceBytes": 2912646,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/eb5937812968aa07c15f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/40b-周杰伦卡背.png",
+      "sha256": "2352cb3b021e694fd847187b6b8e9b3438c09cadfb24ce5be1f309bdd1755ab5",
+      "sourceBytes": 2409815,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/2352cb3b021e694fd847.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/41-艺人第二名.png",
+      "sha256": "e58b8e93ff647b0c1d81e43b32f02cd2850ebd158725b4a55cdccc523701effd",
+      "sourceBytes": 2843721,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/e58b8e93ff647b0c1d81.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/41b-白日密语卡背.png",
+      "sha256": "b04ecf0c75654dcda705804ceb5b23958947dcf6c87c42f8a56ce9abe0c56d2a",
+      "sourceBytes": 2384529,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/b04ecf0c75654dcda705.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/42-艺人第三名.png",
+      "sha256": "1251babfb3df482ec36054c61e382310a7ff70578fab03b9e4b91bbe5b155fd2",
+      "sourceBytes": 2809429,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/1251babfb3df482ec360.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/42b-郁可唯卡背.png",
+      "sha256": "9397b344c46bf6f4c0785cb2f084fa6a327304813f236aafafc859dd9e913882",
+      "sourceBytes": 2377884,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/9397b344c46bf6f4c078.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/43-艺人第四名.png",
+      "sha256": "ea88c757b0b7d091a6a60fb4dc9dc534b956b2a7cf0a8d67bf2c8e1927571d06",
+      "sourceBytes": 2721888,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/ea88c757b0b7d091a6a6.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/43b-陈奕迅卡背.png",
+      "sha256": "c9c3b718eea0b87ee5660eb5f5e5130dec7d078c8d766f801ef3adbeae50ca19",
+      "sourceBytes": 2326849,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/c9c3b718eea0b87ee566.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/44-艺人第五名.png",
+      "sha256": "c8fe1a496586f020f74906a2f368072086b6a31e901fcde517c4e22ca3161171",
+      "sourceBytes": 2970279,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/c8fe1a496586f020f749.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/45-艺人问候引言.png",
+      "sha256": "a267a305a5bde5c41d40ae1cd8f51057c365df3449524b6bc0e2196b3f6b9566",
+      "sourceBytes": 2338067,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/a267a305a5bde5c41d40.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/46-艺人视频问候.png",
+      "sha256": "652fc5fcc1a3a86f57238bdd6bea2f9b297efe99be51853cf2b9d7d14cdf4eab",
+      "sourceBytes": 4475356,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/652fc5fcc1a3a86f5723.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/47-同频听友引言.png",
+      "sha256": "c87d038ef57b2e0a3a946122448ee4bdae91e71b701439347c0c1e08690fe21d",
+      "sourceBytes": 3265083,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/c87d038ef57b2e0a3a94.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/48-同频听友城市.png",
+      "sha256": "edb2b2dd314b7ac2dcd941075f05ff76be5170652acfd6f81d5ebf61a821bd71",
+      "sourceBytes": 3392386,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/edb2b2dd314b7ac2dcd9.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/49-同频听友.png",
+      "sha256": "f73b2f74c11f7a83ffcab88ed884ac4ef70e9aff89a6a12020c63125e846e1fc",
+      "sourceBytes": 3824818,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/f73b2f74c11f7a83ffca.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/50-来自同频听友的音乐推荐.png",
+      "sha256": "8f7390fbb71c902d32e17e51ff46efd8b99688dcff880bc1d4ca37939d5e7d5b",
+      "sourceBytes": 2451637,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/8f7390fbb71c902d32e1.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/51-历年回顾引言.png",
+      "sha256": "ed52e17f70a16048b916585b97d17330c30fdfa8ca45bb61dbf2f1a8665a8d2d",
+      "sourceBytes": 3573281,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/ed52e17f70a16048b916.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/52-回顾2022.png",
+      "sha256": "e2c8810ff2fa3b25b2bc1a828d1277865d0ceef7f31805aa7627f6c2b68097f3",
+      "sourceBytes": 3570025,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/e2c8810ff2fa3b25b2bc.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/53-回顾2024.png",
+      "sha256": "3b54573a85e367468fda987b7305811a64dfd899d90834694d42d7507fb7b4cf",
+      "sourceBytes": 3261580,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/3b54573a85e367468fda.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/54-回顾2025.png",
+      "sha256": "528015019687bf3aaa9a23e299d473960c35398ee9ccbae86b7661dfe3598987",
+      "sourceBytes": 3304798,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/528015019687bf3aaa9a.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/55-年度标志.png",
+      "sha256": "2d4e756f663aa077ba5fb2f4138715f6fa12ee0aa134d8681d7b3337e6709aae",
+      "sourceBytes": 3839570,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/2d4e756f663aa077ba5f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/56-年度结语.png",
+      "sha256": "a3990530c0ab1be5a700812a1380d13f95f83cce96c2ab9a633e6bb1bdc08fee",
+      "sourceBytes": 3504011,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/a3990530c0ab1be5a700.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/57-年度总结卡.png",
+      "sha256": "4b1364af926e6121f22109ea39575915856d38119ce5f2a26cdfc7970f9cebec",
+      "sourceBytes": 3254397,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/4b1364af926e6121f221.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/58-精彩时刻卡.png",
+      "sha256": "199705fe9bdf0cf52d6a6e5bd0104648deecde7cc2a8757a0741f0201dbf1d46",
+      "sourceBytes": 3281671,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/199705fe9bdf0cf52d6a.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/59-音乐人格卡.png",
+      "sha256": "c9313501c9f014191ea2285a02dd7ece4cfc280832b83b66a806f9814f3dfcee",
+      "sourceBytes": 3510058,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/c9313501c9f014191ea2.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/60-年度总结派对邀请.png",
+      "sha256": "ba23f94fb71c2b714f5ffd81f3625fcc696b9bfe9d04334bd9d8d538ed262c62",
+      "sourceBytes": 4176923,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/ba23f94fb71c2b714f5f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/61-派对封面.png",
+      "sha256": "7d8dc2af679c1bbced61ca78c14f1aac5291beedbeb0f5a5f4407dc786670d48",
+      "sourceBytes": 2809349,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/7d8dc2af679c1bbced61.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/62-派对主持页.png",
+      "sha256": "140a8a2c6edb0bcd96cde66d80dcb36fe844e19e9499f5cf2c6b7e2e3ee3649a",
+      "sourceBytes": 2497845,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/140a8a2c6edb0bcd96cd.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Spotify",
+      "variant": "Spotify",
+      "source": "2026/03 Spotify/63-派对等候室.png",
+      "sha256": "703a7ac7debd340257554485d754e8af3c52359158297383f0c3f83fe17fef11",
+      "sourceBytes": 2293120,
+      "file": "./assets/app-recap-archive/2026/spotify-7005c0064b/703a7ac7debd34025755.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Podcasts",
+      "variant": "Apple Podcasts",
+      "source": "2026/04 Apple Podcasts/IMG_4917.PNG",
+      "sha256": "9bc87b49b7c2b51800b322ed961b2d2eeb729a4706a4c677ead27f98f862d9d0",
+      "sourceBytes": 10921996,
+      "file": "./assets/app-recap-archive/2026/apple-podcasts-40dd3b330d/9bc87b49b7c2b51800b3.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Podcasts",
+      "variant": "Apple Podcasts",
+      "source": "2026/04 Apple Podcasts/IMG_4918.PNG",
+      "sha256": "8be7afbd7c71d1b699ba600b95c03f9549a7aa99f3c8a3cfcdaa7b7e9a177165",
+      "sourceBytes": 5643388,
+      "file": "./assets/app-recap-archive/2026/apple-podcasts-40dd3b330d/8be7afbd7c71d1b699ba.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Podcasts",
+      "variant": "Apple Podcasts",
+      "source": "2026/04 Apple Podcasts/IMG_4919.PNG",
+      "sha256": "1dde187ddeecf8516dbc0a2894ed467831178234a022d63d693d54f5bb172d0e",
+      "sourceBytes": 5843196,
+      "file": "./assets/app-recap-archive/2026/apple-podcasts-40dd3b330d/1dde187ddeecf8516dbc.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Podcasts",
+      "variant": "Apple Podcasts",
+      "source": "2026/04 Apple Podcasts/IMG_4920.PNG",
+      "sha256": "a4e64446b12617de2bd046e0858ab99d6375a764092fc475d1f041b94d8b4e79",
+      "sourceBytes": 5821604,
+      "file": "./assets/app-recap-archive/2026/apple-podcasts-40dd3b330d/a4e64446b12617de2bd0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Podcasts",
+      "variant": "Apple Podcasts",
+      "source": "2026/04 Apple Podcasts/IMG_4921.PNG",
+      "sha256": "10f923b2a1ef4cd3651d66bf92bdee98b7acf8e2349a114c358f10556d7cad7b",
+      "sourceBytes": 6057830,
+      "file": "./assets/app-recap-archive/2026/apple-podcasts-40dd3b330d/10f923b2a1ef4cd3651d.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Podcasts",
+      "variant": "Apple Podcasts",
+      "source": "2026/04 Apple Podcasts/IMG_4922.PNG",
+      "sha256": "6df297971a871daad7951d60dcfa80c6764436d8cb92cd81abde834d7b0961af",
+      "sourceBytes": 5523164,
+      "file": "./assets/app-recap-archive/2026/apple-podcasts-40dd3b330d/6df297971a871daad795.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Podcasts",
+      "variant": "Apple Podcasts",
+      "source": "2026/04 Apple Podcasts/IMG_4923.PNG",
+      "sha256": "e89bf6c17030fdc0997b9d4b6b563e6bc4750101ea9694390f84d7ad3c8c3a95",
+      "sourceBytes": 1611115,
+      "file": "./assets/app-recap-archive/2026/apple-podcasts-40dd3b330d/e89bf6c17030fdc0997b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Podcasts",
+      "variant": "Apple Podcasts",
+      "source": "2026/04 Apple Podcasts/IMG_4925.PNG",
+      "sha256": "92defef9346e699f497a5fbd3aa4b0cb451179e3dad47baff01a7140892cff24",
+      "sourceBytes": 11601323,
+      "file": "./assets/app-recap-archive/2026/apple-podcasts-40dd3b330d/92defef9346e699f497a.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/02-欢迎来到音乐回忆.png",
+      "sha256": "76c5a0a6df3d47fab4a015498faf1ad82a34b4fae1cb1762a1c1f98435092807",
+      "sourceBytes": 1325031,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/76c5a0a6df3d47fab4a0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/03-艺人肖像拼贴.png",
+      "sha256": "81eb51996b7fc600e140fa02de952741b6d194cfbb28899f0c9fc69883ec52a4",
+      "sourceBytes": 1612877,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/81eb51996b7fc600e140.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/04-年度收听概览.png",
+      "sha256": "6d238cd1ca7d60413154b9f630c00192d32bcb086fbaf7890bdce3bf7cf1e017",
+      "sourceBytes": 498429,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/6d238cd1ca7d60413154.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/05-最爱艺人-The Weeknd.png",
+      "sha256": "14316dc64a690ccaa3d7f929ad8e046cd209a1c632a3adde7c63100d71ee9808",
+      "sourceBytes": 1928454,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/14316dc64a690ccaa3d7.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/06-每月最爱艺人-周杰伦.png",
+      "sha256": "402850d294b36bb324d7490ca627f922febf076fcd15f384d372304e40b28bdb",
+      "sourceBytes": 1350858,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/402850d294b36bb324d7.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/07-曲目与封面轮播.png",
+      "sha256": "33cff5c7046bde4f39be83625d59d9f16ba2ba57eaaa84a6ea6894c7d93e1394",
+      "sourceBytes": 2015302,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/33cff5c7046bde4f39be.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/08-最爱歌曲-Starboy.png",
+      "sha256": "d4bdac4462028d7790b40dc8a3d8d06d5028e7fb03bd5970f9851c143e0cf17a",
+      "sourceBytes": 1687411,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/d4bdac4462028d7790b4.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/09-你的2026.png",
+      "sha256": "b4206c720dbb923d930d19b242dc4db1fcdd741954cd9002279fc35be1c1334a",
+      "sourceBytes": 1529579,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/b4206c720dbb923d930d.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/10-分享卡-年度收听概览.png",
+      "sha256": "40edb42c24508bbf106fd8c0325cc3b7841ec1187d84e2b20e1cbec2cc9a0404",
+      "sourceBytes": 655975,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/40edb42c24508bbf106f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/11-分享卡-最爱艺人.png",
+      "sha256": "b116ea98b74232338cb0b812a43e67cc0597bd4a339f0308327000c13436a0a2",
+      "sourceBytes": 1104510,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/b116ea98b74232338cb0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/12-分享卡-每月最爱艺人.png",
+      "sha256": "9638922d168b315e2e217e7750473fab21ff4ff7baf725135fc7e2670bb73781",
+      "sourceBytes": 1148880,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/9638922d168b315e2e21.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/13-分享卡-最爱歌曲.png",
+      "sha256": "463bc570bb1bd6de51d36292f8f19e7475a09fc0751c0771e82467eb6039f9ce",
+      "sourceBytes": 1352030,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/463bc570bb1bd6de51d3.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Apple Music",
+      "variant": "Apple Music",
+      "source": "2026/05 Apple Music/14-分享卡-你的2026.png",
+      "sha256": "6c9514cb4038aaee641d3c567d7446c1b49f5c1e4e7de6d35900c1eb4426efe1",
+      "sourceBytes": 1216081,
+      "file": "./assets/app-recap-archive/2026/apple-music-3b00b32d64/6c9514cb4038aaee641d.webp"
     }
   ]
 }
