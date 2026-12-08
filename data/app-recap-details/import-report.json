@@ -1,5 +1,5 @@
 {
-  "version": "20261208-recap-2026",
+  "version": "20261208-recap-loading-v2",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
@@ -8,7 +8,7 @@
       "uniqueImageFiles": 113,
       "sourceBytes": 290749762,
       "imageBytes": 20124220,
-      "previewBytes": 117842
+      "previewBytes": 993120
     },
     "2025": {
       "products": 58,

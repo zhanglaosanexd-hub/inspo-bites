@@ -68,6 +68,14 @@ newest first. Screenshot metadata lives in `data/app-recap-details/<id>.json`
 and is fetched only when that product is opened. The gallery loads small WebP
 covers; the detail strip keeps only nearby screenshots loaded, with a maximum
 of three simultaneous image downloads and explicit retry controls.
+Visible detail images start together without waiting for the first full image;
+2026 screenshots also have small loading previews, requested only near the viewport.
+Moving away releases image requests and decoded images so large collections stay light.
+
+The HTML entry always revalidates. Versioned scripts/catalogs can be reused for an
+hour and revalidate in the background; fallback content uses a five-minute cache.
+Publish new query versions with each script/catalog change. Hashed image assets and
+versioned per-App JSON keep their long-lived cache.
 
 The two-row App icon wall opens a product modal directly. Its icon-only rows
 loop in opposite directions and pause on hover or keyboard focus; reduced-motion

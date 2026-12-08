@@ -43,6 +43,7 @@ for(const item of index.items){
     assert.ok(material.width>0&&material.height>0&&material.caption.includes(String(item.appYear)),'Missing image metadata');
     assert.ok(!materials.has(material.file),`Repeated image across app/year groups: ${material.file}`);materials.add(material.file);
     await verifyAsset(material.file);
+    if(material.preview)await verifyAsset(material.preview);
   }
   years[item.appYear]??={products:0,images:0};
   years[item.appYear].products++;years[item.appYear].images+=item.imageCount;

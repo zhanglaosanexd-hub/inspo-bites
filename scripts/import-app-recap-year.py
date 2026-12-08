@@ -15,6 +15,7 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
@@ -32,6 +33,22 @@ def save_json(path, value, pretty=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2 if pretty else None,
                                separators=None if pretty else (",", ":")) + "\n")
+
+
+def add_loading_preview(asset):
+    if asset.get("preview"):
+        return asset
+    original = ROOT / asset["file"]
+    preview_path = original.with_name(f"{original.stem}.loading.webp")
+    if not preview_path.exists():
+        with Image.open(original) as image:
+            image.thumbnail((240, 720), Image.Resampling.LANCZOS)
+            image.save(preview_path, "WEBP", quality=60, method=4)
+    with Image.open(preview_path) as preview:
+        preview.load()
+        if preview.width > 240 or preview.height > 720:
+            raise ValueError(f"Oversized loading preview: {preview_path}")
+    return {**asset, "preview": archive.local_url(preview_path)}
 
 
 def main():
@@ -88,12 +105,13 @@ def main():
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         converted = list(pool.map(archive.convert_image, tasks))
+        converted = list(pool.map(add_loading_preview, converted))
     new_items = []
     for product, item_id, materials, cover_index in imported:
         cover = converted[materials[cover_index]["task"]]
         for material in materials:
             asset = converted[material.pop("task")]
-            material.update({key: asset[key] for key in ("file", "width", "height")})
+            material.update({key: asset[key] for key in ("file", "width", "height", "preview")})
         name, category = product["product"], product["category"]
         detail_path = ROOT / "data/app-recap-details" / f"{item_id}.json"
         detail = {"id": item_id, "productName": name, "appYear": year, "materials": materials}
@@ -120,9 +138,10 @@ def main():
     report["sourceCounts"][f"{year}:images"] = sum(1 for m in report["sourceMapping"] if str(m["year"]) == year)
     report["version"] = manifest["version"]
     year_items = [item for item in index["items"] if str(item["appYear"]) == year]
-    files = {m["file"] for item in year_items
-             for m in json.loads((ROOT / item["materialsUrl"]).read_text())["materials"]}
-    previews = {item["preview"] for item in year_items}
+    year_materials = [m for item in year_items
+                      for m in json.loads((ROOT / item["materialsUrl"]).read_text())["materials"]]
+    files = {m["file"] for m in year_materials}
+    previews = {item["preview"] for item in year_items} | {m["preview"] for m in year_materials if m.get("preview")}
     report["years"][year] = {"products": len(year_items), "images": sum(item["imageCount"] for item in year_items),
                              "uniqueImageFiles": len(files), "sourceBytes": sum(m.get("sourceBytes", 0) for m in report["sourceMapping"] if str(m["year"]) == year),
                              "imageBytes": sum((ROOT / file).stat().st_size for file in files),

@@ -1378,17 +1378,14 @@ function createAppRecapStrip(item, materials) {
           const width = Number(material.width || asset?.width);
           const height = Number(material.height || asset?.height);
           const dimensions = width > 0 && height > 0 ? ` width="${width}" height="${height}"` : "";
-          const preview = index === 0 ? item.preview || asset?.preview : "";
-          const previewStyle = preview
-            ? `; background-image: url(${escapeHtml(JSON.stringify(preview))}); background-size: 100% 100%`
-            : "";
-          const aspectStyle = dimensions ? ` style="--shot-aspect: ${width} / ${height}${previewStyle}"` : "";
+          const preview = resolveMediaUrl(material.preview || asset?.preview || (index === 0 ? item.preview : ""));
+          const aspectStyle = dimensions ? ` style="--shot-aspect: ${width} / ${height}"` : "";
           return `
             <figure class="app-recap-shot"${material.reportYear ? ` data-report-year="${escapeHtml(material.reportYear)}"` : ""}${aspectStyle}>
               ${material.reportYear ? `<figcaption class="app-recap-shot-label">${escapeHtml(material.reportYear)} · ${material.reportPage} / ${material.reportCount}</figcaption>` : ""}
               <img
                 class="app-recap-shot-image"
-                ${index === 0 ? "src" : "data-recap-src"}="${escapeHtml(material.file)}"${dimensions}
+                data-recap-src="${escapeHtml(material.file)}"${preview ? ` data-recap-preview="${escapeHtml(preview)}"` : ""}${dimensions}
                 alt="${escapeHtml(material.caption || `${item.title} ${getAppRecapYear(item)} 截图 ${index + 1}`)}"
                 loading="eager"
                 fetchpriority="${index === 0 ? "high" : "auto"}"
@@ -1551,7 +1548,9 @@ function bindAppRecapDetailImages(root) {
   const requestId = recapDetailRequest;
   const queue = [];
   const queued = new Set();
-  let activeLoads = 0;
+  const activeLoads = new Map();
+  const priorities = new Map();
+  const imageCleanups = [];
   let stopped = false;
   let scrollFrame = 0;
   let observer = null;
@@ -1561,112 +1560,123 @@ function bindAppRecapDetailImages(root) {
     image.closest(".app-recap-shot").classList.remove("has-image-error");
     image.closest(".app-recap-shot").querySelector(".app-recap-image-retry").hidden = true;
   };
+  const clearPreview = (image) => {
+    image.closest(".app-recap-shot").style.removeProperty("background-image");
+    image.closest(".app-recap-shot").style.removeProperty("background-size");
+  };
+  const showPreview = (image) => {
+    if (!image.dataset.recapPreview || (image.hasAttribute("src") && image.complete && image.naturalWidth)) return;
+    const figure = image.closest(".app-recap-shot");
+    figure.style.backgroundImage = `url(${JSON.stringify(image.dataset.recapPreview)})`;
+    figure.style.backgroundSize = "100% 100%";
+  };
   const releaseDistantImage = (image) => {
-    if (image.dataset.recapInRange !== "false" || image.dataset.recapLoading === "true") return;
+    if (image.dataset.recapInRange !== "false") return;
+    activeLoads.get(image)?.();
     if (image.hasAttribute("src")) {
       image.dataset.recapSrc = image.dataset.recapSource;
       image.removeAttribute("src");
     }
+    clearPreview(image);
     resetError(image);
   };
   const pump = () => {
     if (!isCurrent()) return;
-    while (activeLoads < 3 && queue.length) {
+    queue.sort((a, b) => priorities.get(a) - priorities.get(b));
+    while (activeLoads.size < 3 && queue.length) {
       const image = queue.shift();
       queued.delete(image);
       if (!image.dataset.recapSrc || image.dataset.recapInRange === "false" || !image.isConnected) continue;
-      activeLoads += 1;
       image.dataset.recapLoading = "true";
       resetError(image);
       let settled = false;
-      const release = () => {
+      const release = (continueQueue = true) => {
         if (settled) return;
         settled = true;
-        activeLoads -= 1;
+        image.removeEventListener("load", onSettled);
+        image.removeEventListener("error", onSettled);
+        activeLoads.delete(image);
         delete image.dataset.recapLoading;
-        releaseDistantImage(image);
-        pump();
+        if (continueQueue && isCurrent()) pump();
       };
-      image.addEventListener("load", release, { once: true });
-      image.addEventListener("error", release, { once: true });
+      const onSettled = () => release();
+      activeLoads.set(image, () => release(false));
+      image.addEventListener("load", onSettled);
+      image.addEventListener("error", onSettled);
       image.src = image.dataset.recapSrc;
       delete image.dataset.recapSrc;
     }
   };
   const loadImage = (image) => {
     const source = image.dataset.recapSrc;
-    if (!source || queued.has(image)) return;
+    if (!source || queued.has(image) || activeLoads.has(image)) return;
     queued.add(image);
     queue.push(image);
-    pump();
   };
   const setInRange = (image, inRange) => {
     image.dataset.recapInRange = String(inRange);
     if (inRange) {
+      showPreview(image);
       loadImage(image);
       return;
     }
     const queueIndex = queue.indexOf(image);
     if (queueIndex >= 0) queue.splice(queueIndex, 1);
     queued.delete(image);
-    // Let ongoing downloads finish. Their completion handler releases the
-    // decoded image when it is still outside the small viewport buffer.
+    // Free a slot immediately when scrolling away from a slow screenshot.
     releaseDistantImage(image);
   };
-  if (typeof IntersectionObserver === "function") {
-    observer = new IntersectionObserver((entries) => {
-      if (!isCurrent()) return;
-      entries.forEach((entry) => {
-        if (!entry.target.isConnected) return;
-        setInRange(entry.target, entry.isIntersecting);
-      });
-    }, { root: strip, rootMargin: "0px 240px", threshold: 0 });
-    recapDetailObserver = observer;
-  }
   images.forEach((image) => {
     image.dataset.recapSource = image.getAttribute("src") || image.dataset.recapSrc;
     const figure = image.closest(".app-recap-shot");
     const retry = figure.querySelector(".app-recap-image-retry");
     const failed = () => {
       // Removing src intentionally releases distant decoded screenshots.
-      if (!image.hasAttribute("src")) return;
+      if (!isCurrent() || !image.hasAttribute("src")) return;
       figure.classList.add("has-image-error");
       retry.hidden = false;
     };
-    image.addEventListener("error", failed);
-    image.addEventListener("load", () => {
-      figure.classList.remove("has-image-error");
-      retry.hidden = true;
-    });
-    retry.addEventListener("click", () => {
-      const source = image.getAttribute("src");
-      if (!source || !isCurrent()) return;
-      image.dataset.recapSource = `${source.split("?")[0]}?retry=${Date.now()}`;
-      image.dataset.recapSrc = image.dataset.recapSource;
+    const loaded = () => {
+      if (!isCurrent()) return;
+      resetError(image);
+      clearPreview(image);
+    };
+    const retryImage = () => {
+      if (!isCurrent() || !image.dataset.recapSource || activeLoads.has(image)) return;
+      const source = new URL(image.dataset.recapSource, document.baseURI);
+      source.searchParams.set("retry", Date.now());
+      image.dataset.recapSource = source.href;
+      image.dataset.recapSrc = source.href;
+      showPreview(image);
       loadImage(image);
+      pump();
+    };
+    image.addEventListener("error", failed);
+    image.addEventListener("load", loaded);
+    retry.addEventListener("click", retryImage);
+    imageCleanups.push(() => {
+      image.removeEventListener("error", failed);
+      image.removeEventListener("load", loaded);
+      retry.removeEventListener("click", retryImage);
     });
     if (image.hasAttribute("src") && image.complete && !image.naturalWidth) failed();
   });
-  const first = images[0];
   const syncVisibleImages = () => {
     scrollFrame = 0;
     if (!isCurrent()) return;
     const bounds = strip.getBoundingClientRect();
-    images.forEach((image) => {
+    images.forEach((image, index) => {
       const rectangle = image.closest(".app-recap-shot").getBoundingClientRect();
-      setInRange(image, rectangle.right >= bounds.left - 240 && rectangle.left <= bounds.right + 240);
+      priorities.set(image, Math.max(bounds.left - rectangle.right, rectangle.left - bounds.right, 0));
+      const inRange = bounds.right > bounds.left
+        ? rectangle.right >= bounds.left - 240 && rectangle.left <= bounds.right + 240
+        : index === 0;
+      setInRange(image, inRange);
     });
+    pump();
   };
   const onScroll = () => {
     if (!scrollFrame) scrollFrame = requestAnimationFrame(syncVisibleImages);
-  };
-  const loadAdjacent = () => {
-    if (!isCurrent()) return;
-    if (observer) images.forEach((image) => observer.observe(image));
-    else {
-      syncVisibleImages();
-      strip.addEventListener("scroll", onScroll, { passive: true });
-    }
   };
   recapDetailCleanup = () => {
     stopped = true;
@@ -1675,13 +1685,24 @@ function bindAppRecapDetailImages(root) {
     observer?.disconnect();
     cancelAnimationFrame(scrollFrame);
     strip.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onScroll);
+    imageCleanups.forEach((cleanup) => cleanup());
+    images.forEach((image) => {
+      activeLoads.get(image)?.();
+      image.removeAttribute("src");
+      clearPreview(image);
+    });
   };
-  // Finish the first screenshot before adjacent images compete for bandwidth.
-  if (!first || first.complete) loadAdjacent();
-  else {
-    first?.addEventListener("load", loadAdjacent, { once: true });
-    first?.addEventListener("error", loadAdjacent, { once: true });
+  // Start every visible screenshot immediately, sharing the same three slots.
+  syncVisibleImages();
+  if (typeof IntersectionObserver === "function") {
+    observer = new IntersectionObserver(syncVisibleImages, { root: strip, rootMargin: "0px 240px", threshold: 0 });
+    images.forEach((image) => observer.observe(image));
+    recapDetailObserver = observer;
   }
+  strip.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScroll();
 }
 
 function updateDetailNav() {
