@@ -56,5 +56,6 @@ window.INSPO_APP_RECAP_ICONS = {
   "Bonjour": "./assets/app-recap-icons/2026/bonjour.webp",
   "Spotify": "./assets/app-recap-icons/2026/spotify.webp",
   "Apple Podcasts": "./assets/app-recap-icons/2026/apple-podcasts.webp",
-  "YouTube": "./assets/app-recap-icons/2026/youtube.webp"
+  "YouTube": "./assets/app-recap-icons/2026/youtube.webp",
+  "YouTube Music": "./assets/app-recap-icons/2026/youtube-music.webp"
 };

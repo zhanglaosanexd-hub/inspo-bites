@@ -1,14 +1,14 @@
 {
-  "version": "20261208-youtube-new48",
+  "version": "20261211-youtube-music",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
-      "products": 6,
-      "images": 133,
-      "uniqueImageFiles": 133,
-      "sourceBytes": 298681319,
-      "imageBytes": 20979896,
-      "previewBytes": 1173262
+      "products": 7,
+      "images": 140,
+      "uniqueImageFiles": 140,
+      "sourceBytes": 299609836,
+      "imageBytes": 21590760,
+      "previewBytes": 1261760
     },
     "2025": {
       "products": 58,
@@ -50,9 +50,9 @@
     "2023:images": 35,
     "2022:pages": 957,
     "2022:images": 31,
-    "2026:images": 133
+    "2026:images": 140
   },
-  "sourceImagesMapped": 3107,
+  "sourceImagesMapped": 3114,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -25288,6 +25288,69 @@
       "sha256": "acb81f3b028a69f3780a080777922e4042b6ed193bf35924610a6e3c9e9c9517",
       "sourceBytes": 557628,
       "file": "./assets/app-recap-archive/2026/youtube-fb7accfff8/acb81f3b028a69f3780a.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube Music",
+      "variant": "YouTube Music",
+      "source": "2026/08 YouTube Music/01.jpeg",
+      "sha256": "633174a6b59507e00e763c9fcf2cc999d964eb501fb97082f5066c8a74c4604b",
+      "sourceBytes": 81759,
+      "file": "./assets/app-recap-archive/2026/youtube-music-6921a7cac5/633174a6b59507e00e76.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube Music",
+      "variant": "YouTube Music",
+      "source": "2026/08 YouTube Music/02.jpeg",
+      "sha256": "0d626c7ccdb4ea4fa7fed45e69b0db2652d82a3ffe1d91e3f4a5751530dcfa8b",
+      "sourceBytes": 152262,
+      "file": "./assets/app-recap-archive/2026/youtube-music-6921a7cac5/0d626c7ccdb4ea4fa7fe.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube Music",
+      "variant": "YouTube Music",
+      "source": "2026/08 YouTube Music/03.jpeg",
+      "sha256": "1216aedecbc80779d80f7d6c9fc457880c6cc718031cfc24019bbcf1cf17cd96",
+      "sourceBytes": 132619,
+      "file": "./assets/app-recap-archive/2026/youtube-music-6921a7cac5/1216aedecbc80779d80f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube Music",
+      "variant": "YouTube Music",
+      "source": "2026/08 YouTube Music/04.jpeg",
+      "sha256": "85b8b607f27c58e846e67ae609b38e87cffbc25092139c7d69f1604c803e7f9a",
+      "sourceBytes": 152389,
+      "file": "./assets/app-recap-archive/2026/youtube-music-6921a7cac5/85b8b607f27c58e846e6.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube Music",
+      "variant": "YouTube Music",
+      "source": "2026/08 YouTube Music/05.jpeg",
+      "sha256": "ea407ab53eb115a81e245e4ae2b4073e45b0302da862e5902e6bf9cc9e634700",
+      "sourceBytes": 110584,
+      "file": "./assets/app-recap-archive/2026/youtube-music-6921a7cac5/ea407ab53eb115a81e24.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube Music",
+      "variant": "YouTube Music",
+      "source": "2026/08 YouTube Music/06.jpeg",
+      "sha256": "c74a9f2498139a614106237de9bd90238d88e612085ad5060666a27ff819346c",
+      "sourceBytes": 160959,
+      "file": "./assets/app-recap-archive/2026/youtube-music-6921a7cac5/c74a9f2498139a614106.webp"
+    },
+    {
+      "year": 2026,
+      "product": "YouTube Music",
+      "variant": "YouTube Music",
+      "source": "2026/08 YouTube Music/07.jpeg",
+      "sha256": "7f0e0560be123c323b1868607d1bf85fcfd386b150bab2cd35658ce54bd34a5e",
+      "sourceBytes": 137945,
+      "file": "./assets/app-recap-archive/2026/youtube-music-6921a7cac5/7f0e0560be123c323b18.webp"
     }
   ]
 }
