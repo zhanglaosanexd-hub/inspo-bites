@@ -1,14 +1,14 @@
 {
-  "version": "20261211-youtube-music",
+  "version": "20261213-amazon-music",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
-      "products": 7,
-      "images": 140,
-      "uniqueImageFiles": 140,
-      "sourceBytes": 299609836,
-      "imageBytes": 21590760,
-      "previewBytes": 1261760
+      "products": 8,
+      "images": 158,
+      "uniqueImageFiles": 158,
+      "sourceBytes": 306053234,
+      "imageBytes": 22304030,
+      "previewBytes": 1446528
     },
     "2025": {
       "products": 58,
@@ -50,9 +50,9 @@
     "2023:images": 35,
     "2022:pages": 957,
     "2022:images": 31,
-    "2026:images": 140
+    "2026:images": 158
   },
-  "sourceImagesMapped": 3114,
+  "sourceImagesMapped": 3132,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -25351,6 +25351,168 @@
       "sha256": "7f0e0560be123c323b1868607d1bf85fcfd386b150bab2cd35658ce54bd34a5e",
       "sourceBytes": 137945,
       "file": "./assets/app-recap-archive/2026/youtube-music-6921a7cac5/7f0e0560be123c323b18.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/01-年度回顾封面.png",
+      "sha256": "25b969014dcd5d5073c97b64bd27d045dd51609b492994aa77ce785b723db430",
+      "sourceBytes": 168696,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/25b969014dcd5d5073c9.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/02-梦想音乐节开箱.png",
+      "sha256": "2863b1a994ded21d3d6109ca1b2f64c6f32d937b95e77cba946b5eb8a2a7c596",
+      "sourceBytes": 342498,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/2863b1a994ded21d3d61.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/03-专属音乐节地图.png",
+      "sha256": "f6cd8ffc7a306bb837673da34b59af6ee6ff871e5714416250d462d41be63501",
+      "sourceBytes": 453482,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/f6cd8ffc7a306bb83767.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/04-音乐节入口.png",
+      "sha256": "16068c440d5103665f75d6c9bef6c9d76683ed68899c9c6b10c76f96a0bb1a54",
+      "sourceBytes": 321974,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/16068c440d5103665f75.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/05-音乐节海报.png",
+      "sha256": "c6e8c5c4d4028fbcdc3e00e0eb477075c8de045f74f38f5f79f89f729397bea4",
+      "sourceBytes": 260204,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/c6e8c5c4d4028fbcdc3e.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/06-演出阵容.png",
+      "sha256": "774226daa193ec6b9630c9943616acf57778f3d8eefe830878f71a341d88af33",
+      "sourceBytes": 416837,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/774226daa193ec6b9630.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/07-艺人-Kumar Sanu.png",
+      "sha256": "832c057772a7d467ff20f351691995c3b2a664b06905af6d7cc8d58975128b14",
+      "sourceBytes": 222042,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/832c057772a7d467ff20.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/08-音乐节现场.png",
+      "sha256": "871194787e29395e17d81c19e2d21777fe064a322a18b82d019928fcfc1b874a",
+      "sourceBytes": 858579,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/871194787e29395e17d8.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/09-艺人-Asha Bhosle.png",
+      "sha256": "b5af2b09d43bee2d1488ed6e1df55b07819e29008ad4f4e6e8972e2086c3ef40",
+      "sourceBytes": 242887,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/b5af2b09d43bee2d1488.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/10-主舞台.png",
+      "sha256": "d2f64272fa6044a5e79f58f73728893bc484dee13fdba5b5eabf16b18bc2bd3f",
+      "sourceBytes": 715985,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/d2f64272fa6044a5e79f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/11-艺人-Lata Mangeshkar.png",
+      "sha256": "6f3881e8de11618930df6279e440562ba014ed0ebc64704a3ea27796b9c9759f",
+      "sourceBytes": 224596,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/6f3881e8de11618930df.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/12-年度收听时长.png",
+      "sha256": "b242b948b526a05d8274f61214187d7235993871748e3f82d12c6eba7254391e",
+      "sourceBytes": 340096,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/b242b948b526a05d8274.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/13-最长连续收听.png",
+      "sha256": "81b5ae7b6865547fd7e97cd4787337c578188042de44b4967a0ea148e12ad1f2",
+      "sourceBytes": 298860,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/81b5ae7b6865547fd7e9.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/14-音乐节徽章揭晓.png",
+      "sha256": "bc2e244f6d3b11b04948870377f3cb8665b350269f876f8594b8e30b57e3eec9",
+      "sourceBytes": 304218,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/bc2e244f6d3b11b04948.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/15-听众徽章-The Legacy Fan.png",
+      "sha256": "0b776d52754f4fd4d98b0fc8e5de991da1c8a6e073d550994fbf18b544486c3d",
+      "sourceBytes": 315429,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/0b776d52754f4fd4d98b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/16-年度艺人引言.png",
+      "sha256": "c3bd217a449560b4747004ad7bcd26eaa287404fc847215dd6c4d965347d4ff8",
+      "sourceBytes": 440671,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/c3bd217a449560b47470.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/17-年度最爱艺人.png",
+      "sha256": "93327782b5432a2d4f402de082bb50b467f97b92abc9965c3d684974e0265bb6",
+      "sourceBytes": 251304,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/93327782b5432a2d4f40.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Amazon Music",
+      "variant": "Amazon Music",
+      "source": "2026/07 Amazon Music Delivered 2026/18-头号听众卡.png",
+      "sha256": "15d019e5e72e45f4a45e4126a8287d3e666c6a72f0e7d707d4d8ef96dad09d22",
+      "sourceBytes": 265040,
+      "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/15d019e5e72e45f4a45e.webp"
     }
   ]
 }
