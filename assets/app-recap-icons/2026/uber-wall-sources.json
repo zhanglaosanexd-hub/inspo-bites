@@ -1,0 +1,28 @@
+[
+  {
+    "product": "Uber",
+    "sourceKind": "User-provided original logo",
+    "verifiedAt": "2026-12-14",
+    "originalWidth": 447,
+    "originalHeight": 447,
+    "sourceSha256": "bc7636979abe295d20d05d2d5f9495d5a309dddc58dd9adeda396c93266f8acd",
+    "file": "./assets/app-recap-icons/2026/uber-eb67c17ff6.webp",
+    "width": 128,
+    "height": 128,
+    "bytes": 1530,
+    "sha256": "eb67c17ff628be6435bc5c1092023f3bc56e43b63ebf8c28bd59cf2da1e68ca2"
+  },
+  {
+    "product": "Uber Eats",
+    "sourceKind": "User-provided original logo",
+    "verifiedAt": "2026-12-14",
+    "originalWidth": 640,
+    "originalHeight": 640,
+    "sourceSha256": "c8cbcfe892bcfdae4a3849a2b883ced5819c3ca9c667445466d4eabfbde85d32",
+    "file": "./assets/app-recap-icons/2026/uber-eats-0a99cca9b9.webp",
+    "width": 128,
+    "height": 128,
+    "bytes": 5608,
+    "sha256": "0a99cca9b9b14062ba1b5c5f094b0f3ae06ab2053f134176b6106be285e1dbb9"
+  }
+]

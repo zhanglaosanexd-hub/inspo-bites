@@ -1,4 +1,4 @@
-import { renderAppIconWall } from "./app-recap-products.js?v=20261102-recap-marquee-v2";
+import { renderAppIconWall } from "./app-recap-products.js?v=20261214-uber-logos";
 
 const state = {
   section: "inspiration",

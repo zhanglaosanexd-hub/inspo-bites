@@ -5,6 +5,14 @@ const PRODUCT_ALIASES = new Map([
   ["新浪", "微博"],
 ]);
 
+// A joint report has one place in the gallery and modal, but one wall button per app.
+const SHARED_REPORT_APPS = new Map([
+  ["uber & uber eats", [
+    { name: "Uber", icon: "./assets/app-recap-icons/2026/uber-eb67c17ff6.webp" },
+    { name: "Uber Eats", icon: "./assets/app-recap-icons/2026/uber-eats-0a99cca9b9.webp" },
+  ]],
+]);
+
 const wallStates = new WeakMap();
 
 function cleanName(value) {
@@ -97,7 +105,7 @@ function element(doc, tag, className, text) {
   return node;
 }
 
-function createProductButton(doc, product, products, onOpen, index, duplicate = false) {
+function createProductButton(doc, product, onOpen, index, duplicate = false) {
   // Visual copies are pointer targets; only the original buttons enter the
   // accessibility tree and keyboard order.
   const button = element(doc, duplicate ? "span" : "button", "app-icon-button");
@@ -133,9 +141,7 @@ function createProductButton(doc, product, products, onOpen, index, duplicate = 
   }
 
   button.append(icon);
-  button.addEventListener("click", () => {
-    if (typeof onOpen === "function") onOpen(product, products);
-  });
+  button.addEventListener("click", onOpen);
   return button;
 }
 
@@ -159,7 +165,12 @@ export function renderAppIconWall(container, {
     return [];
   }
 
-  const products = groupAppRecapProducts(records, { icons, iconItems });
+  const groups = groupAppRecapProducts(records, { icons, iconItems });
+  const products = groups.flatMap((group) => {
+    const apps = SHARED_REPORT_APPS.get(group.key);
+    if (!apps) return [group];
+    return apps.map((app) => ({ ...app, imageCount: group.imageCount, reportGroup: group }));
+  });
   const doc = container.ownerDocument;
   const win = doc.defaultView;
   container.replaceChildren();
@@ -180,7 +191,7 @@ export function renderAppIconWall(container, {
   header.append(heading);
   const lanes = element(doc, "div", "app-icon-lanes");
   container.append(header, lanes);
-  const originals = new Map();
+  const originals = [];
   const rows = [];
 
   const revealButton = (button) => {
@@ -192,13 +203,13 @@ export function renderAppIconWall(container, {
     if (target.left < bounds.left + 4) row.scrollLeft += target.left - bounds.left - 4;
     else if (target.right > bounds.right - 4) row.scrollLeft += target.right - bounds.right + 4;
   };
-  const openProduct = (product, collection, duplicate) => {
+  const openProduct = (product, index, duplicate) => {
     if (duplicate) {
-      const original = originals.get(product.key);
+      const original = originals[index];
       revealButton(original);
       original?.focus({ preventScroll: true });
     }
-    if (typeof onOpen === "function") onOpen(product, collection);
+    if (typeof onOpen === "function") onOpen(product.reportGroup || product, groups);
   };
 
   for (let rowIndex = 0; rowIndex < 2; rowIndex += 1) {
@@ -215,9 +226,9 @@ export function renderAppIconWall(container, {
       const set = element(doc, "div", `app-icon-set${duplicate ? " app-icon-repeat" : ""}`);
       if (duplicate) set.setAttribute("aria-hidden", "true");
       entries.forEach(({ product, index }) => {
-        const button = createProductButton(doc, product, products,
-          (selected, collection) => openProduct(selected, collection, duplicate), index, duplicate);
-        if (!duplicate) originals.set(product.key, button);
+        const button = createProductButton(doc, product,
+          () => openProduct(product, index, duplicate), index, duplicate);
+        if (!duplicate) originals[index] = button;
         set.append(button);
       });
       return set;
@@ -247,7 +258,7 @@ export function renderAppIconWall(container, {
     else if (event.key === "End") target = products.length - 1;
     else if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
     event.preventDefault();
-    const targetButton = originals.get(products[target].key);
+    const targetButton = originals[target];
     revealButton(targetButton);
     targetButton.focus({ preventScroll: true });
   });
@@ -301,5 +312,5 @@ export function renderAppIconWall(container, {
       container.classList.remove("is-looping");
     },
   });
-  return products;
+  return groups;
 }
