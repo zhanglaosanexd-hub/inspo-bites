@@ -1,14 +1,14 @@
 {
-  "version": "20261213-amazon-music",
+  "version": "20261214-uber-eats",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
-      "products": 8,
-      "images": 158,
-      "uniqueImageFiles": 158,
-      "sourceBytes": 306053234,
-      "imageBytes": 22304030,
-      "previewBytes": 1446528
+      "products": 9,
+      "images": 169,
+      "uniqueImageFiles": 169,
+      "sourceBytes": 307750876,
+      "imageBytes": 23357612,
+      "previewBytes": 1559112
     },
     "2025": {
       "products": 58,
@@ -50,9 +50,9 @@
     "2023:images": 35,
     "2022:pages": 957,
     "2022:images": 31,
-    "2026:images": 158
+    "2026:images": 169
   },
-  "sourceImagesMapped": 3132,
+  "sourceImagesMapped": 3143,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -25513,6 +25513,105 @@
       "sha256": "15d019e5e72e45f4a45e4126a8287d3e666c6a72f0e7d707d4d8ef96dad09d22",
       "sourceBytes": 265040,
       "file": "./assets/app-recap-archive/2026/amazon-music-2faf9cfdec/15d019e5e72e45f4a45e.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/01｜开场动画.webp",
+      "sha256": "f963fdb75bde6c1dd8dd66355884eaf7e5f5b2e5c6edde36e86ea621cc2f481c",
+      "sourceBytes": 149628,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/f963fdb75bde6c1dd8dd.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/02｜年度出行距离.webp",
+      "sha256": "fc61c4fc8594b11dc382f26936827535273e58d37ad2afbad271ff30d087e610",
+      "sourceBytes": 87558,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/fc61c4fc8594b11dc382.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/03｜最常用车型.webp",
+      "sha256": "99425704e1150d2017046f3204ef75f96396c5e5f5055f346314e4ae1859a4c8",
+      "sourceBytes": 175682,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/99425704e1150d201704.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/04｜年度灵魂城市.webp",
+      "sha256": "b85a00f2efa6821405629b2324bdb70076fc114d4854936955c259af65309040",
+      "sourceBytes": 189530,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/b85a00f2efa682140562.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/05｜年度活跃星座季.webp",
+      "sha256": "5fe833e6efef0303fbb8d19d9270e3767dad88d5e91a9e044a1ee2962b44eff5",
+      "sourceBytes": 177426,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/5fe833e6efef0303fbb8.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/06｜出行习惯解读.webp",
+      "sha256": "2d23ca58b2f843269d49611261fd7b1c25b54aca6e2b2f81eca397df5d6aa24e",
+      "sourceBytes": 126290,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/2d23ca58b2f843269d49.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/07｜年度天使数字.webp",
+      "sha256": "6f244d6c9af8b4c86507e4493604c728628ee170d8325de81a5235bc3b73cb5f",
+      "sourceBytes": 140264,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/6f244d6c9af8b4c86507.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/08｜三大美食偏好.webp",
+      "sha256": "5afaba0a3127eb7fad7e9c183255ac82859f6eab075dac384b50d613fa3acec4",
+      "sourceBytes": 134432,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/5afaba0a3127eb7fad7e.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/09｜Uber One 年度节省.webp",
+      "sha256": "ac2954e2c42179a50d433cdee17ffb13d0d9acc308d7cc926336c4ae0df9ae2d",
+      "sourceBytes": 137186,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/ac2954e2c42179a50d43.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/10｜年度乘客评分.webp",
+      "sha256": "53271bc311efb793d8209ca5d13891a7943f6c1f851b3a376fb1fa8b4a273ffb",
+      "sourceBytes": 146408,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/53271bc311efb793d820.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Uber & Uber Eats",
+      "variant": "Uber & Uber Eats",
+      "source": "2026/09 Uber & Uber Eats/11｜年度塔罗人格.webp",
+      "sha256": "212fc91970fb1a27cdd6b910f1fcfd7025b1c1a313316636bf9f56c0dcdcf3e6",
+      "sourceBytes": 233238,
+      "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/212fc91970fb1a27cdd6.webp"
     }
   ]
 }

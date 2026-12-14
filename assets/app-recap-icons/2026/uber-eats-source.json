@@ -1,0 +1,16 @@
+{
+  "product": "Uber & Uber Eats",
+  "sourceFile": null,
+  "sourceUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/94/20/78/94207816-60a2-d250-48bc-2343508b4ff0/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg",
+  "sourcePage": "https://apps.apple.com/us/app/uber-rides-eats-hotels/id368677368",
+  "sourceKind": "Official Uber App Store icon",
+  "verifiedAt": "2026-12-14",
+  "originalWidth": 512,
+  "originalHeight": 512,
+  "sourceSha256": "fb0065d0a5fcd1774809f47171983e026b97093a0cbd32231549d3f190d4129a",
+  "file": "./assets/app-recap-icons/2026/uber-eats.webp",
+  "width": 128,
+  "height": 128,
+  "bytes": 1532,
+  "sha256": "352146ebac40cc9ae2defca0ef528ea4633f5681d4fb01e5cbc3383a560be8c3"
+}

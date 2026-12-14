@@ -58,5 +58,6 @@ window.INSPO_APP_RECAP_ICONS = {
   "Apple Podcasts": "./assets/app-recap-icons/2026/apple-podcasts.webp",
   "YouTube": "./assets/app-recap-icons/2026/youtube.webp",
   "YouTube Music": "./assets/app-recap-icons/2026/youtube-music.webp",
-  "Amazon Music": "./assets/app-recap-icons/2026/amazon-music.webp"
+  "Amazon Music": "./assets/app-recap-icons/2026/amazon-music.webp",
+  "Uber & Uber Eats": "./assets/app-recap-icons/2026/uber-eats.webp"
 };
