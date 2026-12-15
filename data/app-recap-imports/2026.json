@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "version": "20261214-uber-eats",
+  "version": "20261215-shanbay",
   "publishedAt": "2026-12-08T00:00:00.000Z",
   "products": [
     {"folder":"01 Bonjour","product":"Bonjour","category":"效率","cover":"0.png","expectedImages":16,"icon":"./assets/app-recap-icons/2026/bonjour.webp"},
@@ -11,6 +11,7 @@
     {"folder":"06 YouTube","product":"YouTube","category":"娱乐","cover":"01-年度回顾开场.png","expectedImages":20,"icon":"./assets/app-recap-icons/2026/youtube.webp","publishedAt":"2026-12-08T09:44:02.000Z"},
     {"folder":"07 Amazon Music Delivered 2026","product":"Amazon Music","category":"音乐","cover":"01-年度回顾封面.png","expectedImages":18,"icon":"./assets/app-recap-icons/2026/amazon-music.webp","publishedAt":"2026-12-13T14:46:59.000Z"},
     {"folder":"08 YouTube Music","product":"YouTube Music","category":"音乐","cover":"01.jpeg","expectedImages":7,"icon":"./assets/app-recap-icons/2026/youtube-music.webp","publishedAt":"2026-12-11T05:11:57.000Z"},
-    {"folder":"09 Uber & Uber Eats","product":"Uber & Uber Eats","category":"旅游","cover":"01｜开场动画.webp","expectedImages":11,"icon":"./assets/app-recap-icons/2026/uber-eats.webp","publishedAt":"2026-12-14T03:03:02.000Z"}
+    {"folder":"09 Uber & Uber Eats","product":"Uber & Uber Eats","category":"旅游","cover":"01｜开场动画.webp","expectedImages":11,"icon":"./assets/app-recap-icons/2026/uber-eats.webp","publishedAt":"2026-12-14T03:03:02.000Z"},
+    {"folder":"10 扇贝单词","product":"扇贝单词","category":"教育","cover":"1.png","expectedImages":12,"icon":"./assets/app-recap-icons/2026/shanbay-8dc528d5c5.webp","publishedAt":"2026-12-15T08:09:54.000Z"}
   ]
 }

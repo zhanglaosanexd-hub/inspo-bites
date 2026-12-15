@@ -59,5 +59,6 @@ window.INSPO_APP_RECAP_ICONS = {
   "YouTube": "./assets/app-recap-icons/2026/youtube.webp",
   "YouTube Music": "./assets/app-recap-icons/2026/youtube-music.webp",
   "Amazon Music": "./assets/app-recap-icons/2026/amazon-music.webp",
-  "Uber & Uber Eats": "./assets/app-recap-icons/2026/uber-eats.webp"
+  "Uber & Uber Eats": "./assets/app-recap-icons/2026/uber-eats.webp",
+  "扇贝单词": "./assets/app-recap-icons/2026/shanbay-8dc528d5c5.webp"
 };

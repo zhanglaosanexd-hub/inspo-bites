@@ -1,14 +1,14 @@
 {
-  "version": "20261214-uber-eats",
+  "version": "20261215-shanbay",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
-      "products": 9,
-      "images": 169,
-      "uniqueImageFiles": 169,
-      "sourceBytes": 307750876,
-      "imageBytes": 23357612,
-      "previewBytes": 1559112
+      "products": 10,
+      "images": 181,
+      "uniqueImageFiles": 181,
+      "sourceBytes": 318609230,
+      "imageBytes": 24393780,
+      "previewBytes": 1798840
     },
     "2025": {
       "products": 58,
@@ -50,9 +50,9 @@
     "2023:images": 35,
     "2022:pages": 957,
     "2022:images": 31,
-    "2026:images": 169
+    "2026:images": 181
   },
-  "sourceImagesMapped": 3143,
+  "sourceImagesMapped": 3155,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -25612,6 +25612,114 @@
       "sha256": "212fc91970fb1a27cdd6b910f1fcfd7025b1c1a313316636bf9f56c0dcdcf3e6",
       "sourceBytes": 233238,
       "file": "./assets/app-recap-archive/2026/uber-uber-eats-e4b89348d5/212fc91970fb1a27cdd6.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/1.png",
+      "sha256": "719800e544a0398f1286a9779e634abb6fe0848cb92231ab670dc8c0da18ae4e",
+      "sourceBytes": 1029632,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/719800e544a0398f1286.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/2.png",
+      "sha256": "3a666bca68536fecd03bdef6593545796803815cc24bed684573c19dae96a960",
+      "sourceBytes": 716524,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/3a666bca68536fecd03b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/3.png",
+      "sha256": "cbfacc450801f554d4ae79ccb55064715f38b54a72649ca6a9fb818a14ca0bff",
+      "sourceBytes": 585652,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/cbfacc450801f554d4ae.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/4.png",
+      "sha256": "a527c4d2704776dad24b089a4eee7e0a788bef9055668ba53bae35734d8c25f1",
+      "sourceBytes": 765653,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/a527c4d2704776dad24b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/5.png",
+      "sha256": "2fbaa9cf0140c7dcbb469ce1886621c57b7ad4f58c370c1e126925c6390d30fb",
+      "sourceBytes": 887024,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/2fbaa9cf0140c7dcbb46.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/6.png",
+      "sha256": "54cc335e153f638fa4ff217bf632b4a2210d81c048fa1d456add41746bd508c8",
+      "sourceBytes": 943201,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/54cc335e153f638fa4ff.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/7.png",
+      "sha256": "0bd0aa79fecfb48966c32faf61197b61db59df11ab2970a4ddf8680c2d76d089",
+      "sourceBytes": 1075745,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/0bd0aa79fecfb48966c3.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/8.png",
+      "sha256": "4c9cadef4f997bef6262f4d5a6d218252545ac85629a75e0c1edd9236a7e676d",
+      "sourceBytes": 823579,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/4c9cadef4f997bef6262.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/9.png",
+      "sha256": "ad6bf76893fd54b1b4997d0efc865b5defae8717ac034ab50a06ae661a5b42d0",
+      "sourceBytes": 1016716,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/ad6bf76893fd54b1b499.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/10.png",
+      "sha256": "98ee4f979c5c5e5f0d72ad7217b884d2dcc60aa163ca243d67eff5745f38187d",
+      "sourceBytes": 902247,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/98ee4f979c5c5e5f0d72.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/11.png",
+      "sha256": "2af43b9eda2309a6dfe7110a4c7499d35387b5bbcefa3c940a36a89521f12bf6",
+      "sourceBytes": 1217029,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/2af43b9eda2309a6dfe7.webp"
+    },
+    {
+      "year": 2026,
+      "product": "扇贝单词",
+      "variant": "扇贝单词",
+      "source": "2026/10 扇贝单词/12.png",
+      "sha256": "61f97f9d49883e0f3d08a3a8d97e549d2b424e2cdffe727c2c72f77dcf42dedd",
+      "sourceBytes": 895352,
+      "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/61f97f9d49883e0f3d08.webp"
     }
   ]
 }
