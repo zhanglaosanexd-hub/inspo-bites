@@ -2,18 +2,36 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import vm from "node:vm";
 
-const now = Date.parse("2026-12-08T12:00:00.000Z");
+let now = Date.parse("2026-12-08T12:00:00.000Z");
 const hour = 3600000;
 class FixedDate extends Date {
   constructor(...args) { super(...(args.length ? args : [now])); }
   static now() { return now; }
 }
 let timeout;
+const tabs = ["inspiration", "ux-bites", "app-recap"].map((section) => {
+  const label = {
+    badge: null,
+    querySelector: () => label.badge,
+    insertAdjacentHTML(position, html) {
+      assert.equal(position, "beforeend");
+      assert.equal(html, run("NEW_BADGE"));
+      assert.equal(label.badge, null, "Only one badge per tab");
+      label.badge = { remove() { label.badge = null; } };
+    },
+  };
+  return { dataset: { section }, querySelector: () => label };
+});
+const elements = {
+  ".section-nav": { querySelectorAll: () => tabs },
+  "#gallery": { querySelectorAll: () => [] },
+};
+const markedTabs = () => tabs.filter(tab => tab.querySelector().badge).map(tab => tab.dataset.section);
 const context = {
   Date: FixedDate, URL, AbortController, console, navigator: {},
   window: { matchMedia: () => ({ matches: false }), setTimeout: (fn, delay) => { timeout = { fn, delay }; return 1; } },
-  document: { querySelector: () => null, baseURI: "https://site.test/" },
-  clearTimeout: () => {},
+  document: { querySelector: selector => elements[selector] || null, baseURI: "https://site.test/" },
+  clearTimeout: () => { timeout = undefined; },
 };
 vm.createContext(context);
 const source = (await readFile(new URL("../script.js", import.meta.url), "utf8"))
@@ -51,14 +69,42 @@ for (const section of ["inspiration", "ux-bites", "app-recap"]) {
     cover: "./cover.webp", preview: "./cover.preview.webp", coverWidth: 200, coverHeight: 400,
     appYear: "2026", imageCount: 20, createdAt: iso(hour) };
   const html = run("createCard(item)");
-  assert.match(html, /class="new-badge"[^>]*>new<\/span>/, section);
+  assert.match(html, /<svg class="new-badge"[^>]*aria-label="48 小时内更新"/, section);
+  assert.ok(html.includes(run("NEW_BADGE")), section);
   context.item.createdAt = iso(49 * hour);
   assert.doesNotMatch(run("createCard(item)"), /class="new-badge"/, section);
 }
 
-context.item = { createdAt: iso(48 * hour - 1000) };
-run("visibleItems = [item]; scheduleNewBadgeExpiry()");
+context.allItems = [
+  { section: "inspiration", createdAt: iso(49 * hour) },
+  { section: "ux-bites", createdAt: iso(48 * hour - 1000) },
+  { section: "ux-bites", updatedAt: iso(48 * hour - 3000) },
+  { section: "app-recap", createdAt: iso(48 * hour - 2000) },
+];
+run("items = allItems; visibleItems = []; syncSectionBadges()");
+assert.deepEqual(markedTabs(), ["ux-bites", "app-recap"], "Include inactive and filtered-out cards");
 assert.equal(timeout.delay, 1001, "Expiration must be scheduled at the boundary without rerendering media");
+now += timeout.delay;
+timeout.fn();
+assert.deepEqual(markedTabs(), ["ux-bites", "app-recap"], "Another card is still new");
+now += timeout.delay;
+timeout.fn();
+assert.deepEqual(markedTabs(), ["ux-bites"]);
+now += timeout.delay;
+timeout.fn();
+assert.deepEqual(markedTabs(), []);
+assert.equal(timeout, undefined);
+
+context.local = { sections: tabs.map(tab => ({ id: tab.dataset.section })), items: context.allItems };
+context.remote = { ...context.local, items: [...context.allItems, { section: "ux-bites", createdAt: iso(0) }] };
+run("applyCollectionData(local); loadRemoteCollectionData = async () => remote");
+await run("hydrateRemoteCollectionData(local)");
+assert.deepEqual(markedTabs(), ["ux-bites"], "An inactive tab must update even if the active gallery is unchanged");
+context.remote = { ...context.local };
+await run("hydrateRemoteCollectionData(local)");
+assert.deepEqual(markedTabs(), [], "Removing the last new item clears its tab");
+assert.equal(timeout, undefined);
+
 context.recapItems = [
   { id: "earlier", section: "app-recap", appYear: "2026", createdAt: iso(5 * hour), dateAdded: "2026-12-08", tags: [] },
   { id: "legacy", section: "app-recap", appYear: "2025", createdAt: iso(0), dateAdded: "2026-12-08", tags: [] },
@@ -66,4 +112,4 @@ context.recapItems = [
 ];
 run("state.section = 'app-recap'; state.sort = 'recent'; items = recapItems");
 assert.equal(run("getVisibleItems().map(item => item.id).join(',')"), "youtube,earlier,legacy", "Keep years newest first and prioritize the latest same-day update");
-console.log("PASS: 48h boundaries, update/create timestamps, invalid/future dates, merge/fingerprint, all card types and automatic expiry scheduling");
+console.log("PASS: 48h boundaries, timestamps, merge/fingerprint, all covers, tab badges and automatic expiry");

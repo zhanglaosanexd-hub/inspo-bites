@@ -64,7 +64,9 @@ In production, `/admin/` falls back to Decap CMS and writes changes back to the 
 
 The 2022–2026 archive uses a lightweight `data/app-recap-index.js` catalog.
 Cards in all sections show `new` for 48 hours after the latest valid creation or
-item-level update time. Labels expire automatically without reloading media.
+item-level update time. A section tab shows the same mark in pink while any
+card in that section is new, regardless of search or filters. Both marks expire
+automatically without reloading media.
 Yuque document timestamps do not mark every record as updated. Incremental archive
 imports preserve creation dates and update timestamps only for editorial changes;
 regenerating thumbnails or caches does not restart the badge window.

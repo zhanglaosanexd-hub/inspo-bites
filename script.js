@@ -127,6 +127,11 @@ const FILTER_LABELS = {
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 const NEW_WINDOW_MS = 48 * HOUR_MS;
+const NEW_BADGE = `<svg class="new-badge" viewBox="0 0 59 34" role="img" aria-label="48 小时内更新"
+  fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="2" d="M32 1.5C21.7 1 10.3 5 5 12.1C1.2 17.1.6 23.6 5.8 27.5C11 31.2 19.4 32.6 27.3 32.4C41 32.2 54.1 28.6 56.6 17C59.4 5.2 47.1 2.2 32 1.5Z"/>
+  <path stroke-width="2.5" d="M13.1 14.3L12.6 22.3C13.8 17.8 16.9 12.5 18.4 14.5C20 16.6 17.5 22.3 21.2 22.1C24.6 22 29.5 15.7 26.6 14.3C23.7 12.9 20.7 21.8 24.9 22C28.6 22.3 30.9 17.4 31.7 14.4C31.2 23.7 34.9 25.5 36.3 16.2C37 24.1 41.8 23.8 42.7 13.3"/>
+</svg>`;
 const GALLERY_GAP = 14;
 const GALLERY_DEFAULT_COLUMNS = 4;
 const GALLERY_MIN_CARD_WIDTH = 260;
@@ -224,7 +229,11 @@ async function hydrateRemoteCollectionData(localData) {
   const beforeFingerprint = getCollectionFingerprint();
   applyCollectionData(remoteData);
   state.section = sections[activeSection]?.id || sectionList[0]?.id || "";
-  if (getCollectionFingerprint() === beforeFingerprint) return;
+  if (getCollectionFingerprint() === beforeFingerprint) {
+    // An inactive section can change without needing to reload the current gallery.
+    syncSectionBadges();
+    return;
+  }
   renderSidebar();
   render();
 }
@@ -953,6 +962,7 @@ function renderSidebar() {
       `,
     )
     .join("");
+  syncSectionBadges();
 }
 
 function render() {
@@ -1054,6 +1064,7 @@ function renderGallery() {
 
   const filtered = getVisibleItems();
   visibleItems = filtered;
+  gallery.dataset.section = state.section;
   itemCount.textContent = `${getDisplayItemCount(filtered)} ${state.section === "app-recap" ? "张截图" : "条内容"}`;
 
   const recentDate = getRecentDate(items.filter((item) => item.section === state.section));
@@ -1068,7 +1079,6 @@ function renderGallery() {
   if (state.section === "app-recap") bindAppRecapGalleryImages();
   else bindGalleryImageLoading();
   emptyState.hidden = filtered.length > 0;
-  scheduleNewBadgeExpiry();
 }
 
 function getDisplayItemCount(filtered) {
@@ -2423,10 +2433,14 @@ function formatUpdatedText(date) {
 }
 
 function isNewItem(item) {
-  const updatedAt = getLatestUpdateAt(item);
-  if (!updatedAt) return false;
-  const age = Date.now() - updatedAt.getTime();
-  return age >= 0 && age <= NEW_WINDOW_MS;
+  return Boolean(getNewBadgeExpiry(item, Date.now()));
+}
+
+function getNewBadgeExpiry(item, now) {
+  const updatedAt = getLatestUpdateAt(item)?.getTime();
+  if (updatedAt == null || updatedAt > now) return 0;
+  const expiresAt = updatedAt + NEW_WINDOW_MS + 1;
+  return expiresAt > now ? expiresAt : 0;
 }
 
 function getLatestUpdateAt(item) {
@@ -2437,7 +2451,13 @@ function getLatestUpdateAt(item) {
 }
 
 function createNewBadge(item) {
-  return isNewItem(item) ? `<span class="new-badge" aria-label="48 小时内更新">new</span>` : "";
+  return isNewItem(item) ? NEW_BADGE : "";
+}
+
+function setNewBadge(container, show) {
+  const badge = container.querySelector(".new-badge");
+  if (show && !badge) container.insertAdjacentHTML("beforeend", NEW_BADGE);
+  if (!show) badge?.remove();
 }
 
 function refreshNewBadges() {
@@ -2445,20 +2465,28 @@ function refreshNewBadges() {
   gallery.querySelectorAll("[data-detail-id]").forEach((trigger) => {
     const item = byId.get(trigger.dataset.detailId);
     const frame = trigger.closest(".media-frame");
-    if (!item || !frame) return;
-    const badge = frame.querySelector(".new-badge");
-    if (isNewItem(item) && !badge) frame.insertAdjacentHTML("beforeend", createNewBadge(item));
-    else if (!isNewItem(item)) badge?.remove();
+    if (item && frame) setNewBadge(frame, isNewItem(item));
   });
-  scheduleNewBadgeExpiry();
+  syncSectionBadges();
 }
 
-function scheduleNewBadgeExpiry() {
+function syncSectionBadges() {
   clearTimeout(newBadgeRefreshTimer);
-  const expirations = visibleItems.filter(isNewItem)
-    .map((item) => getLatestUpdateAt(item).getTime() + NEW_WINDOW_MS + 1);
-  if (!expirations.length) return;
-  newBadgeRefreshTimer = window.setTimeout(refreshNewBadges, Math.max(1, Math.min(...expirations) - Date.now()));
+  const now = Date.now();
+  const updatedSections = new Set();
+  let nextExpiry = Infinity;
+  for (const item of items) {
+    const expiresAt = getNewBadgeExpiry(item, now);
+    if (!expiresAt) continue;
+    updatedSections.add(item.section);
+    nextExpiry = Math.min(nextExpiry, expiresAt);
+  }
+  sectionNav.querySelectorAll(".section-link").forEach((button) => {
+    setNewBadge(button.querySelector("span"), updatedSections.has(button.dataset.section));
+  });
+  if (Number.isFinite(nextExpiry)) {
+    newBadgeRefreshTimer = window.setTimeout(refreshNewBadges, Math.max(1, nextExpiry - Date.now()));
+  }
 }
 
 function getCreatedAt(item) {

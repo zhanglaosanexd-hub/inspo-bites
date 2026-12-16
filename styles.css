@@ -139,15 +139,19 @@ body.detail-open .content {
 }
 
 .section-link span {
+  display: inline-flex;
+  align-items: center;
   color: inherit;
   font-size: 13px;
   font-weight: 720;
+  white-space: nowrap;
 }
 
 .section-link small {
   color: inherit;
   font-size: 11px;
   font-weight: 620;
+  white-space: nowrap;
 }
 
 .section-link:hover,
@@ -156,7 +160,7 @@ body.detail-open .content {
   background: var(--surface-soft);
 }
 
-.section-link.is-active span::after {
+.section-link.is-active span:not(:has(.new-badge))::after {
   content: "";
   display: inline-block;
   width: 6px;
@@ -164,7 +168,12 @@ body.detail-open .content {
   margin-left: 6px;
   border-radius: 999px;
   background: var(--ink);
-  vertical-align: 1px;
+}
+
+.section-link .new-badge {
+  width: 30px;
+  margin-left: 4px;
+  color: #F900A4;
 }
 
 .sidebar-footer {
@@ -1341,34 +1350,46 @@ h1 {
 }
 
 .new-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  padding: 0 10px;
-  border: 1.5px solid rgba(153, 75, 236, 0.82);
-  border-radius: 8px;
-  color: #8a46d8;
-  background: rgba(153, 75, 236, 0.18);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 6px 18px rgba(42, 20, 62, 0.12);
-  font-size: 11px;
-  line-height: 1;
-  font-weight: 820;
-  letter-spacing: 0;
+  display: block;
+  flex-shrink: 0;
+  height: auto;
   pointer-events: none;
-  backdrop-filter: blur(8px);
+}
+
+.media-frame > .new-badge {
+  position: absolute;
+  top: clamp(8px, 4%, 12px);
+  left: clamp(8px, 4%, 12px);
+  z-index: 5;
+  width: clamp(38px, 16%, 54px);
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/* UX Bites covers have a title on the left and a publisher logo on the right. */
+.gallery[data-section="ux-bites"]:not(.is-uniform) .new-badge {
+  top: 1.5%;
+  left: 50%;
+  width: min(12%, 48px);
+  transform: translateX(-50%);
+}
+
+/* Keep the strokes legible over cropped screenshots and detailed artwork. */
+.gallery[data-section="ux-bites"].is-uniform .new-badge,
+.app-recap-card .new-badge {
+  mix-blend-mode: normal;
+  --badge-fill: rgb(0 0 0 / 58%);
+}
+
+.new-badge path:first-child {
+  fill: var(--badge-fill, none);
 }
 
 .app-recap-card .new-badge {
   top: auto;
   left: auto;
-  right: 12px;
-  bottom: 12px;
+  right: clamp(8px, 4%, 12px);
+  bottom: clamp(8px, 4%, 12px);
 }
 
 .tag {
@@ -2051,6 +2072,12 @@ h1 {
   }
 }
 
+@media (min-width: 761px) and (max-width: 1060px) {
+  .section-nav {
+    margin-inline: -9px;
+  }
+}
+
 @media (max-width: 1060px) {
   :root {
     --sidebar: 196px;
@@ -2280,6 +2307,20 @@ h1 {
     width: 100%;
     max-height: min(78vh, 620px);
     padding: 20px;
+  }
+}
+
+@media (max-width: 374px) {
+  .section-nav {
+    gap: 3px;
+  }
+
+  .section-link {
+    padding-inline: 4px;
+  }
+
+  .section-link span {
+    font-size: 12px;
   }
 }
 
