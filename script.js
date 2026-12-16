@@ -610,6 +610,16 @@ function switchSection(sectionId, { updateUrl = true } = {}) {
 }
 
 function bindEvents() {
+  function suppressRecapImageAction(event) {
+    if (event.target.closest(".app-recap-card .media-frame, .app-recap-shot, .is-app-recap-preview img")) {
+      event.preventDefault();
+    }
+  }
+  for (const container of [gallery, detailPreview]) {
+    container.addEventListener("contextmenu", suppressRecapImageAction);
+    container.addEventListener("dragstart", suppressRecapImageAction);
+  }
+
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refreshNewBadges();
   });
@@ -1160,7 +1170,7 @@ function createAppRecapCard(item, priorityIndex = 0) {
         <button class="media-link" type="button" data-detail-id="${escapeHtml(item.id)}" aria-label="查看 ${itemTitle} ${getAppRecapYear(item) || ""} 年度回顾详情">
           ${
             cover
-              ? `<img class="app-recap-cover" ${isEager ? "src" : "data-recap-gallery-src"}="${cover}"${dimensions} alt="${itemTitle}" loading="eager" fetchpriority="${isEager ? "high" : "auto"}" decoding="async" referrerpolicy="no-referrer" />`
+              ? `<img class="app-recap-cover" draggable="false" ${isEager ? "src" : "data-recap-gallery-src"}="${cover}"${dimensions} alt="${itemTitle}" loading="eager" fetchpriority="${isEager ? "high" : "auto"}" decoding="async" referrerpolicy="no-referrer" />`
               : createMediaMarkup(item, { eager: isEager })
           }
         </button>
@@ -1396,6 +1406,7 @@ function createAppRecapStrip(item, materials) {
               ${material.reportYear ? `<figcaption class="app-recap-shot-label">${escapeHtml(material.reportYear)} · ${material.reportPage} / ${material.reportCount}</figcaption>` : ""}
               <img
                 class="app-recap-shot-image"
+                draggable="false"
                 data-recap-src="${escapeHtml(material.file)}"${preview ? ` data-recap-preview="${escapeHtml(preview)}"` : ""}${dimensions}
                 alt="${escapeHtml(material.caption || `${item.title} ${getAppRecapYear(item)} 截图 ${index + 1}`)}"
                 loading="eager"

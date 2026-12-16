@@ -784,6 +784,20 @@ h1 {
   background: transparent;
 }
 
+.app-recap-card .media-frame,
+.app-recap-shot,
+.is-app-recap-preview img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.app-recap-card .media-link img,
+.app-recap-shot img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
 .app-recap-card-caption {
   display: flex;
   align-items: baseline;
