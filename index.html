@@ -10,7 +10,7 @@
     <title>Inspo.design - 设计与 UX 收藏</title>
     <link rel="modulepreload" href="./app-recap-products.js?v=20261214-uber-logos" />
     <link rel="icon" type="image/png" href="./assets/inspo-bites-logo.png?v=20260710-presence-heartbeat" />
-    <link rel="stylesheet" href="./styles.css?v=20261216-recap-images" />
+    <link rel="stylesheet" href="./styles.css?v=20261216-recap-history" />
     <link rel="stylesheet" href="./app-recap-icons.css?v=20261102-recap-marquee-v2" />
   </head>
   <body>
@@ -218,10 +218,14 @@
         </div>
 
         <p class="detail-section" id="detail-section">设计灵感</p>
-        <h2 id="detail-title"></h2>
+        <h2 id="detail-title" tabindex="-1"></h2>
         <p class="detail-author" id="detail-author"></p>
         <p class="detail-description" id="detail-description"></p>
         <dl class="detail-meta" id="detail-meta"></dl>
+        <nav class="recap-history" id="recap-history" aria-label="查看往年" hidden>
+          <h3>查看往年</h3>
+          <div id="recap-history-years"></div>
+        </nav>
         <div class="detail-tags" id="detail-tags"></div>
         <a class="detail-source-link" id="detail-source-link" target="_blank" rel="noreferrer">
           查看原文
@@ -277,6 +281,6 @@
     <script defer src="./data/media-config.js?v=20261010-safari-previews"></script>
     <script defer src="./data/content.js?v=20261208-recap-loading-v2"></script>
     <script defer src="./data/changelog.js?v=20261102-sync-fallback"></script>
-    <script type="module" src="./script.js?v=20261216-recap-images"></script>
+    <script type="module" src="./script.js?v=20261216-recap-history"></script>
   </body>
 </html>

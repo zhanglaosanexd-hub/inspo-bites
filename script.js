@@ -1,4 +1,4 @@
-import { renderAppIconWall } from "./app-recap-products.js?v=20261214-uber-logos";
+import { getRecapProductKey, renderAppIconWall } from "./app-recap-products.js?v=20261214-uber-logos";
 
 const state = {
   section: "inspiration",
@@ -66,6 +66,8 @@ const detailSection = document.querySelector("#detail-section");
 const detailAuthor = document.querySelector("#detail-author");
 const detailDescription = document.querySelector("#detail-description");
 const detailMeta = document.querySelector("#detail-meta");
+const recapHistory = document.querySelector("#recap-history");
+const recapHistoryYears = document.querySelector("#recap-history-years");
 const detailTags = document.querySelector("#detail-tags");
 const detailSourceLink = document.querySelector("#detail-source-link");
 const clickSparkCanvas = document.querySelector("#click-spark-canvas");
@@ -707,6 +709,20 @@ function bindEvents() {
   document.querySelector("#detail-close").addEventListener("click", closeDetail);
   detailPrevButton.addEventListener("click", () => moveDetail(-1));
   detailNextButton.addEventListener("click", () => moveDetail(1));
+  recapHistory.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-history-id]");
+    if (!button) return;
+    // Rendering the next year removes this button before the backdrop handles the click.
+    event.stopPropagation();
+    const reports = getProductReports(detailItems[activeDetailIndex]);
+    const index = reports.findIndex((report) => report.id === button.dataset.historyId);
+    if (index < 0) return;
+    detailItems = reports;
+    activeDetailIndex = index;
+    renderDetail();
+    updateDetailPreviewSize();
+    detailTitle.focus({ preventScroll: true });
+  });
   detailViewer.addEventListener("click", (event) => {
     const clickedContent = event.target.closest(".detail-panel, .detail-preview");
     if (!clickedContent) closeDetail();
@@ -1332,6 +1348,31 @@ function moveDetail(direction) {
   renderDetail();
 }
 
+function getProductReports(item) {
+  const key = getRecapProductKey(item);
+  return items.filter((report) => isAppRecapItem(report) && getRecapProductKey(report) === key)
+    .sort((a, b) => getAppRecapYear(b) - getAppRecapYear(a));
+}
+
+function renderRecapHistory(item) {
+  recapHistoryYears.replaceChildren();
+  if (isAppRecapItem(item)) {
+    const currentYear = getAppRecapYear(item);
+    const years = new Set();
+    for (const report of getProductReports(item)) {
+      const year = getAppRecapYear(report);
+      if (!year || year >= currentYear || years.has(year)) continue;
+      years.add(year);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.historyId = report.id;
+      button.textContent = `查看 ${year} 年年报`;
+      recapHistoryYears.append(button);
+    }
+  }
+  recapHistory.hidden = !recapHistoryYears.childElementCount;
+}
+
 function renderDetail() {
   const item = detailItems[activeDetailIndex];
   if (!item) return;
@@ -1346,6 +1387,7 @@ function renderDetail() {
   detailPreview.classList.toggle("has-video-preview", Boolean(item.video) && !isAppRecap);
   detailSection.textContent = sections[item.section]?.eyebrow || sections[item.section]?.title || "Design";
   detailTitle.textContent = item.title;
+  renderRecapHistory(item);
   detailAuthor.innerHTML = createAuthorMarkup(item);
   bindAuthorAvatar(detailAuthor);
   detailDescription.hidden = isAppRecap || !(item.longDescription || item.description);
