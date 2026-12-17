@@ -738,6 +738,139 @@ h1 {
   transition: max-width 180ms ease;
 }
 
+.gallery.is-motion {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gallery.is-motion.motion-single {
+  grid-template-columns: minmax(0, 580px);
+  justify-content: center;
+}
+
+.work-card.motion-card { min-width: 0; border-radius: 10px; }
+.motion-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(360px, 31vw, 460px);
+  background: #f6f6f4;
+}
+.motion-preview iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.motion-badge { position: absolute; z-index: 2; top: 16px; left: 16px; pointer-events: none; color: #F900A4; }
+.motion-badge .new-badge { width: 43px; }
+.motion-preview.is-dark .motion-badge { color: #fff; }
+.motion-card-body { min-width: 0; padding: 16px 18px 18px; }
+.motion-card-heading, .motion-source-panel > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.motion-card-body h2 { font-size: 17px; font-weight: 650; letter-spacing: -.3px; margin: 0; }
+.motion-card-heading span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--muted);
+}
+.motion-card-heading:hover span { background: var(--surface-soft); color: var(--ink); }
+.motion-description { margin: 3px 0 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.motion-actions { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.motion-actions button, .motion-retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 10px 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--ink);
+  background: #f1f1ee;
+  cursor: pointer;
+  transition: background .18s;
+}
+.motion-actions button:hover { background: #e8e8e4; }
+.motion-actions button:disabled { opacity: .55; cursor: wait; }
+.motion-actions svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.motion-card :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.motion-status {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.motion-status:empty { padding: 0; }
+.eyebrow a[data-motion-route] { color: inherit; text-decoration: none; text-transform: none; font-size: 13px; }
+.eyebrow a[data-motion-route]:hover { color: var(--ink); }
+.gallery.is-motion.motion-detail { grid-template-columns: minmax(0, 1fr); }
+.motion-detail .motion-card {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr);
+  height: clamp(460px, 66vh, 720px);
+  grid-template-rows: minmax(0, 1fr);
+}
+.motion-detail .motion-preview { height: 100%; }
+.motion-detail .motion-card-body, .motion-source-panel {
+  display: grid;
+  gap: 16px;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.motion-source-panel { grid-template-rows: auto minmax(0, 1fr); }
+.motion-source-panel span { font-size: 11px; letter-spacing: .04em; font-weight: 650; color: var(--muted); }
+.motion-source-panel pre {
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f6f6f4;
+  font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.motion-source-panel code { font: inherit; }
+.motion-copy-dialog { width: min(760px, calc(100vw - 32px)); max-height: calc(100svh - 48px); padding: 24px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: var(--surface); }
+.motion-copy-dialog::backdrop { background: rgb(0 0 0 / .4); backdrop-filter: blur(5px); }
+.motion-copy-dialog h2 { font-size: 20px; margin: 0 0 10px; }
+.motion-copy-dialog p { color: var(--muted); font-size: 13px; }
+.motion-copy-dialog textarea { display: block; resize: vertical; width: 100%; height: min(50vh, 400px); padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #f8f8f6; font: 12px/1.6 monospace; }
+.motion-copy-dialog button { display: block; margin: 16px 0 0 auto; padding: 9px 20px; border: 0; border-radius: 20px; background: var(--ink); color: white; cursor: pointer; }
+@media (max-width: 1060px) {
+  .gallery.is-motion { grid-template-columns: minmax(0, 1fr); }
+  .motion-detail .motion-card { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+  .motion-detail .motion-preview { height: 400px; }
+  .motion-source-panel pre { height: 300px; }
+}
+@media (max-width: 580px) {
+  .content:has(.is-motion) #page-description { grid-column: 1 / -1; grid-row: 3; }
+  .content:has(.is-motion) .head-meta { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+  .motion-card-body { padding: 12px 14px 14px; }
+  .motion-actions button { font-size: 13px; gap: 6px; }
+  .motion-detail .motion-preview { height: 360px; }
+}
+
 .gallery-column {
   display: flex;
   min-width: 0;
@@ -2464,6 +2597,18 @@ html:lang(en) .empty-state::after {
   .section-link span {
     font-size: 12px;
   }
+}
+
+@media (max-width: 440px) {
+  .section-nav { gap: 3px; }
+  .section-link { padding-inline: 6px; }
+  .section-link .new-badge { width: 26px; margin-left: 3px; }
+}
+
+@media (max-width: 360px) {
+  .section-link { padding-inline: 4px; }
+  .section-link span { font-size: 12px; }
+  .section-link .new-badge { width: 23px; }
 }
 
 @media (max-width: 400px) {

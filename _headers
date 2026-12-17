@@ -10,6 +10,15 @@
 /app-recap-products.js
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
+/motion.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/motion.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/motion/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 /data/content.js
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 

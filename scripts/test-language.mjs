@@ -12,7 +12,7 @@ const context = {
 };
 vm.createContext(context);
 const run = code => vm.runInContext(code, context);
-for (const file of ["content", "changelog", "app-recap-index", "app-recap-icons"]) {
+for (const file of ["content", "changelog", "app-recap-index", "app-recap-icons", "motion"]) {
   run(await read("data/" + file + ".js"));
 }
 run((await read("script.js")).replace(/^import .*;\n/gm, "").split("init().catch(")[0]);
@@ -57,6 +57,24 @@ assert.equal(run("getVisibleItems().map(item => item.id).join()"), result);
 run('english=false; state.query="shanbay"');
 assert.equal(run("getVisibleItems().map(item => item.id).join()"), result);
 assert.equal(run('t("年度回顾")'), "年度回顾");
+
+// Share links open one local interaction even when the gallery was filtered.
+context.window.location = { href: "https://site.test/?tab=motion" };
+run('state.section=getSectionFromUrl(); state.filter="All"; state.query=""');
+assert.equal(run('getVisibleItems().map(item => t(item.title)).join()'), "密码强度,勾选清单");
+run('english=true; state.filter="输入框"');
+assert.equal(run('getVisibleItems().map(item => t(item.title)).join()'), "Password strength");
+context.window.location.href += "&component=checkbox-list";
+assert.equal(run('getVisibleItems().map(item => t(item.title)).join()'), "Checkbox list");
+context.window.location.href = "https://site.test/?tab=motion&component=unknown";
+assert.equal(run('getVisibleItems().map(item => item.component).join()'), "password-strength");
+for (const item of context.window.INSPO_MOTION.items) {
+  const example = await read("motion/" + item.component + ".html");
+  assert.ok(example.includes("<!-- Inspo Motion: " + item.component + " -->"));
+  assert.doesNotMatch(example, /\b(?:src|href)=["']https?:/i);
+  new vm.Script(example.match(/<script>([\s\S]+?)<\/script>/)[1]);
+}
+run('state.section="app-recap"; english=false');
 
 // The current and former brand should lead to the same reports in either language.
 run('state.filter = "All"; state.appRecapYear = "All"');

@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- Inspo Motion: checkbox-list -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkbox list · Inspo Motion</title>
+  <style>
+    * { box-sizing:border-box; }
+    :root { color-scheme:light; --bg:#f6f6f4; --surface:#fff; --text:#20201e; --muted:#8a8a84; --box:#e8e8e3; --green:#30ce79; }
+    :root[data-theme="dark"] { color-scheme:dark; --bg:#191919; --surface:#272727; --text:#fafafa; --muted:#949494; --box:#464646; }
+    html { height:100vh; height:100svh; container-type:size; }
+    body { position:relative; margin:0; min-height:100%; display:grid; grid-template-columns:minmax(0,1fr); place-items:center; padding:56px 28px; background:var(--bg); color:var(--text); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button { cursor:pointer; font:inherit; -webkit-tap-highlight-color:transparent; }
+    button:focus-visible { outline:2px solid #7c61ff; outline-offset:4px; }
+    .tools { position:absolute; top:18px; right:18px; }
+    .tool { width:34px; height:34px; padding:8px; border:0; border-radius:50%; color:var(--muted); background:var(--surface); display:grid; place-items:center; }
+    .tool svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .todo { width:100%; max-width:344px; padding:18px 18px 12px; border-radius:26px; background:var(--surface); }
+    .heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
+    h1 { margin:0; font-size:19px; font-weight:650; letter-spacing:-.4px; }
+    .progress { display:flex; gap:5px; align-items:center; color:var(--muted); font-size:12px; white-space:nowrap; }
+    .number { height:18px; overflow:hidden; color:var(--text); font-weight:650; font-variant-numeric:tabular-nums; }
+    .digits { display:block; transition:transform .52s cubic-bezier(.22,1.25,.36,1); transform:translateY(-36px); }
+    .digits span { display:block; height:18px; line-height:18px; }
+    ul { list-style:none; margin:0; padding:0; }
+    .task { width:100%; padding:12px 0; display:flex; align-items:center; text-align:left; gap:12px; border:0; background:none; color:var(--text); }
+    .box { display:grid; place-items:center; width:25px; height:25px; flex:none; border-radius:8px; background:var(--box); transition:background .25s,transform .45s cubic-bezier(.2,1.7,.35,1); }
+    .box svg { width:17px; height:17px; fill:none; stroke:#123622; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; }
+    .box path { stroke-dasharray:22; stroke-dashoffset:22; transition:stroke-dashoffset .3s ease; }
+    .text { position:relative; font-size:14px; transition:color .3s; }
+    .text::after { content:""; position:absolute; inset:50% 0 auto; height:1.4px; background:var(--muted); transform:scaleX(0); transform-origin:left; transition:transform .4s cubic-bezier(.22,1,.36,1); }
+    .task[aria-checked="true"] .box { background:var(--green); }
+    .task[aria-checked="true"] .box path { stroke-dashoffset:0; transition-delay:60ms; }
+    .task[aria-checked="true"] .text { color:var(--muted); }
+    .task[aria-checked="true"] .text::after { transform:scaleX(1); transition-delay:100ms; }
+    @keyframes pop { 0% {transform:scale(.78)} 55% {transform:scale(1.13)} 100% {transform:scale(1)} }
+    .task.changed .box { animation:pop .42s ease both; }
+    @container (max-width:330px) { body { padding-left:16px; padding-right:16px; } .todo { padding-left:15px; padding-right:15px; } .text { font-size:12px; } }
+    @container (max-height:390px) {
+      .todo { padding-block:14px 8px; }
+      .heading { margin-bottom:8px; }
+      .task { padding-block:9px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="tools">
+    <button class="tool" id="theme" type="button" aria-label="切换到深色预览" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></button>
+  </div>
+  <main class="todo">
+    <div class="heading"><h1 id="heading">今天</h1>
+      <span class="progress" role="status" aria-label="已完成 2 项，共 4 项">
+        <span class="number" aria-hidden="true"><span class="digits"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></span></span><span id="suffix" aria-hidden="true">/ 4 已完成</span>
+      </span>
+    </div>
+    <ul>
+      <li><button class="task" type="button" role="checkbox" aria-checked="true"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span><span class="text">挑选配色方案</span></button></li>
+      <li><button class="task" type="button" role="checkbox" aria-checked="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span><span class="text">设计新手引导流程</span></button></li>
+      <li><button class="task" type="button" role="checkbox" aria-checked="true"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span><span class="text">调整弹性动画节奏</span></button></li>
+      <li><button class="task" type="button" role="checkbox" aria-checked="false"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span><span class="text">发送版本给 Sara</span></button></li>
+    </ul>
+  </main>
+  <script>
+    (() => {
+      const $=id=>document.getElementById(id), theme=$("theme");
+      const tasks=[...document.querySelectorAll(".task")], progress=document.querySelector(".progress");
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+      const names={zh:["挑选配色方案","设计新手引导流程","调整弹性动画节奏","发送版本给 Sara"],en:["Pick the colour palette","Draft the onboarding flow","Review spring timings","Send the build to Sara"]};
+      const initialLanguage=new URLSearchParams(location.search).get("lang")||document.documentElement.lang;
+      let english=initialLanguage==="en";
+      let active=parent===window, manual=false, timer, phase=0;
+      const plan=[1,3,2,0,1,3,0,2];
+      function count() {
+        const done=tasks.filter(task=>task.getAttribute("aria-checked")==="true").length;
+        document.querySelector(".digits").style.transform="translateY("+(-18*done)+"px)";
+        progress.setAttribute("aria-label",english?done+" of 4 done":"已完成 "+done+" 项，共 4 项");
+        progress.setAttribute("aria-live",manual?"polite":"off");
+      }
+      function toggle(task) {
+        task.setAttribute("aria-checked",String(task.getAttribute("aria-checked")!=="true"));
+        task.classList.remove("changed"); void task.offsetWidth; task.classList.add("changed"); count();
+      }
+      function controls() {
+        const dark=document.documentElement.dataset.theme==="dark";
+        theme.setAttribute("aria-pressed",String(dark));
+        theme.setAttribute("aria-label",english?(dark?"Switch to light preview":"Switch to dark preview"):(dark?"切换到浅色预览":"切换到深色预览"));
+        theme.innerHTML='<svg viewBox="0 0 24 24">'+(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>':'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/>')+'</svg>';
+      }
+      function language() {
+        document.documentElement.lang=english?"en":"zh-CN";
+        document.title=(english?"Checkbox list":"勾选清单")+" · Inspo Motion";
+        $("heading").textContent=english?"Today":"今天";
+        $("suffix").textContent=english?"of 4 done":"/ 4 已完成";
+        tasks.forEach((task,i)=>{task.querySelector(".text").textContent=names[english?"en":"zh"][i];});
+        count(); controls();
+      }
+      function schedule() {
+        clearTimeout(timer);
+        if(!active||document.hidden||manual||reduced.matches)return;
+        timer=setTimeout(()=>{toggle(tasks[plan[phase++%plan.length]]);schedule();},1400);
+      }
+      function stop() {
+        manual=true;
+        clearTimeout(timer);
+        progress.setAttribute("aria-live","polite");
+      }
+      tasks.forEach(task=>{
+        task.addEventListener("focus",stop);
+        task.addEventListener("click",()=>{stop();toggle(task);});
+      });
+      function setTheme(dark) {
+        document.documentElement.dataset.theme=dark?"dark":"light";
+        controls();
+      }
+      theme.addEventListener("click",()=>{
+        const dark=document.documentElement.dataset.theme!=="dark";
+        setTheme(dark);
+        if(parent!==window)parent.postMessage({type:"inspo-motion-theme",dark},"*");
+      });
+      document.addEventListener("visibilitychange",()=>schedule());
+      reduced.addEventListener("change",()=>schedule());
+      window.addEventListener("message",event=>{
+        if(parent===window||event.source!==parent||event.data?.type!=="inspo-motion")return;
+        const data=event.data;
+        if(data.width>0&&data.height>0) {
+          document.documentElement.style.width=data.width+"px";
+          document.documentElement.style.height=data.height+"px";
+        }
+        if(typeof data.language==="string"&&english!==(data.language==="en")) {
+          english=data.language==="en";
+          language();
+        }
+        if(typeof data.active==="boolean"&&active!==data.active) {
+          active=data.active;
+          schedule();
+        }
+      });
+      language();schedule();
+    })();
+  </script>
+</body>
+</html>

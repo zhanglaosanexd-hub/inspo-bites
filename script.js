@@ -13,6 +13,7 @@ const SECTION_URL_TABS = {
   inspiration: "inspo",
   "ux-bites": "ux-bites",
   "app-recap": "app-recap",
+  motion: "motion",
 };
 
 let items = [];
@@ -41,6 +42,9 @@ let recapDetailCleanup = null;
 const recapDetailCache = new Map();
 const recapDetailPending = new Map();
 const prefetchedRecapItems = new Set();
+let motionModule;
+let motionView;
+let motionRenderVersion = 0;
 
 const gallery = document.querySelector("#gallery");
 const appIconWall = document.querySelector("#app-icon-wall");
@@ -566,7 +570,9 @@ function shouldPreservePreviousUrl(previousUrl, incomingUrl) {
 
 function normalizeSections(data) {
   const source = Array.isArray(data) ? data : data.sections || [];
-  return source
+  const motion = window.INSPO_MOTION?.section;
+  const combined = motion ? [...source.filter(section => section.id !== motion.id), motion] : source;
+  return combined
     .filter((section) => section.id)
     .map((section) => ({
       ...section,
@@ -587,7 +593,9 @@ function normalizeItems(data) {
   const collection = APP_RECAP_INDEX.length
     ? [...source.filter((item) => !isAppRecapItem(item) || !archiveIds.has(item.id)), ...APP_RECAP_INDEX]
     : source;
-  return collection.map((item) =>
+  const motionItems = window.INSPO_MOTION?.items || [];
+  const motionIds = new Set(motionItems.map(item => item.id));
+  return [...collection.filter(item => !motionIds.has(item.id)), ...motionItems].map((item) =>
     normalizeItemMedia({
       ...item,
       createdAt: item.createdAt || dateToCreatedAt(item.dateAdded),
@@ -696,8 +704,27 @@ function getSectionFromUrl() {
     || "inspiration";
 }
 
+function getMotionDetail() {
+  if (state.section !== "motion") return null;
+  const slug = new URL(window.location.href).searchParams.get("component");
+  return slug && window.INSPO_MOTION?.items.find(item => item.component === slug);
+}
+
+function navigateMotion(href) {
+  window.history.pushState(null, "", href);
+  render();
+  window.scrollTo(0, 0);
+  pageTitle.tabIndex = -1;
+  pageTitle.focus({ preventScroll: true });
+}
+
 function switchSection(sectionId, { updateUrl = true } = {}) {
-  if (!sections[sectionId] || sectionId === state.section) return;
+  if (!sections[sectionId]) return;
+  if (sectionId === state.section) {
+    if (!updateUrl && sectionId === "motion") render();
+    else if (getMotionDetail()) navigateMotion("?tab=motion");
+    return;
+  }
 
   closeDetail({ immediate: true });
   state.section = sectionId;
@@ -708,6 +735,7 @@ function switchSection(sectionId, { updateUrl = true } = {}) {
 
   if (updateUrl) {
     const url = new URL(window.location.href);
+    url.searchParams.delete("component");
     url.searchParams.set("tab", SECTION_URL_TABS[sectionId] || sectionId);
     window.history.pushState(null, "", url);
   }
@@ -750,6 +778,14 @@ function bindEvents() {
 
   window.addEventListener("popstate", () => {
     switchSection(getSectionFromUrl(), { updateUrl: false });
+  });
+
+  document.querySelector("main.content").addEventListener("click", event => {
+    const link = event.target.closest("a[data-motion-route]");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    navigateMotion(link.href);
   });
 
   searchInput.addEventListener("input", (event) => {
@@ -1081,9 +1117,21 @@ function render({ languageOnly = false } = {}) {
   const section = sections[state.section];
   if (!section) return;
 
-  pageTitle.textContent = t(section.title);
-  pageEyebrow.textContent = t(section.eyebrow);
-  pageDescription.textContent = t(section.description);
+  const detail = getMotionDetail();
+  document.querySelector(".toolbar").hidden = !!detail;
+  document.querySelector(".head-meta").hidden = !!detail;
+  pageTitle.textContent = t(detail?.title || section.title);
+  pageDescription.textContent = t(detail?.description || section.description);
+  document.title = detail ? pageTitle.textContent + " · Motion · Inspo.design" : t("Inspo.design - 设计与 UX 收藏");
+  if (detail) {
+    const back = document.createElement("a");
+    back.href = "?tab=motion";
+    back.dataset.motionRoute = "";
+    back.textContent = "← " + t("返回 Motion");
+    pageEyebrow.replaceChildren(back);
+  } else {
+    pageEyebrow.textContent = t(section.eyebrow);
+  }
 
   document.querySelectorAll(".section-link").forEach((button) => {
     button.classList.toggle("is-active", button.dataset.section === state.section);
@@ -1167,6 +1215,12 @@ function renderYearFilters() {
 }
 
 function renderGallery() {
+  if (state.section !== "motion") {
+    motionRenderVersion += 1;
+    motionView?.destroy();
+    motionView = null;
+    gallery.removeAttribute("aria-busy");
+  }
   galleryVideoObserver?.disconnect();
   galleryVideoObserver = null;
   galleryImageObserver?.disconnect();
@@ -1184,12 +1238,50 @@ function renderGallery() {
   renderGalleryCount();
 
   renderViewModeControls();
+  if (state.section === "motion") {
+    emptyState.hidden = filtered.length > 0;
+    renderMotionGallery();
+    return;
+  }
   if (state.viewMode === "single") renderSingleColumn(filtered);
   else if (state.viewMode === "grid") renderUniformGrid(filtered);
   else renderMasonry(filtered);
   if (state.section === "app-recap") bindAppRecapGalleryImages();
   else bindGalleryImageLoading();
   emptyState.hidden = filtered.length > 0;
+}
+
+async function renderMotionGallery() {
+  const version = ++motionRenderVersion;
+  gallery.className = "gallery is-motion";
+  gallery.style.maxWidth = "";
+  if (!motionView) {
+    gallery.replaceChildren();
+    gallery.setAttribute("aria-busy", "true");
+  }
+  try {
+    motionModule ||= import("./motion.js?v=20261217-motion").catch(error => {
+      motionModule = null;
+      throw error;
+    });
+    const { mountMotionGallery } = await motionModule;
+    if (version !== motionRenderVersion || state.section !== "motion") return;
+    motionView ||= mountMotionGallery(gallery);
+    motionView.update({
+      items: visibleItems, detail: !!getMotionDetail(), english,
+      translate: t, viewMode: state.viewMode, badge: createNewBadge,
+    });
+  } catch {
+    if (version !== motionRenderVersion || state.section !== "motion") return;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "motion-retry";
+    retry.textContent = t("组件暂未加载，点击重试");
+    retry.addEventListener("click", renderMotionGallery, { once: true });
+    gallery.replaceChildren(retry);
+  } finally {
+    if (version === motionRenderVersion) gallery.removeAttribute("aria-busy");
+  }
 }
 
 function renderGalleryCount() {
@@ -1229,6 +1321,8 @@ function refreshSearchResults() {
 }
 
 function getVisibleItems() {
+  const detail = getMotionDetail();
+  if (detail) return [detail];
   const query = state.query;
   const section = sections[state.section];
   const activeFilter = section?.showFilters === false ? "All" : state.filter;
@@ -1297,6 +1391,10 @@ function cardLabels(item) {
 // Keep the same video elements, lazy image observers and detail focus targets.
 function refreshGalleryLabels() {
   renderGalleryCount();
+  if (state.section === "motion") {
+    renderMotionGallery();
+    return;
+  }
   const byId = new Map(visibleItems.map(item => [item.id, item]));
   gallery.querySelectorAll("[data-detail-id]").forEach(button => {
     const item = byId.get(button.dataset.detailId);
@@ -2684,6 +2782,7 @@ function setNewBadge(container, show) {
 }
 
 function refreshNewBadges() {
+  if (state.section === "motion") renderMotionGallery();
   const byId = new Map(visibleItems.map((item) => [item.id, item]));
   gallery.querySelectorAll("[data-detail-id]").forEach((trigger) => {
     const item = byId.get(trigger.dataset.detailId);

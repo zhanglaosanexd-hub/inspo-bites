@@ -2,6 +2,19 @@
 
 A lightweight static collection site for design inspiration and UX notes.
 
+## Motion
+
+The Motion tab is available at `?tab=motion`. Its starter collection is in
+`data/motion.js`. The gallery loads `motion.js` when the tab is opened.
+The two local HTML files in `motion/` each include their styles and script
+and run independently. Share a preview and its source using
+`?tab=motion&component=password-strength` or `?tab=motion&component=checkbox-list`.
+
+Copy code copies that complete HTML file. Codex copies an integration prompt
+with the same source. Neither action sends visitor input to a service.
+Automatic demonstrations pause off screen and stop on manual interaction.
+Keyboard controls, reduced motion and Chinese/English text are included.
+
 ## Language
 
 The gallery starts in Chinese. The sidebar switch saves the visitor’s choice
