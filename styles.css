@@ -802,6 +802,8 @@ h1 {
   transition: background .18s;
 }
 .motion-actions button:hover { background: #e8e8e4; }
+.motion-actions button[data-action="codex"] { padding-block: 5px; }
+.motion-actions img { display: block; max-width: 100%; height: auto; }
 .motion-actions button:disabled { opacity: .55; cursor: wait; }
 .motion-actions svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .motion-card :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }

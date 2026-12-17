@@ -1260,7 +1260,7 @@ async function renderMotionGallery() {
     gallery.setAttribute("aria-busy", "true");
   }
   try {
-    motionModule ||= import("./motion.js?v=20261217-motion").catch(error => {
+    motionModule ||= import("./motion.js?v=20261217-v102").catch(error => {
       motionModule = null;
       throw error;
     });

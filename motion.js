@@ -2,7 +2,7 @@ const COMPONENTS = new Set(["password-strength", "checkbox-list"]);
 const sourceRequests = new Map();
 const VERSION = "20261217-motion";
 const icons = {
-  codex: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 6 6-6 6M13 18h6"/></svg>',
+  codex: '<img src="./assets/codex-lockup-black.svg" width="82" height="31" alt="Codex">',
   code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>',
 };
 const componentURL = item => new URL(`./motion/${item.component}.html?v=${VERSION}`, import.meta.url).href;
@@ -163,7 +163,7 @@ export function mountMotionGallery(container) {
           <pre tabindex="0"><code></code></pre>
         </div>
         <div class="motion-actions">
-          <button disabled type="button" data-action="codex">${icons.codex}<span>Codex</span></button>
+          <button disabled type="button" data-action="codex">${icons.codex}</button>
           <button disabled type="button" data-action="code">${icons.code}<span></span></button>
           <p class="motion-status" role="status"></p>
         </div>

@@ -15,6 +15,9 @@ with the same source. Neither action sends visitor input to a service.
 Automatic demonstrations pause off screen and stop on manual interaction.
 Keyboard controls, reduced motion and Chinese/English text are included.
 
+The [Codex logo](https://openai.com/brand/) belongs to OpenAI. The button uses
+the original black SVG from the Codex product logo package.
+
 ## Language
 
 The gallery starts in Chinese. The sidebar switch saves the visitor’s choice
