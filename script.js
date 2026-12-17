@@ -1,4 +1,4 @@
-import { getRecapProductKey, renderAppIconWall } from "./app-recap-products.js?v=20261214-uber-logos";
+import { getRecapProductKey, renderAppIconWall } from "./app-recap-products.js?v=20261216-language";
 
 const state = {
   section: "inspiration",
@@ -80,11 +80,100 @@ const changelogList = document.querySelector("#changelog-list");
 const changelogAllLink = document.querySelector("#changelog-all-link");
 const changelogCloseButton = document.querySelector("#changelog-close");
 
-const formatter = new Intl.DateTimeFormat("zh-CN", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-});
+const LANGUAGE_KEY = "inspo-language";
+let english = false;
+let translations;
+let translationRequest;
+const dateOptions = { month: "long", day: "numeric", year: "numeric" };
+const dateZh = new Intl.DateTimeFormat("zh-CN", dateOptions);
+const dateEn = new Intl.DateTimeFormat("en-US", dateOptions);
+
+function t(value) {
+  return english ? translations[value] ?? value : value;
+}
+
+function quantity(count, unit) {
+  return `${count} ${unit}${count === 1 ? "" : "s"}`;
+}
+
+function loadEnglish() {
+  if (!translationRequest) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    translationRequest = fetch(document.querySelector("#english-data").href, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("English content unavailable");
+        return response.json();
+      })
+      .then((data) => {
+        if (!data?.["设计灵感"]) throw new Error("Invalid English content");
+        translations = Object.assign(Object.create(null), data);
+      })
+      .catch((error) => {
+        translationRequest = null;
+        throw error;
+      })
+      .finally(() => clearTimeout(timeout));
+  }
+  return translationRequest;
+}
+
+// Capture the original labels once, before any dynamic content is rendered.
+function getStaticLabels() {
+  const labels = [];
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const original = element.textContent.trim();
+    labels.push(() => { element.textContent = t(original); });
+  });
+  for (const attribute of ["aria-label", "alt", "title", "placeholder", "content"]) {
+    document.querySelectorAll(`[${attribute}]`).forEach((element) => {
+      const original = element.getAttribute(attribute);
+      if (/\p{Script=Han}/u.test(original)) labels.push(() => element.setAttribute(attribute, t(original)));
+    });
+  }
+  return () => labels.forEach(apply => apply());
+}
+
+async function initLanguage() {
+  const control = document.querySelector(".language-switch");
+  const error = document.querySelector(".language-error");
+  const applyLabels = getStaticLabels();
+  const selected = control.querySelector('[value="en"]');
+  const chinese = control.querySelector('[value="zh"]');
+  let preference;
+  try { preference = window.localStorage.getItem(LANGUAGE_KEY); } catch { /* Storage is optional. */ }
+  const choose = async (language, initial = false) => {
+    const useEnglish = language === "en";
+    error.hidden = true;
+    (useEnglish ? selected : chinese).checked = true;
+    if (useEnglish && !translations) {
+      control.setAttribute("aria-busy", "true");
+      try {
+        await loadEnglish();
+      } catch {
+        if (selected.checked) {
+          chinese.checked = true;
+          error.hidden = false;
+        }
+        return;
+      } finally {
+        control.removeAttribute("aria-busy");
+      }
+    }
+    if (selected.checked !== useEnglish) return;
+    if (!initial) {
+      try { window.localStorage.setItem(LANGUAGE_KEY, language); } catch { /* Keep the session choice. */ }
+    }
+    if (english === useEnglish) return;
+    english = useEnglish;
+    document.documentElement.lang = english ? "en" : "zh-CN";
+    applyLabels();
+    if (!initial && sections[state.section]) refreshLanguage();
+  };
+  control.addEventListener("change", (event) => choose(event.target.value));
+  await choose(preference === "en" ? "en" : "zh", true);
+}
+
 const DETAIL_LABELS = {
   Source: "来源",
   Category: "分类",
@@ -168,7 +257,7 @@ const APP_RECAP_LOCAL_MEDIA = new Map(
 );
 
 async function init() {
-  const collectionData = await loadCollectionData();
+  const [collectionData] = await Promise.all([loadCollectionData(), initLanguage()]);
 
   state.section = getSectionFromUrl();
   applyCollectionData(collectionData);
@@ -660,6 +749,12 @@ function bindEvents() {
   searchInput.addEventListener("input", (event) => {
     state.query = event.target.value.trim().toLowerCase();
     renderGallery();
+    if (!translations && /[a-z]/.test(state.query)) {
+      const query = state.query;
+      loadEnglish().then(() => {
+        if (state.query === query) refreshSearchResults();
+      }).catch(() => { /* The original search remains available offline. */ });
+    }
   });
 
   sortSelect.addEventListener("change", (event) => {
@@ -711,6 +806,7 @@ function bindEvents() {
       return;
     }
     if (event.key === "Escape" && !detailViewer.hidden) closeDetail();
+    if (event.target.closest(".language-switch")) return;
     if (event.key === "ArrowLeft" && !detailViewer.hidden) moveDetail(-1);
     if (event.key === "ArrowRight" && !detailViewer.hidden) moveDetail(1);
   });
@@ -801,10 +897,10 @@ function applyChangelog(changelog) {
   changelogMeta.textContent = [versionLabel, activeChangelog.latest.updatedAt].filter(Boolean).join(" · ");
   changelogTitle.textContent = versionLabel;
   changelogDate.textContent = activeChangelog.latest.updatedAt
-    ? `更新时间：${activeChangelog.latest.updatedAt}`
+    ? `${english ? "Updated " : "更新时间："}${activeChangelog.latest.updatedAt}`
     : "";
   changelogList.innerHTML = activeChangelog.latest.changes
-    .map((change) => `<li>${escapeHtml(change)}</li>`)
+    .map((change) => `<li>${escapeHtml(t(change))}</li>`)
     .join("");
   changelogAllLink.href = activeChangelog.sourceUrl;
 
@@ -956,8 +1052,8 @@ function renderSidebar() {
     .map(
       (section) => `
         <button class="section-link" type="button" data-section="${escapeHtml(section.id)}">
-          <span>${escapeHtml(section.label)}</span>
-          <small>${escapeHtml(section.title)}</small>
+          <span>${escapeHtml(t(section.label))}</span>
+          ${english ? "" : `<small>${escapeHtml(section.title)}</small>`}
         </button>
       `,
     )
@@ -965,13 +1061,23 @@ function renderSidebar() {
   syncSectionBadges();
 }
 
-function render() {
+function refreshLanguage() {
+  renderSidebar();
+  render({ languageOnly: true });
+  if (activeChangelog) applyChangelog(activeChangelog);
+  if (!detailViewer.hidden && detailItems[activeDetailIndex]) {
+    renderDetail({ languageOnly: true });
+    updateDetailPreviewSize();
+  }
+}
+
+function render({ languageOnly = false } = {}) {
   const section = sections[state.section];
   if (!section) return;
 
-  pageTitle.textContent = section.title;
-  pageEyebrow.textContent = section.eyebrow;
-  pageDescription.textContent = section.description;
+  pageTitle.textContent = t(section.title);
+  pageEyebrow.textContent = t(section.eyebrow);
+  pageDescription.textContent = t(section.description);
 
   document.querySelectorAll(".section-link").forEach((button) => {
     button.classList.toggle("is-active", button.dataset.section === state.section);
@@ -990,17 +1096,21 @@ function render() {
   }
 
   renderYearFilters();
-  renderAppRecapIcons();
-  renderGallery();
+  renderAppRecapIcons(languageOnly);
+  if (!languageOnly) renderGallery();
+  else if (!refreshSearchResults()) refreshGalleryLabels();
 }
 
-function renderAppRecapIcons() {
+function renderAppRecapIcons(languageOnly = false) {
   const recapItems = items.filter(isAppRecapItem);
   renderAppIconWall(appIconWall, {
     records: recapItems.filter((item) => state.appRecapYear === "All"
       || String(getAppRecapYear(item)) === state.appRecapYear),
     iconItems: recapItems,
     icons: window.INSPO_APP_RECAP_ICONS || {},
+    english,
+    translate: t,
+    languageOnly,
     hidden: state.section !== "app-recap",
     onOpen: openAppRecapProduct,
   });
@@ -1013,7 +1123,7 @@ function renderFilters(filters) {
   filterStrip.innerHTML = categoryFilters
     .map(
       (filter) => `
-        <button class="filter-chip ${filter === state.filter ? "is-active" : ""}" type="button" data-filter="${filter}" aria-pressed="${filter === state.filter}">
+        <button class="filter-chip ${filter === state.filter ? "is-active" : ""}" type="button" data-filter="${escapeHtml(filter)}" aria-pressed="${filter === state.filter}">
           ${escapeHtml(getFilterLabel(filter))}
         </button>
       `,
@@ -1045,7 +1155,7 @@ function renderYearFilters() {
   yearFilterStrip.innerHTML = ["All", ...years].map((year) => `
     <button class="filter-chip year-filter-chip ${year === state.appRecapYear ? "is-active" : ""}"
       type="button" data-year="${year}" aria-pressed="${year === state.appRecapYear}">
-      ${year === "All" ? "全部年份" : year}
+      ${year === "All" ? t("全部年份") : year}
     </button>
   `).join("");
 }
@@ -1065,12 +1175,7 @@ function renderGallery() {
   const filtered = getVisibleItems();
   visibleItems = filtered;
   gallery.dataset.section = state.section;
-  itemCount.textContent = `${getDisplayItemCount(filtered)} ${state.section === "app-recap" ? "张截图" : "条内容"}`;
-
-  const recentDate = getRecentDate(items.filter((item) => item.section === state.section));
-  if (lastUpdated && recentDate) {
-    lastUpdated.textContent = formatUpdatedText(recentDate);
-  }
+  renderGalleryCount();
 
   renderViewModeControls();
   if (state.viewMode === "single") renderSingleColumn(filtered);
@@ -1079,6 +1184,17 @@ function renderGallery() {
   if (state.section === "app-recap") bindAppRecapGalleryImages();
   else bindGalleryImageLoading();
   emptyState.hidden = filtered.length > 0;
+}
+
+function renderGalleryCount() {
+  const count = getDisplayItemCount(visibleItems);
+  const recap = state.section === "app-recap";
+  itemCount.textContent = english ? quantity(count, recap ? "screenshot" : "item")
+    : `${count} ${recap ? "张截图" : "条内容"}`;
+  if (lastUpdated) {
+    const recentDate = getRecentDate(items.filter((item) => item.section === state.section));
+    if (recentDate) lastUpdated.textContent = formatUpdatedText(recentDate);
+  }
 }
 
 function getDisplayItemCount(filtered) {
@@ -1098,6 +1214,14 @@ function renderViewModeControls() {
   });
 }
 
+function refreshSearchResults() {
+  if (!state.query && state.sort === "recent") return false;
+  const results = getVisibleItems();
+  if (results.length === visibleItems.length && results.every((item, i) => item.id === visibleItems[i].id)) return false;
+  renderGallery();
+  return true;
+}
+
 function getVisibleItems() {
   const query = state.query;
   const section = sections[state.section];
@@ -1108,10 +1232,11 @@ function getVisibleItems() {
     const inFilter = matchesActiveFilter(item, activeFilter);
     const inYear = state.section !== "app-recap" || state.appRecapYear === "All"
       || String(getAppRecapYear(item)) === state.appRecapYear;
-    const haystack =
-      `${item.title || ""} ${item.productName || ""} ${item.appYear || ""} ${item.description || ""} ${item.source || ""} ${tags.join(" ")}`.toLowerCase();
-    const inQuery = !query || haystack.includes(query);
-    return inSection && inFilter && inYear && inQuery;
+    if (!inSection || !inFilter || !inYear) return false;
+    if (!query) return true;
+    const fields = [item.title, item.productName, item.appYear, item.description, item.source, ...tags];
+    return fields.join(" ").toLowerCase().includes(query)
+      || Boolean(translations && fields.map(value => translations[value] ?? value).join(" ").toLowerCase().includes(query));
   });
 
   return visible.sort((a, b) => {
@@ -1119,8 +1244,8 @@ function getVisibleItems() {
       const yearDifference = getAppRecapYear(b) - getAppRecapYear(a);
       if (yearDifference) return yearDifference;
     }
-    if (state.sort === "title") return a.title.localeCompare(b.title);
-    if (state.sort === "source") return a.source.localeCompare(b.source);
+    if (state.sort === "title") return t(a.title).localeCompare(t(b.title));
+    if (state.sort === "source") return t(a.source || "").localeCompare(t(b.source || ""));
     if (state.section === "app-recap") {
       return (getLatestUpdateAt(b)?.getTime() || 0) - (getLatestUpdateAt(a)?.getTime() || 0);
     }
@@ -1144,12 +1269,59 @@ function normalizeSourceFilterValue(value) {
   return source;
 }
 
+function cardLabels(item) {
+  const title = t(item.title || "未命名内容");
+  if (!isAppRecapItem(item)) return {
+    title,
+    detail: english ? `View details for ${title}` : `查看 ${title} 详情`,
+    source: english ? `Open original post for ${title}` : `打开 ${title} 的原文链接`,
+  };
+  const year = getAppRecapYear(item) || "";
+  const count = Number(item.imageCount || item.materials?.length || 0);
+  return {
+    title,
+    detail: english ? `View ${title} ${year} recap, ${quantity(count, "screenshot")}` : `查看 ${title} ${year} 年度回顾详情`,
+    category: t(item.type || item.tags?.[0] || "其他"),
+    count: english ? String(count) : `${count}张`,
+    product: t(item.productName || item.title),
+  };
+}
+
+// Keep the same video elements, lazy image observers and detail focus targets.
+function refreshGalleryLabels() {
+  renderGalleryCount();
+  const byId = new Map(visibleItems.map(item => [item.id, item]));
+  gallery.querySelectorAll("[data-detail-id]").forEach(button => {
+    const item = byId.get(button.dataset.detailId);
+    if (!item) return;
+    const card = button.closest(".work-card");
+    const labels = cardLabels(item);
+    button.setAttribute("aria-label", labels.detail);
+    card.querySelector(".card-action")?.setAttribute("aria-label", labels.source);
+    card.querySelector(".new-badge")?.setAttribute("aria-label", t("48 小时内更新"));
+    refreshMediaLabels(button, item);
+    if (!isAppRecapItem(item)) return;
+    card.querySelector(".app-recap-type").textContent = labels.category;
+    card.querySelector(".app-recap-count").textContent = labels.count;
+    card.querySelector(".app-recap-card-caption strong").textContent = labels.product;
+  });
+  gallery.querySelectorAll("[data-app-year]").forEach(group => {
+    group.setAttribute("aria-label", `${group.dataset.appYear} ${t("年度回顾")}`);
+    const count = group.querySelectorAll(".work-card").length;
+    group.querySelector(".app-recap-year-heading span").textContent = productCount(count);
+  });
+}
+
+function productCount(count) {
+  return english ? quantity(count, "product") : `${count} 个产品`;
+}
+
 function createCard(item, priorityIndex = 0) {
   if (isAppRecapItem(item)) return createAppRecapCard(item, priorityIndex);
 
   const media = createMediaMarkup(item, { eager: shouldEagerLoadCard(priorityIndex), preview: true });
   const itemUrl = escapeHtml(item.url || "");
-  const itemTitle = escapeHtml(item.title || "未命名内容");
+  const labels = cardLabels(item);
   const newBadge = createNewBadge(item);
   const aspectStyle = getCardAspectStyle(item);
   const externalAction = item.url
@@ -1159,7 +1331,7 @@ function createCard(item, priorityIndex = 0) {
           href="${itemUrl}"
           target="_blank"
           rel="noreferrer"
-          aria-label="打开 ${itemTitle} 的原文链接"
+          aria-label="${escapeHtml(labels.source)}"
         ></a>
       `
     : "";
@@ -1167,7 +1339,7 @@ function createCard(item, priorityIndex = 0) {
   return `
     <article class="work-card is-${item.size || "standard"}">
       <div class="media-frame" data-item-id="${escapeHtml(item.id)}"${aspectStyle}>
-        <button class="media-link" type="button" data-detail-id="${escapeHtml(item.id)}" aria-label="查看 ${itemTitle} 详情">
+        <button class="media-link" type="button" data-detail-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(labels.detail)}">
           ${media}
         </button>
         ${newBadge}
@@ -1178,10 +1350,9 @@ function createCard(item, priorityIndex = 0) {
 }
 
 function createAppRecapCard(item, priorityIndex = 0) {
-  const itemTitle = escapeHtml(item.title || "未命名内容");
-  const category = escapeHtml(item.type || item.tags?.[0] || "其他");
+  const labels = cardLabels(item);
+  const itemTitle = escapeHtml(labels.title);
   const icon = escapeHtml(item.appIcon || item.avatar || "");
-  const count = Number(item.imageCount || item.materials?.length || 0);
   const asset = getAppRecapAsset(item.cover);
   const cover = escapeHtml(item.preview || asset?.preview || item.cover || "");
   const width = Number(item.coverWidth || asset?.width);
@@ -1193,15 +1364,15 @@ function createAppRecapCard(item, priorityIndex = 0) {
   return `
     <article class="work-card app-recap-card is-portrait">
       <div class="media-frame"${aspectStyle}>
-        <button class="media-link" type="button" data-detail-id="${escapeHtml(item.id)}" aria-label="查看 ${itemTitle} ${getAppRecapYear(item) || ""} 年度回顾详情">
+        <button class="media-link" type="button" data-detail-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(labels.detail)}">
           ${
             cover
               ? `<img class="app-recap-cover" draggable="false" ${isEager ? "src" : "data-recap-gallery-src"}="${cover}"${dimensions} alt="${itemTitle}" loading="eager" fetchpriority="${isEager ? "high" : "auto"}" decoding="async" referrerpolicy="no-referrer" />`
               : createMediaMarkup(item, { eager: isEager })
           }
         </button>
-        <span class="app-recap-type">${category}</span>
-        <span class="app-recap-count">${count}张</span>
+        <span class="app-recap-type">${escapeHtml(labels.category)}</span>
+        <span class="app-recap-count">${labels.count}</span>
         ${createNewBadge(item)}
         ${
           icon
@@ -1209,13 +1380,13 @@ function createAppRecapCard(item, priorityIndex = 0) {
             : ""
         }
       </div>
-      <div class="app-recap-card-caption"><strong>${escapeHtml(item.productName || item.title)}</strong><span>${getAppRecapYear(item) || ""}</span></div>
+      <div class="app-recap-card-caption"><strong>${escapeHtml(labels.product)}</strong><span>${getAppRecapYear(item) || ""}</span></div>
     </article>
   `;
 }
 
 function createMediaMarkup(item, options = {}) {
-  const itemTitle = escapeHtml(item.title || "未命名内容");
+  const itemTitle = escapeHtml(t(item.title || "未命名内容"));
   const isEager = Boolean(options.eager);
   const imageSourceAttribute = options.preview && !isEager ? "data-media-path" : "src";
   const fetchPriority = isEager ? "high" : "auto";
@@ -1226,9 +1397,9 @@ function createMediaMarkup(item, options = {}) {
     const poster = item.cover
       ? `
         <img class="media-fallback-image" data-media-image="true" ${imageSourceAttribute}="${escapeHtml(item.cover)}" alt="${itemTitle}" loading="eager" fetchpriority="${fetchPriority}" decoding="async" />
-        ${createMediaMissingMarkup(item, "视频加载中", "正在加载动态预览。", true)}
+        ${createMediaMissingMarkup(item, true)}
       `
-      : createMediaMissingMarkup(item, "视频加载中", "正在加载动态预览。");
+      : createMediaMissingMarkup(item);
     return `
       ${poster}
       <video muted loop playsinline preload="none" data-video-path="${videoPath}" aria-hidden="true"></video>
@@ -1238,25 +1409,32 @@ function createMediaMarkup(item, options = {}) {
   if (item.cover) {
     return `
       <img data-media-image="true" ${imageSourceAttribute}="${escapeHtml(item.cover)}" alt="${itemTitle}" loading="eager" fetchpriority="${fetchPriority}" decoding="async" />
-      ${createMediaMissingMarkup(item, "视频同步中", "视频源正在整理，稍后恢复动态预览。", true)}
+      ${createMediaMissingMarkup(item, true)}
     `;
   }
 
   return createMediaMissingMarkup(item);
 }
 
-function createMediaMissingMarkup(
-  item,
-  title = "素材同步中",
-  note = "视频或封面正在整理，稍后恢复预览。",
-  hidden = false,
-) {
-  const itemTitle = escapeHtml(item.title || "未命名内容");
+function refreshMediaLabels(container, item) {
+  container.querySelector("img")?.setAttribute("alt", t(item.title || "未命名内容"));
+  const fallback = container.querySelector(".media-missing");
+  if (fallback) fallback.innerHTML = mediaStatusText(item);
+}
+
+function mediaStatusText(item) {
+  const [title, note] = item.video ? ["视频加载中", "正在加载动态预览。"]
+    : item.cover ? ["视频同步中", "视频源正在整理，稍后恢复动态预览。"]
+    : ["素材同步中", "视频或封面正在整理，稍后恢复预览。"];
+  return `<strong>${escapeHtml(t(title))}</strong>
+    <small>${escapeHtml(t(item.title || "未命名内容"))}</small>
+    <em>${escapeHtml(t(note))}</em>`;
+}
+
+function createMediaMissingMarkup(item, hidden = false) {
   return `
     <span class="media-missing"${hidden ? " hidden" : ""}>
-      <strong>${escapeHtml(title)}</strong>
-      <small>${itemTitle}</small>
-      <em>${escapeHtml(note)}</em>
+      ${mediaStatusText(item)}
     </span>
   `;
 }
@@ -1376,45 +1554,35 @@ function renderRecapHistory(item) {
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.historyId = report.id;
-      button.textContent = `查看 ${year} 年年报`;
+      button.textContent = english ? `View ${year} recap` : `查看 ${year} 年年报`;
       recapHistoryYears.append(button);
     }
   }
   recapHistory.hidden = !recapHistoryYears.childElementCount;
 }
 
-function renderDetail() {
+function renderDetail({ languageOnly = false } = {}) {
   const item = detailItems[activeDetailIndex];
   if (!item) return;
-  releaseVideoMedia(detailPreview);
-  cancelAppRecapDetailRequest();
   const isAppRecap = isAppRecapItem(item);
-  recapDetailObserver?.disconnect();
-  recapDetailObserver = null;
 
   detailViewer.classList.toggle("is-app-recap-detail", isAppRecap);
   detailPreview.classList.toggle("is-app-recap-preview", isAppRecap);
   detailPreview.classList.toggle("has-video-preview", Boolean(item.video) && !isAppRecap);
-  detailSection.textContent = sections[item.section]?.eyebrow || sections[item.section]?.title || "Design";
-  detailTitle.textContent = item.title;
+  detailSection.textContent = t(sections[item.section]?.eyebrow || sections[item.section]?.title || "Design");
+  detailTitle.textContent = t(item.title);
   renderRecapHistory(item);
   detailAuthor.innerHTML = createAuthorMarkup(item);
   bindAuthorAvatar(detailAuthor);
   detailDescription.hidden = isAppRecap || !(item.longDescription || item.description);
-  detailDescription.textContent = isAppRecap ? "" : item.longDescription || item.description;
-  detailPreview.innerHTML = isAppRecap ? createAppRecapDetailMarkup(item) : createMediaMarkup(item, { eager: true });
-  if (isAppRecap) bindAppRecapDetailImages(detailPreview);
-  bindVideoFallbacks(detailPreview);
-  bindImageFallbacks(detailPreview);
-  bindAppRecapImageRatios(detailPreview);
-  bindDetailPreviewRatio();
+  detailDescription.textContent = isAppRecap ? "" : t(item.longDescription || item.description || "");
   detailSourceLink.hidden = isAppRecap || !item.url;
   detailSourceLink.href = item.url || "#";
   detailTags.hidden = isAppRecap && (item.appRecapReports?.length || 0) < 2;
   detailTags.innerHTML = isAppRecap
-    ? (item.appRecapReports || []).map((report) => `<button class="app-recap-year-jump" type="button" data-recap-jump-year="${getAppRecapYear(report)}"${recapDetailCache.has(item.id) ? "" : " disabled"}>${getAppRecapYear(report)} · ${Number(report.imageCount)} 张</button>`).join("")
+    ? (item.appRecapReports || []).map((report) => `<button class="app-recap-year-jump" type="button" data-recap-jump-year="${getAppRecapYear(report)}"${recapDetailCache.has(item.id) ? "" : " disabled"}>${getAppRecapYear(report)} · ${english ? quantity(Number(report.imageCount), "shot") : Number(report.imageCount) + " 张"}</button>`).join("")
     : normalizeList(item.tags)
-        .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+        .map((tag) => `<span class="tag">${escapeHtml(t(tag))}</span>`)
         .join("");
   detailMeta.innerHTML = getDetailRows(item)
     .map(
@@ -1427,6 +1595,21 @@ function renderDetail() {
     )
     .join("");
   updateDetailNav();
+  if (languageOnly) {
+    if (isAppRecap) refreshRecapLabels(item);
+    else refreshMediaLabels(detailPreview, item);
+    return;
+  }
+  releaseVideoMedia(detailPreview);
+  cancelAppRecapDetailRequest();
+  recapDetailObserver?.disconnect();
+  recapDetailObserver = null;
+  detailPreview.innerHTML = isAppRecap ? createAppRecapDetailMarkup(item) : createMediaMarkup(item, { eager: true });
+  if (isAppRecap) bindAppRecapDetailImages(detailPreview);
+  bindVideoFallbacks(detailPreview);
+  bindImageFallbacks(detailPreview);
+  bindAppRecapImageRatios(detailPreview);
+  bindDetailPreviewRatio();
   if (isAppRecap && (item.materialsUrl || item.appRecapReports) && !recapDetailCache.has(item.id)) {
     loadAppRecapDetail(item, recapDetailRequest);
   }
@@ -1436,15 +1619,43 @@ function createAppRecapDetailMarkup(item) {
   const materials = recapDetailCache.get(item.id) || normalizeMaterials(item);
   if ((item.materialsUrl || item.appRecapReports) && !recapDetailCache.has(item.id)) {
     const cover = item.cover ? [{ file: item.cover, width: item.coverWidth, height: item.coverHeight }] : [];
-    return createAppRecapStrip(item, cover) + `<div class="app-recap-load-status" role="status">正在加载页面…</div>`;
+    return createAppRecapStrip(item, cover) + `<div class="app-recap-load-status" role="status">${t("正在加载页面…")}</div>`;
   }
   if (!materials.length) return createMediaMarkup(item);
   return createAppRecapStrip(item, materials);
 }
 
+function recapCaption(item, material, index) {
+  if (english) return `${t(item.title)} ${material?.reportYear || getAppRecapYear(item)} screenshot ${material?.reportPage || index + 1}`;
+  return material?.caption || `${item.title} ${getAppRecapYear(item)} 截图 ${index + 1}`;
+}
+
+function recapLabel(item) {
+  return english ? `${t(item.title)} recap screenshots` : `${item.title} 年度回顾截图`;
+}
+
+function recapRetry() {
+  return `${t("页面暂未加载成功")} <button type="button" data-recap-detail-retry>${t("重试")}</button>`;
+}
+
+function refreshRecapLabels(item) {
+  const materials = recapDetailCache.get(item.id) || normalizeMaterials(item);
+  const strip = detailPreview.querySelector(".app-recap-strip");
+  if (!strip) return refreshMediaLabels(detailPreview, item);
+  strip.setAttribute("aria-label", recapLabel(item));
+  strip.querySelectorAll(".app-recap-shot-image").forEach((image, index) => {
+    image.alt = recapCaption(item, materials[index], index);
+  });
+  strip.querySelectorAll(".app-recap-image-retry").forEach(button => {
+    button.textContent = t("图片加载失败，点击重试");
+  });
+  const status = detailPreview.querySelector(".app-recap-load-status");
+  if (status) status.innerHTML = status.querySelector("button") ? recapRetry() : t("正在加载页面…");
+}
+
 function createAppRecapStrip(item, materials) {
   return `
-    <div class="app-recap-strip" tabindex="0" aria-label="${escapeHtml(item.title)} 年度回顾截图">
+    <div class="app-recap-strip" tabindex="0" aria-label="${escapeHtml(recapLabel(item))}">
       ${materials
         .map((material, index) => {
           const asset = getAppRecapAsset(material.file);
@@ -1460,13 +1671,13 @@ function createAppRecapStrip(item, materials) {
                 class="app-recap-shot-image"
                 draggable="false"
                 data-recap-src="${escapeHtml(material.file)}"${preview ? ` data-recap-preview="${escapeHtml(preview)}"` : ""}${dimensions}
-                alt="${escapeHtml(material.caption || `${item.title} ${getAppRecapYear(item)} 截图 ${index + 1}`)}"
+                alt="${escapeHtml(recapCaption(item, material, index))}"
                 loading="eager"
                 fetchpriority="${index === 0 ? "high" : "auto"}"
                 decoding="async"
                 referrerpolicy="no-referrer"
               />
-              <button class="app-recap-image-retry" type="button" hidden>图片加载失败，点击重试</button>
+              <button class="app-recap-image-retry" type="button" hidden>${t("图片加载失败，点击重试")}</button>
             </figure>
           `;
         })
@@ -1498,7 +1709,7 @@ async function loadAppRecapDetail(item, requestId) {
     if (!isCurrent()) return;
     const status = detailPreview.querySelector(".app-recap-load-status");
     if (status) {
-      status.innerHTML = `页面暂未加载成功 <button type="button" data-recap-detail-retry>重试</button>`;
+      status.innerHTML = recapRetry();
     }
   }
 }
@@ -1789,7 +2000,7 @@ function updateDetailNav() {
 }
 
 function createAuthorMarkup(item) {
-  const authorName = escapeHtml(item.author || item.source);
+  const authorName = escapeHtml(t(item.author || item.source || ""));
   const avatarUrl = item.appIcon || item.avatar || getXAvatarUrl(item.url);
 
   if (!avatarUrl) {
@@ -1869,7 +2080,7 @@ function getDetailRows(item) {
         ? [...new Set(item.appRecapReports.map(getAppRecapYear))].join(" / ")
         : String(getAppRecapYear(item) || "")],
       ["类别", item.type || "其他"],
-      ["页面", `${Number(item.imageCount || normalizeMaterials(item).length)} 张`],
+      ["页面", `${Number(item.imageCount || normalizeMaterials(item).length)}${english ? "" : " 张"}`],
     ];
   }
   if (item.details?.length) return item.details.map((row) => [row.label, row.value]);
@@ -1877,21 +2088,21 @@ function getDetailRows(item) {
   return [
     ["Source", item.source],
     ["Category", item.type],
-    ["Style", normalizeList(item.tags).filter((tag) => tag !== "X" && tag !== "𝕏").join(", ")],
-    ["Added", formatter.format(new Date(item.dateAdded))],
+    ["Style", normalizeList(item.tags).filter((tag) => tag !== "X" && tag !== "𝕏").map(t).join(", ")],
+    ["Added", (english ? dateEn : dateZh).format(new Date(item.dateAdded))],
   ];
 }
 
 function getDetailLabel(label) {
-  return DETAIL_LABELS[label] || label;
+  return english ? t(label) : DETAIL_LABELS[label] || label;
 }
 
 function getDetailValue(value) {
-  return DETAIL_VALUE_LABELS[value] || value || "";
+  return english ? t(value || "") : DETAIL_VALUE_LABELS[value] || value || "";
 }
 
 function getFilterLabel(filter) {
-  return FILTER_LABELS[filter] || filter;
+  return english ? t(filter) : FILTER_LABELS[filter] || filter;
 }
 
 function renderMasonry(filtered) {
@@ -1943,8 +2154,8 @@ function renderAppRecapYearGroups(filtered) {
       target.height += getCardEstimate(item);
     });
     return `
-      <section class="app-recap-year-group" data-app-year="${year}" aria-label="${year} 年度回顾">
-        <div class="app-recap-year-heading"><h2>${year}</h2><span>${yearItems.length} 个产品</span></div>
+      <section class="app-recap-year-group" data-app-year="${year}" aria-label="${year} ${t("年度回顾")}">
+        <div class="app-recap-year-heading"><h2>${year}</h2><span>${productCount(yearItems.length)}</span></div>
         <div class="app-recap-year-columns" style="--gallery-columns: ${columnCount}">
           ${columns.map((column) => `<div class="gallery-column">${column.cards.join("")}</div>`).join("")}
         </div>
@@ -2426,10 +2637,10 @@ function formatUpdatedText(date) {
   const age = Date.now() - date.getTime();
   if (age >= 0 && age < DAY_MS) {
     const hours = Math.max(1, Math.floor(age / HOUR_MS));
-    return `最后更新于 ${hours} 小时前`;
+    return english ? `Updated ${quantity(hours, "hour")} ago` : `最后更新于 ${hours} 小时前`;
   }
 
-  return `更新于 ${formatter.format(date)}`;
+  return english ? `Updated ${dateEn.format(date)}` : `更新于 ${dateZh.format(date)}`;
 }
 
 function isNewItem(item) {
@@ -2451,12 +2662,16 @@ function getLatestUpdateAt(item) {
 }
 
 function createNewBadge(item) {
-  return isNewItem(item) ? NEW_BADGE : "";
+  return isNewItem(item) ? badgeMarkup() : "";
+}
+
+function badgeMarkup() {
+  return english ? NEW_BADGE.replace("48 小时内更新", t("48 小时内更新")) : NEW_BADGE;
 }
 
 function setNewBadge(container, show) {
   const badge = container.querySelector(".new-badge");
-  if (show && !badge) container.insertAdjacentHTML("beforeend", NEW_BADGE);
+  if (show && !badge) container.insertAdjacentHTML("beforeend", badgeMarkup());
   if (!show) badge?.remove();
 }
 
@@ -2505,11 +2720,11 @@ function dateToCreatedAt(value) {
 init().catch((error) => {
   console.error("Failed to load collection", error);
   gallery.innerHTML = `
-    <section class="empty-state" aria-label="暂无内容">
+    <section class="empty-state" aria-label="${t("暂无内容")}">
       <img
         class="empty-state-illustration"
         src="./assets/empty-state-coming-soon.png"
-        alt="稍等一下，Coming soon"
+        alt="${t("稍等一下，Coming soon")}"
       />
     </section>
   `;

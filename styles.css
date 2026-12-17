@@ -118,6 +118,55 @@ body.detail-open .content {
   object-fit: contain;
 }
 
+.language-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 76px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+}
+
+.language-switch::before {
+  content: "";
+  position: absolute;
+  inset: 3px 50% 3px 3px;
+  border-radius: inherit;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 13%);
+  transition: transform 180ms ease-out;
+}
+
+.language-switch:has([value="en"]:checked)::before {
+  transform: translateX(100%);
+}
+
+.language-switch label {
+  position: relative;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 23px;
+}
+
+.language-switch label:hover,
+.language-switch :checked + span {
+  color: var(--ink);
+}
+
+.language-switch:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.language-error {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
 .section-nav {
   display: grid;
   gap: 3px;
@@ -305,6 +354,11 @@ body.detail-open .content {
   line-height: 1;
   text-align: center;
   white-space: nowrap;
+}
+
+html:lang(en) .weekly-paper-masthead {
+  font-size: 13px;
+  white-space: normal;
 }
 
 .weekly-paper-rule {
@@ -843,6 +897,10 @@ h1 {
   text-align: center;
 }
 
+html:lang(en) .has-recap-cover-error .media-link::after {
+  content: "Cover unavailable. Open to view screenshots.";
+}
+
 .gallery.is-uniform .work-card.app-recap-card .media-frame::before,
 .work-card.app-recap-card .media-frame::before {
   aspect-ratio: var(--card-aspect, 9 / 19.5);
@@ -885,6 +943,34 @@ h1 {
 .app-recap-count {
   top: 12px;
   right: 12px;
+}
+
+html:lang(en) :is(.app-recap-type, .app-recap-count) {
+  top: 9px;
+  padding: 3px 7px;
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+html:lang(en) .app-recap-type {
+  left: 9px;
+  max-width: calc(100% - 76px);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+html:lang(en) .app-recap-count {
+  right: 9px;
+}
+
+html:lang(en) .app-recap-count::before {
+  content: "";
+  width: 7px;
+  height: 8px;
+  margin: 0 5px 1px 2px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  box-shadow: -2px 2px 0 -1px currentColor;
 }
 
 .app-recap-icon {
@@ -1436,6 +1522,25 @@ h1 {
   object-fit: contain;
 }
 
+/* The original illustration has a Chinese caption baked into the bottom. */
+html:lang(en) .empty-state {
+  align-content: center;
+  gap: 14px;
+}
+
+html:lang(en) .empty-state-illustration {
+  aspect-ratio: 240 / 184;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 16px;
+}
+
+html:lang(en) .empty-state::after {
+  content: attr(aria-label);
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .detail-viewer {
   position: fixed;
   inset: 0 0 0 var(--sidebar);
@@ -1667,6 +1772,7 @@ h1 {
 
 .detail-meta dd {
   margin: 0;
+  overflow-wrap: anywhere;
   color: #333330;
   text-align: right;
 }
@@ -2076,6 +2182,25 @@ h1 {
   .section-nav {
     margin-inline: -9px;
   }
+
+  html:lang(en) .head-meta {
+    min-width: 0;
+  }
+
+  html:lang(en) .head-meta .year-filter-chip {
+    padding-inline: 7px;
+  }
+}
+
+@media (min-width: 1061px) and (max-width: 1340px) {
+  html:lang(en) .page-head.has-recap-years {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  html:lang(en) .has-recap-years .head-meta {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
 }
 
 @media (max-width: 1060px) {
@@ -2119,6 +2244,23 @@ h1 {
 }
 
 @media (max-width: 760px) {
+  .sidebar-topline {
+    justify-content: flex-start;
+  }
+
+  .language-switch label {
+    line-height: 26px;
+  }
+
+  html:lang(en) #page-description {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  html:lang(en) .page-head .head-meta {
+    grid-row: 4;
+  }
+
   .site-shell {
     display: block;
   }
@@ -2324,7 +2466,22 @@ h1 {
   }
 }
 
+@media (max-width: 400px) {
+  html:lang(en) .year-filter-label {
+    display: none;
+  }
+
+  html:lang(en) .head-meta .year-filter-chip {
+    padding-inline: 6px;
+  }
+
+  html:lang(en) .head-meta .year-filter-strip {
+    gap: 3px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .language-switch::before,
   .detail-viewer,
   .detail-panel,
   .detail-stage,

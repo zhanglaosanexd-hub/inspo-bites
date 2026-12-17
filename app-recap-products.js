@@ -105,7 +105,19 @@ function element(doc, tag, className, text) {
   return node;
 }
 
-function createProductButton(doc, product, onOpen, index, duplicate = false) {
+function setProductLabel(button, fallback, product, english, translate) {
+  const name = translate(product.name);
+  const count = english
+    ? `${product.imageCount} screenshot${product.imageCount === 1 ? "" : "s"}`
+    : `${product.imageCount} 张截图`;
+  button.setAttribute("aria-label", english
+    ? `View all ${name} recaps, ${count}`
+    : `查看${name}的全部年度回顾截图，共 ${product.imageCount} 张`);
+  button.title = `${name} · ${count}`;
+  fallback.textContent = name;
+}
+
+function createProductButton(doc, product, onOpen, index, duplicate, english, translate) {
   // Visual copies are pointer targets; only the original buttons enter the
   // accessibility tree and keyboard order.
   const button = element(doc, duplicate ? "span" : "button", "app-icon-button");
@@ -118,11 +130,10 @@ function createProductButton(doc, product, onOpen, index, duplicate = false) {
   }
   button.dataset.appIconIndex = String(index);
   button.setAttribute("aria-haspopup", "dialog");
-  button.setAttribute("aria-label", `查看${product.name}的全部年度回顾截图，共 ${product.imageCount} 张`);
-  button.title = `${product.name} · ${product.imageCount} 张截图`;
 
   const icon = element(doc, "span", "app-icon-picture");
-  const fallback = element(doc, "span", "app-icon-fallback", product.name);
+  const fallback = element(doc, "span", "app-icon-fallback");
+  setProductLabel(button, fallback, product, english, translate);
   fallback.setAttribute("aria-hidden", "true");
   icon.append(fallback);
   if (product.icon) {
@@ -152,15 +163,19 @@ function createProductButton(doc, product, onOpen, index, duplicate = false) {
  */
 export function renderAppIconWall(container, {
   records = [], iconItems = records, icons = {}, onOpen, hidden = false,
+  english = false, translate = (value) => value, languageOnly = false,
 } = {}) {
   if (!container) return [];
   const previous = wallStates.get(container);
+  if (languageOnly && previous && !hidden) return previous.relabel(english, translate);
   previous?.cleanup?.();
   container.classList.add("app-icon-wall");
   container.classList.remove("is-keyboard-browsing", "is-looping", "is-icon-page-hidden");
   container.hidden = Boolean(hidden);
 
   if (hidden) {
+    container.replaceChildren();
+    container.removeAttribute("aria-label");
     wallStates.delete(container);
     return [];
   }
@@ -174,7 +189,6 @@ export function renderAppIconWall(container, {
   const doc = container.ownerDocument;
   const win = doc.defaultView;
   container.replaceChildren();
-  container.setAttribute("aria-label", "按 App 浏览年度回顾");
 
   if (!products.length) {
     container.hidden = true;
@@ -184,10 +198,15 @@ export function renderAppIconWall(container, {
 
   const header = element(doc, "div", "app-icon-header");
   const heading = element(doc, "div", "app-icon-heading");
-  heading.append(
-    element(doc, "h2", "app-icon-title", "按 App 浏览"),
-    element(doc, "span", "app-icon-total", `${products.length} 个 App`),
-  );
+  const title = element(doc, "h2", "app-icon-title");
+  const total = element(doc, "span", "app-icon-total");
+  const updateHeading = () => {
+    container.setAttribute("aria-label", english ? "Browse recaps by app" : "按 App 浏览年度回顾");
+    title.textContent = english ? "Browse by app" : "按 App 浏览";
+    total.textContent = english ? `${products.length} app${products.length === 1 ? "" : "s"}` : `${products.length} 个 App`;
+  };
+  updateHeading();
+  heading.append(title, total);
   header.append(heading);
   const lanes = element(doc, "div", "app-icon-lanes");
   container.append(header, lanes);
@@ -227,7 +246,7 @@ export function renderAppIconWall(container, {
       if (duplicate) set.setAttribute("aria-hidden", "true");
       entries.forEach(({ product, index }) => {
         const button = createProductButton(doc, product,
-          () => openProduct(product, index, duplicate), index, duplicate);
+          () => openProduct(product, index, duplicate), index, duplicate, english, translate);
         if (!duplicate) originals[index] = button;
         set.append(button);
       });
@@ -303,6 +322,16 @@ export function renderAppIconWall(container, {
   }
   updateRepeats();
   wallStates.set(container, {
+    relabel(nextEnglish, nextTranslate) {
+      english = nextEnglish;
+      translate = nextTranslate;
+      updateHeading();
+      lanes.querySelectorAll(".app-icon-button").forEach(button => {
+        const product = products[button.dataset.appIconIndex];
+        setProductLabel(button, button.querySelector(".app-icon-fallback"), product, english, translate);
+      });
+      return groups;
+    },
     cleanup() {
       observer?.disconnect();
       win?.cancelAnimationFrame(frame);

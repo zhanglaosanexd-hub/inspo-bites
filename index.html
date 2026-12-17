@@ -7,10 +7,18 @@
       name="description"
       content="Inspo.design 是一个收集设计灵感与 UX 观察的精选内容库。"
     />
-    <title>Inspo.design - 设计与 UX 收藏</title>
-    <link rel="modulepreload" href="./app-recap-products.js?v=20261214-uber-logos" />
+    <title data-i18n>Inspo.design - 设计与 UX 收藏</title>
+    <link id="english-data" rel="preload" media="not all" href="./data/en.json?v=20261216-language" as="fetch" crossorigin="anonymous" />
+    <script>
+      try {
+        if (localStorage.getItem("inspo-language") === "en") {
+          document.getElementById("english-data").media = "all";
+        }
+      } catch { /* Default to Chinese if storage is unavailable. */ }
+    </script>
+    <link rel="modulepreload" href="./app-recap-products.js?v=20261216-language" />
     <link rel="icon" type="image/png" href="./assets/inspo-bites-logo.png?v=20260710-presence-heartbeat" />
-    <link rel="stylesheet" href="./styles.css?v=20261216-handwritten-new" />
+    <link rel="stylesheet" href="./styles.css?v=20261216-language" />
     <link rel="stylesheet" href="./app-recap-icons.css?v=20261102-recap-marquee-v2" />
   </head>
   <body>
@@ -22,8 +30,18 @@
           <a class="brand" href="./" aria-label="Inspo.design 首页">
             <img class="brand-logo" src="./assets/inspo-bites-logo.png" alt="" />
           </a>
-
+          <div class="language-switch" role="radiogroup" aria-label="语言">
+            <label lang="zh-CN">
+              <input class="visually-hidden" type="radio" name="language" value="zh" checked />
+              <span>中文</span>
+            </label>
+            <label lang="en">
+              <input class="visually-hidden" type="radio" name="language" value="en" aria-label="English" />
+              <span>EN</span>
+            </label>
+          </div>
         </div>
+        <p class="language-error" role="alert" hidden>English unavailable. Please try again.</p>
 
         <nav class="section-nav" aria-label="内容分区">
           <button class="section-link is-active" type="button" data-section="inspiration">
@@ -85,7 +103,7 @@
               <span>No. 03 Editorial</span>
               <span>Weekly</span>
             </span>
-            <strong class="weekly-paper-masthead">三号设计周刊</strong>
+            <strong class="weekly-paper-masthead" data-i18n>三号设计周刊</strong>
             <span class="weekly-paper-rule" aria-hidden="true"></span>
             <span class="weekly-paper-preview" aria-hidden="true">
               <span class="weekly-paper-visual"></span>
@@ -97,8 +115,8 @@
               </span>
             </span>
             <span class="weekly-paper-foot">
-              <span>设计 / 品牌 / 文化</span>
-              <span>阅览 ↗</span>
+              <span data-i18n>设计 / 品牌 / 文化</span>
+              <span data-i18n>阅览 ↗</span>
             </span>
           </a>
           <span class="sidebar-rule" aria-hidden="true"></span>
@@ -118,7 +136,7 @@
 
           <div class="head-meta" aria-label="内容信息">
             <div class="year-filter-row" id="year-filter-row" hidden>
-              <span class="year-filter-label">年份</span>
+              <span class="year-filter-label" data-i18n>年份</span>
               <div class="year-filter-strip" id="year-filter-strip" role="group" aria-label="年份筛选"></div>
             </div>
             <span id="item-count">0 条内容</span>
@@ -180,11 +198,11 @@
         </div>
 
         <label class="sort-box visually-hidden">
-          <span class="visually-hidden">排序</span>
+          <span class="visually-hidden" data-i18n>排序</span>
           <select id="sort-select">
-            <option value="recent">最新</option>
+            <option value="recent" data-i18n>最新</option>
             <option value="title">A-Z</option>
-            <option value="source">来源</option>
+            <option value="source" data-i18n>来源</option>
           </select>
         </label>
 
@@ -217,17 +235,17 @@
           </div>
         </div>
 
-        <p class="detail-section" id="detail-section">设计灵感</p>
+        <p class="detail-section" id="detail-section"></p>
         <h2 id="detail-title" tabindex="-1"></h2>
         <p class="detail-author" id="detail-author"></p>
         <p class="detail-description" id="detail-description"></p>
         <dl class="detail-meta" id="detail-meta"></dl>
         <nav class="recap-history" id="recap-history" aria-label="查看往年" hidden>
-          <h3>查看往年</h3>
+          <h3 data-i18n>查看往年</h3>
           <div id="recap-history-years"></div>
         </nav>
         <div class="detail-tags" id="detail-tags"></div>
-        <a class="detail-source-link" id="detail-source-link" target="_blank" rel="noreferrer">
+        <a class="detail-source-link" id="detail-source-link" target="_blank" rel="noreferrer" data-i18n>
           查看原文
         </a>
       </aside>
@@ -265,6 +283,7 @@
         <ul class="changelog-list" id="changelog-list"></ul>
         <a
           class="changelog-all-link"
+          data-i18n
           id="changelog-all-link"
           target="_blank"
           rel="noreferrer"
@@ -281,6 +300,6 @@
     <script defer src="./data/media-config.js?v=20261010-safari-previews"></script>
     <script defer src="./data/content.js?v=20261208-recap-loading-v2"></script>
     <script defer src="./data/changelog.js?v=20261102-sync-fallback"></script>
-    <script type="module" src="./script.js?v=20261216-handwritten-new"></script>
+    <script type="module" src="./script.js?v=20261216-language"></script>
   </body>
 </html>

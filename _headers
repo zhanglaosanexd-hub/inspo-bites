@@ -13,6 +13,9 @@
 /data/content.js
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
+/data/en.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 /data/app-recap-index.js
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 

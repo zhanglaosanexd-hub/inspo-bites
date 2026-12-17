@@ -2,6 +2,18 @@
 
 A lightweight static collection site for design inspiration and UX notes.
 
+## Language
+
+The gallery starts in Chinese. The sidebar switch saves the visitor’s choice
+under `inspo-language` when browser storage is available. English mode and
+Latin-letter searches load the same versioned `data/en.json` dictionary.
+The original item IDs, source text, app groupings and media stay intact.
+
+For new or edited Yuque content, add the original wording and its English
+translation to `data/en.json` and bump the English data URL in `index.html`.
+Untranslated entries continue to display their original text. Run
+`node scripts/test-language.mjs` to check the bundled collection and UI.
+
 ## Preview delivery and cache checks
 
 Inspo gallery videos use hashed, silent H.264 previews from
