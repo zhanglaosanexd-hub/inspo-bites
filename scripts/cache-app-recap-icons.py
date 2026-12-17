@@ -102,7 +102,7 @@ def main():
                 check.load()
                 width, height = check.size
             relative = "./" + destination.relative_to(ROOT).as_posix()
-            mapping[product] = relative
+            mapping[product] = {"icon": relative, "useOnReports": True} if item.get("useOnReports") else relative
             sources.append({**item, "file": relative, "width": width, "height": height,
                             "bytes": destination.stat().st_size})
             print(product, relative, flush=True)

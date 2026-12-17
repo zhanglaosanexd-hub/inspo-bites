@@ -3,10 +3,8 @@
 Public product artwork checked on 2026-11-02. No report images, videos, captions,
 or product titles are changed by this icon archive.
 
-- `data/app-recap-icons.js` maps 54 report product names to local icon paths.
-- 53 new files use 48 official Apple App Store artworks and five
-  first-party website icons (Raycast, ByteDance, PlayStation, Renderbus,
-  Delysium). The remaining entry reuses the existing 小黑盒 icon for 喜加一.
+- The original archive mirrored 48 official Apple App Store artworks and five
+  first-party website icons. 喜加一 reuses the existing 小黑盒 icon.
 - `sources.json` records the exact download URL, source page, verified store name,
   developer/bundle ID where available, output dimensions, and byte count.
 - 51 new icons are 128 × 128. Renderbus and Delysium expose
@@ -32,16 +30,15 @@ as 抖音支付 and 抖音生活服务 should not be merged merely because their
 
 ## Branding and missing avatars
 
-Ele.me's current official homepage and store listing have both changed to the
-orange 淘宝闪购 mark. Because this does not represent the 2022–2024 historical
-Ele.me identity, it is deliberately excluded. Keep the 饿了么 text fallback
-until a verified historical blue icon is available.
+淘宝闪购 and 饿了么 share one history. The 2022–2024 饿了么 reports use the
+owner-supplied blue mark in `eleme.webp`. The 2025 report and the combined
+entry use the orange 淘宝闪购 icon. The 字节跳动 report uses the owner-supplied
+`bytedance.webp`. Both supplied icons have `useOnReports` enabled in the source
+manifest so they also appear on report cards and in the detail viewer.
 
 No verified original avatars were located for `派大鑫的2023回顾` and
 `月纬figma年度报告`; keep a readable text fallback rather than assigning an
-unrelated application's logo. With the four aliases above and the 喜加一 reuse,
-184 of 189 annual-report records have a real local product icon; the five
-remaining records are these two personal reports plus the three 饿了么 years.
+unrelated application's logo.
 
 ## Regeneration
 

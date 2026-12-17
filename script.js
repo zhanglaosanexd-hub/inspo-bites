@@ -1,4 +1,4 @@
-import { getRecapProductKey, renderAppIconWall } from "./app-recap-products.js?v=20261216-language";
+import { getRecapProductKey, getRecapRebrand, renderAppIconWall } from "./app-recap-products.js?v=20261217-eleme";
 
 const state = {
   section: "inspiration",
@@ -624,6 +624,12 @@ function normalizeMediaUrlMap(value) {
 
 function normalizeItemMedia(item) {
   const next = { ...item };
+  if (item.productName && isAppRecapItem(item)) {
+    const artwork = window.INSPO_APP_RECAP_ICONS?.[item.productName];
+    if (artwork?.useOnReports) next.appIcon = artwork.icon;
+    const brand = getRecapRebrand(item.productName);
+    if (brand) next.alternateProductName = item.productName === brand.former ? brand.current : brand.former;
+  }
   ["cover", "video", "avatar", "appIcon"].forEach((key) => {
     if (next[key]) next[key] = resolveMediaUrl(next[key]);
   });
@@ -1235,6 +1241,7 @@ function getVisibleItems() {
     if (!inSection || !inFilter || !inYear) return false;
     if (!query) return true;
     const fields = [item.title, item.productName, item.appYear, item.description, item.source, ...tags];
+    if (item.alternateProductName) fields.push(item.alternateProductName);
     return fields.join(" ").toLowerCase().includes(query)
       || Boolean(translations && fields.map(value => translations[value] ?? value).join(" ").toLowerCase().includes(query));
   });
@@ -1626,7 +1633,7 @@ function createAppRecapDetailMarkup(item) {
 }
 
 function recapCaption(item, material, index) {
-  if (english) return `${t(item.title)} ${material?.reportYear || getAppRecapYear(item)} screenshot ${material?.reportPage || index + 1}`;
+  if (english) return `${t(material?.reportTitle || item.title)} ${material?.reportYear || getAppRecapYear(item)} screenshot ${material?.reportPage || index + 1}`;
   return material?.caption || `${item.title} ${getAppRecapYear(item)} 截图 ${index + 1}`;
 }
 
@@ -1722,10 +1729,11 @@ function fetchAppRecapMaterials(item) {
       const materials = await fetchAppRecapMaterials(report);
       return materials.map((material, index) => ({
         ...material,
+        reportTitle: report.title,
         reportYear: String(getAppRecapYear(report)),
         reportPage: index + 1,
         reportCount: materials.length,
-        caption: `${item.title} ${getAppRecapYear(report)} 截图 ${index + 1}`,
+        caption: `${report.title} ${getAppRecapYear(report)} 截图 ${index + 1}`,
       }));
     })).then((reports) => {
       const materials = reports.flat();

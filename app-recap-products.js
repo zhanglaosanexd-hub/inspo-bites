@@ -5,6 +5,15 @@ const PRODUCT_ALIASES = new Map([
   ["新浪", "微博"],
 ]);
 
+// A rename joins the history while retaining the brand shown in each year's report.
+const REBRANDS = [
+  { current: "淘宝闪购", former: "饿了么" },
+];
+
+export function getRecapRebrand(name) {
+  return REBRANDS.find(brand => name === brand.current || name === brand.former);
+}
+
 // A joint report has one place in the gallery and modal, but one wall button per app.
 const SHARED_REPORT_APPS = new Map([
   ["uber & uber eats", [
@@ -29,7 +38,8 @@ export function getRecapProductName(item) {
 
 /** Product identity does not include the year, so reports from different years stay together. */
 export function getRecapProductKey(item) {
-  return getRecapProductName(item).toLowerCase();
+  const name = getRecapProductName(item);
+  return (getRecapRebrand(name)?.current || name).toLowerCase();
 }
 
 function getReportYear(item) {
@@ -57,10 +67,11 @@ function getIconSource(value) {
  * so a filtered year can reuse the newest real App icon. Explicit icons win.
  */
 export function groupAppRecapProducts(records, { icons = {}, iconItems = records } = {}) {
+  // Use the brand displayed that year for artwork, even when the history is shared.
   const iconLookup = new Map();
   for (const [name, value] of icons instanceof Map ? icons : Object.entries(icons || {})) {
     const source = getIconSource(value);
-    if (source) iconLookup.set(getRecapProductKey(name), source);
+    if (source) iconLookup.set(getRecapProductName(name).toLowerCase(), source);
   }
 
   const reportIcons = new Map();
@@ -68,7 +79,7 @@ export function groupAppRecapProducts(records, { icons = {}, iconItems = records
     .filter((item) => item && typeof item === "object")
     .slice().sort((a, b) => getReportYear(b) - getReportYear(a));
   for (const item of candidates) {
-    const key = getRecapProductKey(item);
+    const key = getRecapProductName(item).toLowerCase();
     const icon = getIconSource(item.appIcon);
     if (key && icon && !reportIcons.has(key)) reportIcons.set(key, icon);
   }
@@ -81,8 +92,6 @@ export function groupAppRecapProducts(records, { icons = {}, iconItems = records
     if (!groups.has(key)) {
       groups.set(key, {
         key,
-        name: getRecapProductName(item),
-        icon: iconLookup.get(key) || reportIcons.get(key) || "",
         reports: [],
         imageCount: 0,
       });
@@ -94,6 +103,9 @@ export function groupAppRecapProducts(records, { icons = {}, iconItems = records
 
   return Array.from(groups.values()).map((group) => {
     group.reports.sort((a, b) => getReportYear(b) - getReportYear(a));
+    group.name = getRecapProductName(group.reports[0]);
+    const brandKey = group.name.toLowerCase();
+    group.icon = iconLookup.get(brandKey) || reportIcons.get(brandKey) || "";
     return group;
   }).sort((a, b) => getReportYear(b.reports[0]) - getReportYear(a.reports[0]));
 }

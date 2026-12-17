@@ -48,7 +48,14 @@ window.INSPO_APP_RECAP_ICONS = {
   "淘票票": "./assets/app-recap-icons/app-37be34b7bc.webp",
   "金山文档": "./assets/app-recap-icons/app-04fa8c8159.webp",
   "Raycast": "./assets/app-recap-icons/raycast-9836180736.webp",
-  "字节跳动": "./assets/app-recap-icons/app-702c213fea.webp",
+  "字节跳动": {
+    "icon": "./assets/app-recap-icons/bytedance.webp",
+    "useOnReports": true
+  },
+  "饿了么": {
+    "icon": "./assets/app-recap-icons/eleme.webp",
+    "useOnReports": true
+  },
   "PS5": "./assets/app-recap-icons/ps5-215a8ba2ed.webp",
   "瑞云渲染": "./assets/app-recap-icons/app-28e1899920.webp",
   "Delysium": "./assets/app-recap-icons/delysium-77ace03aca.webp",

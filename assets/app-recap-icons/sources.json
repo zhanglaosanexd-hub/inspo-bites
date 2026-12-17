@@ -684,13 +684,23 @@
     },
     {
       "product": "字节跳动",
-      "iconUrl": "https://lf3-static.bytednsdoc.com/obj/eden-cn/shjpmmv_ljuhklafi/ljhwZthlaukjlkulzlp/images/Pn04bTfD5oKbB3x1NFLcQ3Bxn1b-20261029135132-20261029150506.png",
-      "sourceUrl": "https://www.bytedance.com/",
-      "sourceKind": "First-party website icon",
-      "file": "./assets/app-recap-icons/app-702c213fea.webp",
+      "reusePath": "./assets/app-recap-icons/bytedance.webp",
+      "sourceKind": "Owner-supplied artwork",
+      "useOnReports": true,
+      "file": "./assets/app-recap-icons/bytedance.webp",
       "width": 128,
       "height": 128,
-      "bytes": 2242
+      "bytes": 892
+    },
+    {
+      "product": "饿了么",
+      "reusePath": "./assets/app-recap-icons/eleme.webp",
+      "sourceKind": "Owner-supplied historical artwork",
+      "useOnReports": true,
+      "file": "./assets/app-recap-icons/eleme.webp",
+      "width": 138,
+      "height": 128,
+      "bytes": 3106
     },
     {
       "product": "PS5",

@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import vm from "node:vm";
+import { getRecapProductKey, getRecapRebrand, groupAppRecapProducts } from "../app-recap-products.js";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 const catalog = JSON.parse(await read("data/en.json"));
 const context = {
   window: { matchMedia: () => ({ matches: false }) },
   document: { querySelector: () => null, baseURI: "https://site.test/" },
-  console, URL, Intl, AbortController, catalog,
+  console, URL, Intl, AbortController, catalog, getRecapProductKey, getRecapRebrand,
 };
 vm.createContext(context);
 const run = code => vm.runInContext(code, context);
@@ -56,4 +57,34 @@ assert.equal(run("getVisibleItems().map(item => item.id).join()"), result);
 run('english=false; state.query="shanbay"');
 assert.equal(run("getVisibleItems().map(item => item.id).join()"), result);
 assert.equal(run('t("年度回顾")'), "年度回顾");
-console.log("PASS: Chinese default, English UI and " + items.length + " records, original data, bilingual search and filters");
+
+// The current and former brand should lead to the same reports in either language.
+run('state.filter = "All"; state.appRecapYear = "All"');
+const brandHistory = 'getVisibleItems().filter(item => Number(item.appYear) <= 2025)';
+for (const query of ["饿了么", "淘宝闪购", "ele.me", "taobao instant delivery"]) {
+  context.query = query;
+  run("state.query = query");
+  assert.equal(run(brandHistory + ".map(item => item.appYear).join()"), "2025,2024,2023,2022");
+}
+const reports = run(brandHistory);
+const options = { icons: context.window.INSPO_APP_RECAP_ICONS, iconItems: items.filter(i => i.section === "app-recap") };
+const groups = groupAppRecapProducts([...reports].reverse(), options);
+assert.equal(groups.length, 1);
+const [product] = groups;
+assert.equal(product.name, "淘宝闪购");
+assert.equal(product.imageCount, 60);
+assert.match(product.icon, /TaoBaoShanGou/);
+context.product = product;
+assert.ok(run("getProductReports(createAppRecapProductItem(product)).map(item => item.appYear).join()").endsWith("2025,2024,2023,2022"));
+const byteDance = items.find(item => item.productName === "字节跳动" && item.appYear === "2022");
+assert.ok(byteDance);
+for (const item of [...reports.slice(1), byteDance]) {
+  context.item = item;
+  const [historical] = groupAppRecapProducts([item], options);
+  assert.equal(historical.name, item === byteDance ? "字节跳动" : "饿了么");
+  assert.match(historical.icon, item === byteDance ? /bytedance\.webp$/ : /eleme\.webp$/);
+  assert.ok((await stat(new URL("../" + historical.icon, import.meta.url))).size);
+  assert.ok(run("createCard(item)").includes(historical.icon));
+  assert.ok(run("createAuthorMarkup(item)").includes(historical.icon));
+}
+console.log("PASS: Chinese default, English UI and " + items.length + " records, bilingual search, filters, rebranded reports and icons");
