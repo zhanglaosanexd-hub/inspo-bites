@@ -69,5 +69,6 @@ window.INSPO_APP_RECAP_ICONS = {
   "Uber & Uber Eats": "./assets/app-recap-icons/2026/uber-eats.webp",
   "扇贝单词": "./assets/app-recap-icons/2026/shanbay-8dc528d5c5.webp",
   "Tesla": "./assets/app-recap-cache/Tesla/icon.png.webp",
-  "淘宝闪购": "./assets/app-recap-cache/TaoBaoShanGou/icon.png.webp"
+  "淘宝闪购": "./assets/app-recap-cache/TaoBaoShanGou/icon.png.webp",
+  "淘宝": "./assets/app-recap-cache/TaoBao/icon.png.webp"
 };

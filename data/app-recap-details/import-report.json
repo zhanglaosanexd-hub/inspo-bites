@@ -1,14 +1,14 @@
 {
-  "version": "20261218-tesla-taobao",
+  "version": "20261218-taobao-recap",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
-      "products": 12,
-      "images": 196,
-      "uniqueImageFiles": 196,
-      "sourceBytes": 327183874,
-      "imageBytes": 25013530,
-      "previewBytes": 1951024
+      "products": 13,
+      "images": 211,
+      "uniqueImageFiles": 211,
+      "sourceBytes": 340385171,
+      "imageBytes": 25807736,
+      "previewBytes": 2132180
     },
     "2025": {
       "products": 58,
@@ -50,9 +50,9 @@
     "2023:images": 35,
     "2022:pages": 957,
     "2022:images": 31,
-    "2026:images": 196
+    "2026:images": 211
   },
-  "sourceImagesMapped": 3170,
+  "sourceImagesMapped": 3185,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -25855,6 +25855,141 @@
       "sha256": "976573844556616e13f35fe2fef3c15e054b3bce103d8bb8bc1866287fb3ed68",
       "sourceBytes": 737261,
       "file": "./assets/app-recap-archive/2026/app-75faceaf20/976573844556616e13f3.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/1.png",
+      "sha256": "b77207336875815d01ff03533013e543be88623d1fd2b02697ae4e7d84904653",
+      "sourceBytes": 912963,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/b77207336875815d01ff.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/2.png",
+      "sha256": "9844214a7a7b028b00917a99b363942de4330db1bf6ba25e5b54fbada8a9abea",
+      "sourceBytes": 871025,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/9844214a7a7b028b0091.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/3.png",
+      "sha256": "c489832237baa09df6e51de9bcc5daf0a9b1ea9e280b126efe5923f59c1f104f",
+      "sourceBytes": 873822,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/c489832237baa09df6e5.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/4.png",
+      "sha256": "ee4791700e400d6a982b3e4f5c409c523f2e714fd9f4323bab6bce629c33ca67",
+      "sourceBytes": 997985,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/ee4791700e400d6a982b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/5.png",
+      "sha256": "330f5606ca669f63de3730bc08e861a90b3a8a48a2c955b07deccda24341bef5",
+      "sourceBytes": 915368,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/330f5606ca669f63de37.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/6.png",
+      "sha256": "acce8231abbe2a25f881168e2cc6f2e98e1de0b8f319e71eceb6a3c66646ce13",
+      "sourceBytes": 847452,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/acce8231abbe2a25f881.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/7.png",
+      "sha256": "bff444d7ba555edfad4ba2206b524b34f77fcfb0346ab5597fb095897e453363",
+      "sourceBytes": 858535,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/bff444d7ba555edfad4b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/8.png",
+      "sha256": "aab5ac222ebcee260ae819a62e5a422f2d095231d4bad30a5dc609bdadd5eb18",
+      "sourceBytes": 799492,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/aab5ac222ebcee260ae8.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/9.png",
+      "sha256": "6cf38976eafcc06513bbf5f38400c281a15856b7598341197c236def7e0d3c7a",
+      "sourceBytes": 862411,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/6cf38976eafcc06513bb.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/10.png",
+      "sha256": "b79392998180b56f4b62b5c9fb459d45bc98d33b093cb85e9ae6bc63af96fc9b",
+      "sourceBytes": 875749,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/b79392998180b56f4b62.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/11.png",
+      "sha256": "82d4e3f75b1a3ae7b3c498031dc2fcc21070899e8234ddf912aa18322ac8ac09",
+      "sourceBytes": 925996,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/82d4e3f75b1a3ae7b3c4.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/12.png",
+      "sha256": "188e0c7b7c252b37e4a89c232db3388e1e8794ae86b21b324c51cc4b4219ed66",
+      "sourceBytes": 856758,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/188e0c7b7c252b37e4a8.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/13.png",
+      "sha256": "64916c0b86a6802efcdee9a8d21edeee63a0ef9b8b6d6c434539ee3aa83181b8",
+      "sourceBytes": 945218,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/64916c0b86a6802efcde.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/14.png",
+      "sha256": "dc48e4a803d62b6afcfb4252702964abeabcd739f483a757f17325524a496a22",
+      "sourceBytes": 772804,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/dc48e4a803d62b6afcfb.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝",
+      "variant": "淘宝",
+      "source": "2026/13 淘宝/15.png",
+      "sha256": "e3057f0523b76596263fdaf3308759db73d59a577bfc9988cf04e26ce9a6e8a8",
+      "sourceBytes": 885719,
+      "file": "./assets/app-recap-archive/2026/app-da14d8f750/e3057f0523b76596263f.webp"
     }
   ]
 }
