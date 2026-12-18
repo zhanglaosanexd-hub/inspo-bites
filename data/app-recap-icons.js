@@ -67,5 +67,7 @@ window.INSPO_APP_RECAP_ICONS = {
   "YouTube Music": "./assets/app-recap-icons/2026/youtube-music.webp",
   "Amazon Music": "./assets/app-recap-icons/2026/amazon-music.webp",
   "Uber & Uber Eats": "./assets/app-recap-icons/2026/uber-eats.webp",
-  "扇贝单词": "./assets/app-recap-icons/2026/shanbay-8dc528d5c5.webp"
+  "扇贝单词": "./assets/app-recap-icons/2026/shanbay-8dc528d5c5.webp",
+  "Tesla": "./assets/app-recap-cache/Tesla/icon.png.webp",
+  "淘宝闪购": "./assets/app-recap-cache/TaoBaoShanGou/icon.png.webp"
 };

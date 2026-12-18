@@ -1,14 +1,14 @@
 {
-  "version": "20261215-shanbay",
+  "version": "20261218-tesla-taobao",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
-      "products": 10,
-      "images": 181,
-      "uniqueImageFiles": 181,
-      "sourceBytes": 318609230,
-      "imageBytes": 24393780,
-      "previewBytes": 1798840
+      "products": 12,
+      "images": 196,
+      "uniqueImageFiles": 196,
+      "sourceBytes": 327183874,
+      "imageBytes": 25013530,
+      "previewBytes": 1951024
     },
     "2025": {
       "products": 58,
@@ -50,9 +50,9 @@
     "2023:images": 35,
     "2022:pages": 957,
     "2022:images": 31,
-    "2026:images": 181
+    "2026:images": 196
   },
-  "sourceImagesMapped": 3155,
+  "sourceImagesMapped": 3170,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -25720,6 +25720,141 @@
       "sha256": "61f97f9d49883e0f3d08a3a8d97e549d2b424e2cdffe727c2c72f77dcf42dedd",
       "sourceBytes": 895352,
       "file": "./assets/app-recap-archive/2026/app-6cfd5b4ce8/61f97f9d49883e0f3d08.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Tesla",
+      "variant": "Tesla",
+      "source": "2026/11 Tesla/1.png",
+      "sha256": "f0675953d0863abbd0e4f537e9de1b47b05c226cc94ec15ca8b7c03557b10df3",
+      "sourceBytes": 343630,
+      "file": "./assets/app-recap-archive/2026/tesla-f89f85382f/f0675953d0863abbd0e4.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Tesla",
+      "variant": "Tesla",
+      "source": "2026/11 Tesla/2.png",
+      "sha256": "945bc21799523d4a4762a3a2227c868d108785a263b54d4a8a6ca2daccf36006",
+      "sourceBytes": 197790,
+      "file": "./assets/app-recap-archive/2026/tesla-f89f85382f/945bc21799523d4a4762.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Tesla",
+      "variant": "Tesla",
+      "source": "2026/11 Tesla/3.png",
+      "sha256": "ccf5191f8d2ac42aa27d4ef3421f1df1b80f047cb49964ed851bb78dbdd0742e",
+      "sourceBytes": 264500,
+      "file": "./assets/app-recap-archive/2026/tesla-f89f85382f/ccf5191f8d2ac42aa27d.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Tesla",
+      "variant": "Tesla",
+      "source": "2026/11 Tesla/4.png",
+      "sha256": "0ac486f13c13ccb6d6fdf69ec411d3a04b45746cc651f741c753cb8f7478e345",
+      "sourceBytes": 230566,
+      "file": "./assets/app-recap-archive/2026/tesla-f89f85382f/0ac486f13c13ccb6d6fd.webp"
+    },
+    {
+      "year": 2026,
+      "product": "Tesla",
+      "variant": "Tesla",
+      "source": "2026/11 Tesla/5.png",
+      "sha256": "9b5805481739e607e0758b7c5c3d91ca57bcdb7dd3a078eb1346551ff6c724a7",
+      "sourceBytes": 244879,
+      "file": "./assets/app-recap-archive/2026/tesla-f89f85382f/9b5805481739e607e075.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/1.png",
+      "sha256": "a1d2a5c9160a1cffd5bc2ca29202fce3e08a51f079dcd869b9d7969981e13023",
+      "sourceBytes": 772113,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/a1d2a5c9160a1cffd5bc.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/2.png",
+      "sha256": "5490a2766c22e9603d9f3e4bf0bebeffb34ceb0ce80e5ac90a48b74a05d3f1fa",
+      "sourceBytes": 658838,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/5490a2766c22e9603d9f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/3.png",
+      "sha256": "4fc7bd76427716673982264e777e8481502f7970f922e8f54429c557179966ce",
+      "sourceBytes": 629477,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/4fc7bd76427716673982.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/4.png",
+      "sha256": "6d1fe112dacfe01154f34ff57627fcb4d9716fc98506ddf8b7f6c53a819cdc1f",
+      "sourceBytes": 702173,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/6d1fe112dacfe01154f3.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/5.png",
+      "sha256": "f75ef965ba99fab216cc9d36890cb0666d0ed9bde2a3d9595e907f7c85cebbfe",
+      "sourceBytes": 941873,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/f75ef965ba99fab216cc.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/6.png",
+      "sha256": "d8ba71ad4900c7fd0d37e4c308f9ab1b1fc094080e97a4f488504252f196b542",
+      "sourceBytes": 744477,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/d8ba71ad4900c7fd0d37.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/7.png",
+      "sha256": "ce5a7739b8b1db178c6386bf3d8bb7dd013b7b8a8e573d0f3fac3d1042976f06",
+      "sourceBytes": 760064,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/ce5a7739b8b1db178c63.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/8.png",
+      "sha256": "10cf005a3030361bc42918e3299e6d1dfaccd11b0eb02b50c1ee7ab75c41e7f2",
+      "sourceBytes": 709431,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/10cf005a3030361bc429.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/9.png",
+      "sha256": "5d5fd84517bcf25dddd4941fb5f223163f2059636a9d60a90c368e55ff566a12",
+      "sourceBytes": 637572,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/5d5fd84517bcf25dddd4.webp"
+    },
+    {
+      "year": 2026,
+      "product": "淘宝闪购",
+      "variant": "淘宝闪购",
+      "source": "2026/12 淘宝闪购/10.png",
+      "sha256": "976573844556616e13f35fe2fef3c15e054b3bce103d8bb8bc1866287fb3ed68",
+      "sourceBytes": 737261,
+      "file": "./assets/app-recap-archive/2026/app-75faceaf20/976573844556616e13f3.webp"
     }
   ]
 }
