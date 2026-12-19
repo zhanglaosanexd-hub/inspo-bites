@@ -1,14 +1,14 @@
 {
-  "version": "20261218-taobao-recap",
+  "version": "20261219-bilibili-recap",
   "sourceRoot": "年度报告素材",
   "years": {
     "2026": {
-      "products": 13,
-      "images": 211,
-      "uniqueImageFiles": 211,
-      "sourceBytes": 340385171,
-      "imageBytes": 25807736,
-      "previewBytes": 2132180
+      "products": 14,
+      "images": 226,
+      "uniqueImageFiles": 226,
+      "sourceBytes": 374852147,
+      "imageBytes": 27426356,
+      "previewBytes": 2285210
     },
     "2025": {
       "products": 58,
@@ -50,9 +50,9 @@
     "2023:images": 35,
     "2022:pages": 957,
     "2022:images": 31,
-    "2026:images": 211
+    "2026:images": 226
   },
-  "sourceImagesMapped": 3185,
+  "sourceImagesMapped": 3200,
   "missingFiles": [],
   "emptySourceEntries": [
     {
@@ -25990,6 +25990,141 @@
       "sha256": "e3057f0523b76596263fdaf3308759db73d59a577bfc9988cf04e26ce9a6e8a8",
       "sourceBytes": 885719,
       "file": "./assets/app-recap-archive/2026/app-da14d8f750/e3057f0523b76596263f.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/01-宝藏博物馆.png",
+      "sha256": "7f7f593c0a04075146546e1ce9e160698348439bce63ca0c4a29247381a532ba",
+      "sourceBytes": 3677380,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/7f7f593c0a0407514654.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/02-弹幕智人.png",
+      "sha256": "de1649af9751c98045ff1eb08d1b72cb96d4226e0c250658bbf878be6e64f496",
+      "sourceBytes": 2424385,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/de1649af9751c98045ff.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/03-吃瓜专座.png",
+      "sha256": "f5118a93da970d86d9164c45b43563cdd7c264effcb37c6e88f8091bc6c1263a",
+      "sourceBytes": 1274207,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/f5118a93da970d86d916.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/04-银色传说.png",
+      "sha256": "ea7e5ca767dc804993cd047a3b2006512b2a0527fd383c453354e3c1d0514db2",
+      "sourceBytes": 2223453,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/ea7e5ca767dc804993cd.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/05-兴趣石像阵型.png",
+      "sha256": "81d2649be678aaeccd7502468949b471bc13e5c5f2adc1fd42b848380f70895b",
+      "sourceBytes": 2683018,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/81d2649be678aaeccd75.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/06-健身.png",
+      "sha256": "70a17949fb4774282bf0ae4ff5c2b24af0f1453e535e7bbc23c61644eedaf389",
+      "sourceBytes": 2413821,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/70a17949fb4774282bf0.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/07-亿点都堆.png",
+      "sha256": "81319c875a047748f188e3e37f5aae354f72a257f7d475408b54d95f09edff22",
+      "sourceBytes": 2830750,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/81319c875a047748f188.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/08-漫无止境套娃.png",
+      "sha256": "5f259b35e3c0757174145f286a6537c28ee65acfcf8fb27f146d51f8f3a2988f",
+      "sourceBytes": 3180852,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/5f259b35e3c075717414.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/09-年度珍藏引言.png",
+      "sha256": "ed8d988a446d50c10c03502724eeb4d7bb9cb32619a4086f94da4e518d180854",
+      "sourceBytes": 860978,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/ed8d988a446d50c10c03.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/10-年度挚爱.png",
+      "sha256": "9325cfad8b77001716761b062d68956063b73dfc3297126c97d7dc8d94d9a2b5",
+      "sourceBytes": 2361279,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/9325cfad8b7700171676.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/11-鸽舞升平.png",
+      "sha256": "d5a7fdbd6342d6d217c4c1700723cc40b5d6437d0b4742f8bc97a1141de554c9",
+      "sourceBytes": 1830126,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/d5a7fdbd6342d6d217c4.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/12-展览落幕.png",
+      "sha256": "264a6b065e5cd98c3e1bd76031b649fd474d40fb6965cbe9821f311e7b9b9c81",
+      "sourceBytes": 670819,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/264a6b065e5cd98c3e1b.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/13-年度藏品一.png",
+      "sha256": "e76328cfcc0443649840cc3c9a3ec6bba61ca447a0b4eed6ae6008ce42d92420",
+      "sourceBytes": 3202994,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/e76328cfcc0443649840.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/14-年度藏品二.png",
+      "sha256": "282d6d1afe6b67c923f5a72432b46f56215b867a33b91d45eb9b86e0f9f1c0d7",
+      "sourceBytes": 3089627,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/282d6d1afe6b67c923f5.webp"
+    },
+    {
+      "year": 2026,
+      "product": "哔哩哔哩",
+      "variant": "哔哩哔哩",
+      "source": "2026/14 bilibili/15-双向奔赴与发现同好.png",
+      "sha256": "ca7b961e53f8086a665f114a0a4c2cd768a011f9e5c23d3f387521a53cf824c5",
+      "sourceBytes": 1743287,
+      "file": "./assets/app-recap-archive/2026/app-cfc3d44506/ca7b961e53f8086a665f.webp"
     }
   ]
 }
