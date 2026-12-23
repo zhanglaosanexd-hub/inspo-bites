@@ -78,6 +78,10 @@ const clickSparkCanvas = document.querySelector("#click-spark-canvas");
 const changelogTrigger = document.querySelector("#whats-new-trigger");
 const changelogMeta = document.querySelector("#whats-new-meta");
 const changelogModal = document.querySelector("#changelog-modal");
+const communityModal = document.querySelector("#community-modal");
+const communityTrigger = document.querySelector("#community-trigger");
+const communityBackdrop = document.querySelector("#community-backdrop");
+const communityClose = document.querySelector("#community-close");
 const changelogTitle = document.querySelector("#changelog-title");
 const changelogDate = document.querySelector("#changelog-date");
 const changelogList = document.querySelector("#changelog-list");
@@ -843,6 +847,10 @@ function bindEvents() {
   });
 
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && communityModal && !communityModal.hidden) {
+      closeCommunity();
+      return;
+    }
     if (event.key === "Escape" && !changelogModal.hidden) {
       closeChangelog();
       return;
@@ -890,6 +898,10 @@ function bindEvents() {
 
 function initWhatsNew() {
   if (!changelogTrigger || !changelogModal) return;
+
+  communityTrigger?.addEventListener("click", openCommunity);
+  communityBackdrop?.addEventListener("click", closeCommunity);
+  communityClose?.addEventListener("click", closeCommunity);
 
   changelogTrigger.addEventListener("click", () => {
     if (!activeChangelog) return;
@@ -948,6 +960,22 @@ function applyChangelog(changelog) {
 
   const readVersion = readChangelogVersion();
   changelogTrigger.hidden = Boolean(readVersion) && compareVersions(activeChangelog.latest.version, readVersion) <= 0;
+}
+
+function openCommunity() {
+  if (!communityModal || !communityModal.hidden) return;
+  closeChangelog();
+  closeDetail({ immediate: true });
+  communityModal.hidden = false;
+  document.body.classList.add("community-open");
+  communityClose?.focus({ preventScroll: true });
+}
+
+function closeCommunity() {
+  if (!communityModal || communityModal.hidden) return;
+  communityModal.hidden = true;
+  document.body.classList.remove("community-open");
+  communityTrigger?.focus({ preventScroll: true });
 }
 
 function openChangelog() {
