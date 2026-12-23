@@ -1128,7 +1128,7 @@ function renderSidebar() {
       `,
     )
     .join("") +
-    `<div class="section-link is-disabled" aria-disabled="true" title="${escapeHtml(t("敬请期待"))}"><span>Skill<span class="new-badge beta-badge">beta</span></span><small data-i18n>${escapeHtml(t("技能库"))}</small></div>`;
+    `<div class="section-link is-disabled" aria-disabled="true" title="${escapeHtml(t("敬请期待"))}"><span>Skill<span class="beta-badge">beta</span></span><small data-i18n>${escapeHtml(t("技能库"))}</small></div>`;
   syncSectionBadges();
 }
 
