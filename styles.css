@@ -1975,7 +1975,7 @@ html:lang(en) .empty-state::after {
 .community-slogan-en{margin:8px 0 0;font-size:13px;letter-spacing:.14em;color:var(--muted)}
 html[lang="en"] .community-slogan-en{display:none}
 .community-points{margin:34px 0 0;padding:0;list-style:none}
-.community-points li{padding:15px 2px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.community-points li{padding:12px 2px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
 .community-points li::before{content:"●";margin-right:12px;font-size:8px;vertical-align:2px;color:var(--muted)}
 .community-side{position:relative;display:flex;flex-direction:column;align-items:center;padding:40px 36px;background:#171716;color:#fbfaf7;text-align:center}
 .community-close{position:absolute;top:14px;right:16px;border:0;background:transparent;color:rgba(251,250,247,.7);font-size:24px;line-height:1;cursor:pointer}
