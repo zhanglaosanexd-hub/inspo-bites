@@ -390,3 +390,9 @@ Cloudflare Pages is still a free alternative:
 - Framework preset: None
 - Build command: leave empty
 - Build output directory: `.`
+
+<!-- seo-readme:start -->
+## SEO 静态页
+
+每个条目都有独立静态页（/inspo/、/ux-bites/、/app-recap/<年份>/、/motion/），另有 robots.txt 与 sitemap.xml。新增条目后重新生成：运行 `node tools/generate-seo-pages.mjs`（会合并线上 /api/content 的最新 Inspo / UX Bites 条目；离线加 `--offline`），然后提交生成的文件。推送生成脚本或在 Actions 里手动运行 “Generate SEO pages” 工作流也会自动生成并提交。
+<!-- seo-readme:end -->
