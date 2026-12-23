@@ -1947,6 +1947,21 @@ html:lang(en) .empty-state::after {
   text-decoration: underline;
 }
 
+.recap-history button.is-current {
+  color: var(--muted);
+  cursor: default;
+}
+
+.recap-history button.is-current::after {
+  content: "●";
+  font-size: 8px;
+  line-height: 2;
+}
+
+.recap-history button.is-current:hover {
+  text-decoration: none;
+}
+
 .detail-tags {
   display: flex;
   flex-wrap: wrap;
