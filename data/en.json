@@ -7,6 +7,8 @@
   "内容更新后的 48 小时内，封面和对应栏目都会显示手写的 new 标记。": "A handwritten new badge marks updated covers and their tabs for 48 hours.",
   "优化视频预览的自动播放和截图缓存，优先加载屏幕内的内容。": "Video previews play more reliably, screenshots are cached for reuse, and visible content loads first.",
   "交互动效": "Interactive motion",
+  "技能库": "Skills",
+  "敬请期待": "Coming soon",
   "在线体验微交互，复制代码或 Codex 提示词。": "Try each interaction and copy the code or a prompt for Codex.",
   "复选框": "Checkboxes",
   "密码强度": "Password strength",
