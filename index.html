@@ -8,7 +8,7 @@
       content="Inspo.design 是一个收集设计灵感与 UX 观察的精选内容库。"
     />
     <title data-i18n>Inspo.design - 设计与 UX 收藏</title>
-    <link id="english-data" rel="preload" media="not all" href="./data/en.json?v=20261223-recap-all-years" as="fetch" crossorigin="anonymous" />
+    <link id="english-data" rel="preload" media="not all" href="./data/en.json?v=20261223-community" as="fetch" crossorigin="anonymous" />
     <script>
       try {
         if (localStorage.getItem("inspo-language") === "en") {
@@ -18,7 +18,7 @@
     </script>
     <link rel="modulepreload" href="./app-recap-products.js?v=20261217-eleme" />
     <link rel="icon" type="image/png" href="./assets/inspo-bites-logo.png?v=20260710-presence-heartbeat" />
-    <link rel="stylesheet" href="./styles.css?v=20261223-recap-all-years" />
+    <link rel="stylesheet" href="./styles.css?v=20261223-community" />
     <link rel="stylesheet" href="./app-recap-icons.css?v=20261102-recap-marquee-v2" />
   </head>
   <body>
@@ -139,6 +139,7 @@
           </div>
 
           <div class="head-meta" aria-label="内容信息">
+            <button class="community-trigger" id="community-trigger" type="button"><span data-i18n>加入社群</span><span aria-hidden="true">↗</span></button>
             <div class="year-filter-row" id="year-filter-row" hidden>
               <span class="year-filter-label" data-i18n>年份</span>
               <div class="year-filter-strip" id="year-filter-strip" role="group" aria-label="年份筛选"></div>
@@ -297,6 +298,30 @@
       </article>
     </div>
 
+    <div class="community-modal" id="community-modal" hidden>
+      <button class="community-backdrop" id="community-backdrop" type="button" aria-label="关闭社群弹窗"></button>
+      <section class="community-dialog" role="dialog" aria-modal="true" aria-labelledby="community-title">
+        <div class="community-main">
+          <span class="community-tag" data-i18n>免费社群</span>
+          <h2 id="community-title" data-i18n>加入体验漫游</h2>
+          <p class="community-slogan" data-i18n>生活是最长的一场设计冲刺</p>
+          <p class="community-slogan-en">Living is the longest Design sprint</p>
+          <ul class="community-points">
+            <li data-i18n>设计灵感、体验切片与年度回顾，持续更新</li>
+            <li data-i18n>和一起做产品、内容、设计的朋友聊天</li>
+            <li data-i18n>免费加入，随时来逛</li>
+          </ul>
+        </div>
+        <div class="community-side">
+          <button class="community-close" id="community-close" type="button" aria-label="关闭">×</button>
+          <p class="community-free" data-i18n>免费加入</p>
+          <p class="community-free-sub" data-i18n>不收费，无需续费</p>
+          <div class="community-qr"><span data-i18n>二维码待更新</span></div>
+          <p class="community-scan" data-i18n>微信扫码，加入社群</p>
+        </div>
+      </section>
+    </div>
+
     <script defer src="./data/app-recap-media.js?v=20261023-recap-archive"></script>
     <script defer src="./data/app-recap-index.js?v=20261222-douyin-recap"></script>
     <script defer src="./data/inspiration-media.js?v=20261102-media-cache"></script>
@@ -305,6 +330,6 @@
     <script defer src="./data/content.js?v=20261208-recap-loading-v2"></script>
     <script defer src="./data/changelog.js?v=20261217-v102"></script>
     <script defer src="./data/motion.js?v=20261217-motion"></script>
-    <script type="module" src="./script.js?v=20261223-recap-all-years"></script>
+    <script type="module" src="./script.js?v=20261223-community"></script>
   </body>
 </html>
