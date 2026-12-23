@@ -235,7 +235,7 @@ body.detail-open .content {
   background: transparent;
 }
 
-.section-link .new-badge.beta-badge {
+.section-link .beta-badge { margin-left: 4px;
   display: inline-block;
   width: auto;
   padding: 1px 5px;
