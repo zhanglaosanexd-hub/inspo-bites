@@ -55,7 +55,7 @@ for(const it of items){
   byKey.set(sec+'|'+it.id, {...it, _section:sec});
 }
 const motionData = loadWindow('data/motion.js');
-for(const it of arr(motionData.INSPO_MOTION_DATA?.items || motionData.INSPO_MOTION_DATA)){
+for(const it of arr((motionData.INSPO_MOTION_DATA || motionData.INSPO_MOTION)?.items || (motionData.INSPO_MOTION_DATA || motionData.INSPO_MOTION))){
   if(it && it.id && it.title) byKey.set('motion|'+it.id, {...it,_section:'motion'});
 }
 const recapData = loadWindow('data/app-recap-index.js');
