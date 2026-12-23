@@ -1,0 +1,36 @@
+name: Generate SEO pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/generate-seo-pages.mjs'
+      - '.github/workflows/generate-seo-pages.yml'
+      - 'data/**'
+      - 'app-recap-products.js'
+permissions:
+  contents: write
+concurrency:
+  group: generate-seo-pages
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate SEO static pages
+        run: node tools/generate-seo-pages.mjs
+      - name: Commit generated pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Generate SEO static pages, sitemap and robots [skip ci]'
+          git pull --rebase origin main
+          git push origin main
