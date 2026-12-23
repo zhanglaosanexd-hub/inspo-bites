@@ -2,9 +2,10 @@ window.INSPO_CHANGELOG = {
   source: "yuque-fallback",
   sourceUrl: "https://www.yuque.com/zhanglaosan-bz7nq/gmzg15/ga8hanhedvi0agcg?singleDoc#",
   latest: {
-    version: "1.02",
-    updatedAt: "2026.12.17",
+    version: "1.03",
+    updatedAt: "2026.12.23",
     changes: [
+      "新增加入社群入口：页面右上角按钮点开可扫码
       "新增 Motion 栏目，可直接体验「密码强度」和「勾选清单」，切换浅色或深色预览。",
       "每个动效都有独立分享链接。点击「复制代码」获取完整 HTML，点击 Codex 复制提示词和源码。",
       "全站支持中英文切换，下次访问时会记住你的选择。",
