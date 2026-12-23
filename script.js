@@ -1651,16 +1651,27 @@ function renderRecapHistory(item) {
   recapHistoryYears.replaceChildren();
   if (isAppRecapItem(item)) {
     const currentYear = getAppRecapYear(item);
-    const years = new Set();
-    for (const report of getProductReports(item)) {
-      const year = getAppRecapYear(report);
-      if (!year || year >= currentYear || years.has(year)) continue;
-      years.add(year);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.historyId = report.id;
-      button.textContent = english ? `View ${year} recap` : `查看 ${year} 年年报`;
-      recapHistoryYears.append(button);
+    const reports = getProductReports(item);
+    const years = new Set(reports.map((report) => getAppRecapYear(report)).filter(Boolean));
+    if (years.size > 1) {
+      const seen = new Set();
+      for (const report of reports) {
+        const year = getAppRecapYear(report);
+        if (!year || seen.has(year)) continue;
+        seen.add(year);
+        const button = document.createElement("button");
+        button.type = "button";
+        if (year === currentYear) {
+          button.disabled = true;
+          button.className = "is-current";
+          button.setAttribute("aria-current", "true");
+          button.textContent = english ? `${year} recap · Viewing` : `${year} 年年报 · 正在查看`;
+        } else {
+          button.dataset.historyId = report.id;
+          button.textContent = english ? `View ${year} recap` : `查看 ${year} 年年报`;
+        }
+        recapHistoryYears.append(button);
+      }
     }
   }
   recapHistory.hidden = !recapHistoryYears.childElementCount;
