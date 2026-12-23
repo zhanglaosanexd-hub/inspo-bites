@@ -776,7 +776,7 @@ function bindEvents() {
 
   sectionNav.addEventListener("click", (event) => {
     const button = event.target.closest(".section-link");
-    if (!button) return;
+    if (!button || !button.dataset.section) return;
     switchSection(button.dataset.section);
   });
 
@@ -1127,7 +1127,8 @@ function renderSidebar() {
         </button>
       `,
     )
-    .join("");
+    .join("") +
+    `<div class="section-link is-disabled" aria-disabled="true" title="${escapeHtml(t("敬请期待"))}"><span>Skill<span class="new-badge beta-badge">beta</span></span><small data-i18n>${escapeHtml(t("技能库"))}</small></div>`;
   syncSectionBadges();
 }
 
