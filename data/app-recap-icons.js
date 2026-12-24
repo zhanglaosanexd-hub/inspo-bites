@@ -1,5 +1,5 @@
 window.INSPO_APP_RECAP_ICONS = {
-  "行山记": "./assets/app-recap-cache/XingShanJi/icon.png.webp", "抖音": "./assets/app-recap-cache/DouYin/icon.png.webp",
+  "乐刻运动": "./assets/app-recap-cache/LeKeYunDong/icon.png.webp", "行山记": "./assets/app-recap-cache/XingShanJi/icon.png.webp", "抖音": "./assets/app-recap-cache/DouYin/icon.png.webp",
   "多邻国": "./assets/app-recap-icons/2026/duolingo.webp",
   "StressWatch": "./assets/app-recap-icons/stresswatch-484a6f2f57.webp",
   "Gentler Streak": "./assets/app-recap-icons/gentler-streak-06f2e73a80.webp",
