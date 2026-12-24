@@ -9540,47 +9540,6 @@
       "size": "portrait"
     },
     {
-      "id": "app-recap-2023-figma-8a21b5205d",
-      "section": "app-recap",
-      "layout": "app-recap",
-      "title": "月纬figma年度报告",
-      "productName": "月纬figma年度报告",
-      "appYear": "2023",
-      "type": "效率",
-      "tags": [
-        "效率",
-        "2023"
-      ],
-      "author": "月纬figma年度报告",
-      "source": "语雀 · 各平台年终报告",
-      "url": "https://www.yuque.com/paidaxin/dkopg8/gqpfgysdw0wiqwmh#u3c167500",
-      "dateAdded": "2023-12-31",
-      "createdAt": "2023-12-31T00:00:00.000Z",
-      "description": "1 张 2023 年度回顾截图",
-      "cover": "./assets/app-recap-archive/2023/figma-8a21b5205d/41356505c8e26a3e75db.webp",
-      "coverWidth": 666,
-      "coverHeight": 1150,
-      "preview": "./assets/app-recap-archive/2023/figma-8a21b5205d/41356505c8e26a3e75db.preview.webp",
-      "imageCount": 1,
-      "appIcon": "",
-      "materialsUrl": "./data/app-recap-details/app-recap-2023-figma-8a21b5205d.json",
-      "details": [
-        {
-          "label": "年份",
-          "value": "2023"
-        },
-        {
-          "label": "产品",
-          "value": "月纬figma年度报告"
-        },
-        {
-          "label": "类别",
-          "value": "效率"
-        }
-      ],
-      "size": "portrait"
-    },
-    {
       "id": "app-recap-2022-app-7e4419d1de",
       "section": "app-recap",
       "layout": "app-recap",
