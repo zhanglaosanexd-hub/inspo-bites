@@ -34,7 +34,7 @@ window.INSPO_APP_RECAP_ICONS = {
   "得物": "./assets/app-recap-icons/app-0a5441b46a.webp",
   "网易新闻": "./assets/app-recap-icons/app-088cac4666.webp",
   "Keep": "./assets/app-recap-icons/keep-183f00f483.webp",
-  "掌上生活": "./assets/app-recap-icons/app-ba9064cc3a.webp",
+"叮咚买菜":"./assets/app-recap-cache/DingDongMaiCai/icon.png.webp",  "掌上生活": "./assets/app-recap-icons/app-ba9064cc3a.webp",
   "咪哒": "./assets/app-recap-icons/app-3a5e1ae1cf.webp",
   "OKX": "./assets/app-recap-icons/okx-ebf3aed6e7.webp",
   "华为运动健康": "./assets/app-recap-icons/app-adc5920cc9.webp",
