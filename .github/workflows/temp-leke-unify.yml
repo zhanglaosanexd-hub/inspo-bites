@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   run:
-        runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,7 +26,7 @@ jobs:
           total_before=len(before['items'])
           targets=[i for i in before['items'] if i.get('productName')=='乐刻']
           print('targets before',[(i.get('id'),i.get('appYear'),i.get('appIcon')) for i in targets])
-          assert any(i.get('id')=='app-recap-leke' and i.get('appYear')==2025 for i in targets), targets
+          assert any(i.get('id')=='app-recap-leke' and str(i.get('appYear'))=='2025' for i in targets), targets
           changed=[]
           def save(p,t):
               old=pathlib.Path(p).read_text()
@@ -73,7 +73,7 @@ jobs:
           assert len(after['items'])==total_before, (total_before,len(after['items']))
           leke=[i for i in after['items'] if '乐刻' in str(i.get('productName',''))]
           print('leke after',[(i.get('id'),i.get('productName'),i.get('appYear'),i.get('appIcon'),i.get('imageCount')) for i in leke])
-          assert sorted(i['appYear'] for i in leke)==[2025,2026]
+          assert sorted(str(i['appYear']) for i in leke)==['2025','2026']
           assert all(i['productName']=='乐刻运动' and i.get('appIcon')==ICON for i in leke)
           print('changed',changed)
           PY
