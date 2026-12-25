@@ -180,11 +180,12 @@
     },
     {
       "folder": "20 QQ音乐",
-      "productName": "QQ音乐",
+      "product": "QQ音乐",
       "category": "音乐",
       "cover": "1.jpg",
       "expectedImages": 44,
-      "icon": "assets/app-recap-cache/QQYinYue/icon.png.webp"
+      "icon": "./assets/app-recap-cache/QQYinYue/icon.png.webp",
+      "publishedAt": "2026-12-25T03:20:04.000Z"
     }
   ]
 }
