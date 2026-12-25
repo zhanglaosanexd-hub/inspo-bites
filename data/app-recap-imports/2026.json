@@ -194,6 +194,30 @@
       "cover": "1.png",
       "expectedImages": 7,
       "icon": "./assets/app-recap-cache/WaiMaSongJiu/icon.png.webp"
+    },
+    {
+      "folder": "22 美团订单",
+      "product": "美团订单",
+      "category": "生活",
+      "cover": "1.png",
+      "expectedImages": 9,
+      "icon": "./assets/app-recap-cache/MeiTuanDingDan/icon.png.webp"
+    },
+    {
+      "folder": "23 美团外卖",
+      "product": "美团外卖",
+      "category": "生活",
+      "cover": "1.png",
+      "expectedImages": 13,
+      "icon": "./assets/app-recap-cache/MeiTuanWaiMai/icon.png.webp"
+    },
+    {
+      "folder": "24 航旅纵横",
+      "product": "航旅纵横",
+      "category": "旅游",
+      "cover": "1.png",
+      "expectedImages": 17,
+      "icon": "./assets/app-recap-cache/HangLvZongHeng/icon.png.webp"
     }
   ]
 }
