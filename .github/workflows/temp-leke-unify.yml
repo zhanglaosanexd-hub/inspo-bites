@@ -1,0 +1,91 @@
+name: temp-leke-unify
+on:
+  push:
+    paths: ['.github/workflows/temp-leke-unify.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unify LeKe entries
+        run: |
+          python3 <<'PY'
+          import re, json, pathlib
+          ICON='./assets/app-recap-cache/LeKeYunDong/icon.png.webp'
+          OLD='./assets/app-recap-cache/LeKe/icon.jpeg.webp'
+          assert pathlib.Path('assets/app-recap-cache/LeKeYunDong/icon.png.webp').exists(), 'icon file missing'
+          def load_index(t):
+              return json.loads(t[t.index('{'):].rstrip().rstrip(';'))
+          idx_path='data/app-recap-index.js'
+          before=load_index(pathlib.Path(idx_path).read_text())
+          total_before=len(before['items'])
+          targets=[i for i in before['items'] if i.get('productName')=='乐刻']
+          print('targets before',[(i.get('id'),i.get('appYear'),i.get('appIcon')) for i in targets])
+          assert any(i.get('id')=='app-recap-leke' and i.get('appYear')==2025 for i in targets), targets
+          changed=[]
+          def save(p,t):
+              old=pathlib.Path(p).read_text()
+              if old!=t:
+                  pathlib.Path(p).write_text(t); changed.append(p)
+          for p in ['data/app-recap-index.js','data/content.js','data/items.json']:
+              t=pathlib.Path(p).read_text()
+              t=re.sub(r'("(?:productName|title|author|value)"\s*:\s*")乐刻(")',r'\g<1>乐刻运动\g<2>',t)
+              t=t.replace(OLD,ICON)
+              pos=t.find('app-recap-leke')
+              if pos>=0:
+                  nxt=t.find('"id"',pos+10)
+                  end=nxt if nxt>pos else min(len(t),pos+4000)
+                  seg=t[pos:end]
+                  if '"appIcon"' in seg:
+                      seg2=re.sub(r'("appIcon"\s*:\s*")[^"]*(")',r'\g<1>'+ICON+r'\g<2>',seg,count=1)
+                  elif '"productName"' in seg:
+                      seg2=re.sub(r'("productName"\s*:\s*"[^"]*")',r'\g<1>,"appIcon":"'+ICON+'"',seg,count=1)
+                  else:
+                      seg2=seg
+                  t=t[:pos]+seg2+t[end:]
+              if p==idx_path:
+                  t=re.sub(r'("version"\s*:\s*")[^"]*(")',r'\g<1>20261225-leke-unify\g<2>',t,count=1)
+              save(p,t)
+          p='app-recap-products.js'; t=pathlib.Path(p).read_text()
+          if '["乐刻", "乐刻运动"]' not in t:
+              assert 'new Map([\n' in t
+              t=t.replace('new Map([\n','new Map([\n    ["乐刻", "乐刻运动"],\n',1)
+          save(p,t)
+          p='data/app-recap-icons.js'; t=pathlib.Path(p).read_text(); t=t.replace(OLD,ICON)
+          if re.search(r'"乐刻"\s*:',t):
+              t=re.sub(r'("乐刻"\s*:\s*")[^"]*(")',r'\g<1>'+ICON+r'\g<2>',t,count=1)
+          else:
+              t2=re.sub(r'("乐刻运动"\s*:\s*"[^"]*",)',r'\g<1>\n  "乐刻": "'+ICON+'",',t,count=1)
+              assert t2!=t, 'leke icon mapping not found'
+              t=t2
+          save(p,t)
+          p='index.html'; lines=pathlib.Path(p).read_text().splitlines(True)
+          for i,l in enumerate(lines):
+              if any(k in l for k in ['app-recap-index.js','app-recap-icons.js','app-recap-products.js','data/content.js']):
+                  lines[i]=re.sub(r'\?v=[^"\'& ]+','?v=20261225-leke-unify',l)
+          save(p,''.join(lines))
+          after=load_index(pathlib.Path(idx_path).read_text())
+          assert len(after['items'])==total_before, (total_before,len(after['items']))
+          leke=[i for i in after['items'] if '乐刻' in str(i.get('productName',''))]
+          print('leke after',[(i.get('id'),i.get('productName'),i.get('appYear'),i.get('appIcon'),i.get('imageCount')) for i in leke])
+          assert sorted(i['appYear'] for i in leke)==[2025,2026]
+          assert all(i['productName']=='乐刻运动' and i.get('appIcon')==ICON for i in leke)
+          print('changed',changed)
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm .github/workflows/temp-leke-unify.yml
+          git add -A
+          git status --short
+          git commit -m '统一乐刻运动 2025/2026 条目关联与图标'
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin main && break
+            sleep 5
+          done
