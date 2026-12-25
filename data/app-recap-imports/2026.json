@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "version": "20261225-qqmusic-recap",
+  "version": "20261225-waima-recap",
   "publishedAt": "2026-12-08T00:00:00.000Z",
   "products": [
     {
@@ -186,6 +186,14 @@
       "expectedImages": 44,
       "icon": "./assets/app-recap-cache/QQYinYue/icon.png.webp",
       "publishedAt": "2026-12-25T03:20:04.000Z"
+    },
+    {
+      "folder": "21 歪马送酒",
+      "product": "歪马送酒",
+      "category": "购物",
+      "cover": "1.png",
+      "expectedImages": 7,
+      "icon": "./assets/app-recap-cache/WaiMaSongJiu/icon.png.webp"
     }
   ]
 }
