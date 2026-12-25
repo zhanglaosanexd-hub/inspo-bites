@@ -1,0 +1,83 @@
+name: tmp-remove-paidaxin
+on:
+  push:
+    paths: ['.github/workflows/tmp-remove-paidaxin.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean entry
+        run: |
+          python3 - <<'PY'
+          import json,re,os,pathlib,shutil
+          T='app-recap-2023-2023-ba8c1cbdec'; V='20261225-remove-paidaxin'
+          def clean(o):
+              c=0
+              if isinstance(o,dict):
+                  for k in list(o):
+                      if T in str(k): del o[k]; c+=1
+                      else:
+                          o[k],n=clean(o[k]); c+=n
+                  return o,c
+              if isinstance(o,list):
+                  out=[]
+                  for x in o:
+                      if x==T or (isinstance(x,dict) and x.get('id')==T): c+=1; continue
+                      x,n=clean(x); c+=n; out.append(x)
+                  return out,c
+              return o,0
+          def lengths(o,path=''):
+              if isinstance(o,dict):
+                  for k,v in o.items():
+                      if isinstance(v,list) and len(v)>50: print('LEN',path+'/'+k,len(v))
+                      lengths(v,path+'/'+k)
+              elif isinstance(o,list) and o and isinstance(o[0],dict): lengths(o[0],path+'[0]')
+          def process(p,required=True):
+              s=pathlib.Path(p).read_text(); before=s.count(T)
+              i=min([x for x in [s.find('{'),s.find('[')] if x>=0]); prefix,body=s[:i],s[i:].strip().rstrip(';')
+              obj=json.loads(body); lengths(obj,p)
+              obj,c=clean(obj)
+              if isinstance(obj,dict) and 'version' in obj: obj['version']=V
+              indent=2 if '\n  "' in s else None
+              out=prefix+json.dumps(obj,ensure_ascii=False,indent=indent,separators=None if indent else (',',':'))+(';' if prefix.strip() else '')+'\n'
+              pathlib.Path(p).write_text(out); print(p,'before',before,'removed',c,'after',out.count(T))
+              if required and (c<1 or T in out): raise SystemExit(f'fail {p} c={c}')
+          for p in ['data/app-recap-index.js','data/content.js','data/items.json']: process(p)
+          if os.path.exists('data/i18n/en.json'): process('data/i18n/en.json',False)
+          for root,dirs,files in os.walk('data/app-recap-imports'):
+              for f in files:
+                  p=os.path.join(root,f); s=pathlib.Path(p).read_text(errors='ignore')
+                  if T in s:
+                      print('import hit',p)
+                      if p.endswith('.json'): process(p,False)
+                      else: pathlib.Path(p).write_text(''.join(l for l in s.splitlines(True) if T not in l))
+          seo=f'app-recap/{T}'
+          if os.path.isdir(seo): shutil.rmtree(seo); print('removed seo',seo)
+          p='sitemap.xml'; s=pathlib.Path(p).read_text(); s2=re.sub(r'\s*<url>(?:(?!</url>).)*'+re.escape(T)+r'(?:(?!</url>).)*</url>','',s,flags=re.S); pathlib.Path(p).write_text(s2); print('sitemap',s.count(T),s2.count(T))
+          for p in ['index.html','script.js']:
+              if os.path.exists(p):
+                  s=pathlib.Path(p).read_text(); s2,n=re.subn(r'((?:app-recap-index\.js|content\.js|items\.json)\?v=)[^"\'& ]+',r'\g<1>'+V,s); pathlib.Path(p).write_text(s2); print('bump',p,n)
+          remain=[]
+          for root,dirs,files in os.walk('.'):
+              if '.git' in root: continue
+              for f in files:
+                  p=os.path.join(root,f)[2:]
+                  if p.startswith(('data/app-recap-details/','assets/','.github/workflows/tmp-')): continue
+                  try: s=pathlib.Path(p).read_text()
+                  except: continue
+                  if T in s or '派大鑫' in s: remain.append(p)
+          print('REMAIN',remain)
+          if remain: raise SystemExit('remaining references')
+          PY
+      - name: Commit
+        run: |
+          rm .github/workflows/tmp-remove-paidaxin.yml
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          git status --short
+          git commit -m 'Remove Paidaxin 2023 App Recap entry'
+          git push
