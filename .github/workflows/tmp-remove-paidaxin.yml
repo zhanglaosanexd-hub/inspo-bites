@@ -18,7 +18,7 @@ jobs:
               c=0
               if isinstance(o,dict):
                   for k in list(o):
-                      if T in str(k) or (isinstance(o[k],str) and '派大鑫' in o[k]): del o[k]; c+=1
+                      if T in str(k): del o[k]; c+=1
                       else: o[k],n=clean(o[k]); c+=n
                   return o,c
               if isinstance(o,list):
@@ -39,6 +39,7 @@ jobs:
               if required and (c<1 or T in out): raise SystemExit(f'fail {p}')
           for p in ['data/app-recap-index.js','data/content.js','data/items.json']: process(p)
           process('data/en.json',False)
+          p='data/en.json'; lines=pathlib.Path(p).read_text().splitlines(True); kept=[l for l in lines if '派大鑫' not in l]; print('en lines removed',len(lines)-len(kept)); pathlib.Path(p).write_text(''.join(kept)); json.loads(pathlib.Path(p).read_text()); print('en json valid')
           for root,dirs,files in os.walk('data/app-recap-imports'):
               for f in files:
                   p=os.path.join(root,f); s=pathlib.Path(p).read_text(errors='ignore')
