@@ -18,7 +18,7 @@ jobs:
               c=0
               if isinstance(o,dict):
                   for k in list(o):
-                      if T in str(k): del o[k]; c+=1
+                      if T in str(k) or (isinstance(o[k],str) and '派大鑫' in o[k]): del o[k]; c+=1
                       else: o[k],n=clean(o[k]); c+=n
                   return o,c
               if isinstance(o,list):
