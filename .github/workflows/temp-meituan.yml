@@ -9,32 +9,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish Meituan recaps
+      - name: Publish recaps
         run: |
           python3 - <<'PY'
           import zipfile, json, os, re, shutil
           entries=[
-            ('meituan-order-assets.zip','22 美团订单','MeiTuanDingDan','assets/app-recap-cache/MeiTuanDingDan/icon.png.webp',9,'app-recap-2026-app-2043022bf8'),
-            ('meituan-waimai-assets.zip','23 美团外卖','MeiTuanWaiMai','assets/app-recap-cache/MeiTuanWaiMai/icon.png.webp',13,'app-recap-2026-app-ee558b72fb'),
+            ('meituan-order-assets.zip','22 美团订单','美团订单','生活','assets/app-recap-cache/MeiTuanDingDan/icon.png.webp',9,'app-recap-2026-app-2043022bf8'),
+            ('meituan-waimai-assets.zip','23 美团外卖','美团外卖','生活','assets/app-recap-cache/MeiTuanWaiMai/icon.png.webp',13,'app-recap-2026-app-ee558b72fb'),
+            ('hanglv-assets.zip','24 航旅纵横','航旅纵横','旅游','assets/app-recap-cache/HangLvZongHeng/icon.png.webp',17,'app-recap-2026-app-997ee01db7'),
           ]
           idx_path='data/app-recap-index.js'
           s=open(idx_path,encoding='utf-8').read()
-          prefix='window.APP_RECAP_INDEX='
-          assert s.startswith(prefix)
-          data=json.loads(s[len(prefix):].strip().rstrip(';'))
+          m=re.match(r'window\.INSPO_APP_RECAP_INDEX\s*=\s*',s)
+          assert m, s[:80]
+          data=json.loads(s[m.end():].strip().rstrip(';'))
           assert len(data['items'])==208, len(data['items'])
-          assert not any(i['id'] in (e[5] for e in entries) for i in data['items'])
-          imp_path='data/app-recap-imports.json'
+          ids={e[6] for e in entries}
+          assert not any(i['id'] in ids for i in data['items'])
+          imp_path='data/app-recap-imports/2026.json'
           imp=json.load(open(imp_path,encoding='utf-8'))
-          css=open('app-recap-icons.css',encoding='utf-8').read()
-          for zipname,folder,icon_key,icon_path,count,eid in entries:
+          for zipname,folder,product,cat,icon_path,count,eid in entries:
               with zipfile.ZipFile(zipname) as z:
                   names=z.namelist()
                   print(zipname, names)
                   entry=json.loads(z.read('index-entry.json').decode('utf-8'))
-                  assert entry['id']==eid, entry['id']
-                  for k in ('category','productCategory','categoryLabel'):
-                      if k in entry: entry[k]='生活'
+                  print(eid, entry)
+                  assert entry['id']==eid
+                  old=entry.get('type')
+                  entry['type']=cat
+                  entry['tags']=[cat if t==old else t for t in entry.get('tags',[])]
+                  for d in entry.get('details',[]):
+                      if d.get('label')=='类别': d['value']=cat
                   for n in names:
                       if n=='index-entry.json' or n.endswith('/'): continue
                       assert not n.startswith('/') and '..' not in n.split('/'), n
@@ -42,31 +47,28 @@ jobs:
                       os.makedirs(os.path.dirname(dest),exist_ok=True)
                       with z.open(n) as src, open(dest,'wb') as out: shutil.copyfileobj(src,out)
               assert os.path.exists(icon_path), icon_path
-              imgs=entry.get('images') or entry.get('imageUrls') or []
-              print(eid, 'images field', len(imgs))
-              if imgs: assert len(imgs)==count
-              if folder not in imp['folders']: imp['folders'].append(folder)
-              if icon_key not in css:
-                  css+=f".app-recap-icon-{icon_key}{{background-image:url('{icon_path}')}}\n"
+              cover=str(entry.get('cover','')).lstrip('./')
+              if cover: assert os.path.exists(cover), cover
+              if not any(p.get('folder')==folder for p in imp['products']):
+                  imp['products'].append({'folder':folder,'product':product,'category':cat,'cover':'1.png','expectedImages':count,'icon':'./'+icon_path})
               data['items'].insert(0,entry)
-          assert len(data['items'])==210
-          assert [i['id'] for i in data['items'][:3]]==['app-recap-2026-app-ee558b72fb','app-recap-2026-app-2043022bf8',data['items'][2]['id']]
-          print('third', data['items'][2].get('productName'), data['items'][2]['id'])
-          data['version']='20261225-meituan-recap'
-          open(idx_path,'w',encoding='utf-8').write(prefix+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
-          json.dump(imp,open(imp_path,'w',encoding='utf-8'),ensure_ascii=False,indent=2)
-          open(imp_path,'a',encoding='utf-8').write('\n')
-          open('app-recap-icons.css','w',encoding='utf-8').write(css)
+          assert len(data['items'])==211
+          assert [i['id'] for i in data['items'][:3]]==['app-recap-2026-app-997ee01db7','app-recap-2026-app-ee558b72fb','app-recap-2026-app-2043022bf8']
+          print('fourth', data['items'][3])
+          data['version']='20261225-hanglv-recap'
+          open(idx_path,'w',encoding='utf-8').write(s[:m.end()]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
+          with open(imp_path,'w',encoding='utf-8') as f:
+              json.dump(imp,f,ensure_ascii=False,indent=2); f.write('\n')
           html=open('index.html',encoding='utf-8').read()
-          html2=re.sub(r'\?v=[^"\'& ]+','?v=20261225-meituan-recap',html)
+          html2=re.sub(r'\?v=[^"\'& ]+','?v=20261225-hanglv-recap',html)
           assert html2!=html
           open('index.html','w',encoding='utf-8').write(html2)
-          for f in ['meituan-order-assets.zip','meituan-waimai-assets.zip','.github/workflows/temp-meituan.yml']:
+          for f in ['meituan-order-assets.zip','meituan-waimai-assets.zip','hanglv-assets.zip','.github/workflows/temp-meituan.yml']:
               os.remove(f)
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           git status --short
-          git commit -m '发布 2026 美团外卖、美团订单年报'
+          git commit -m '发布 2026 航旅纵横、美团外卖、美团订单年报'
           git push
