@@ -9458,47 +9458,6 @@
       "size": "portrait"
     },
     {
-      "id": "app-recap-2023-2023-ba8c1cbdec",
-      "section": "app-recap",
-      "layout": "app-recap",
-      "title": "派大鑫的2023回顾",
-      "productName": "派大鑫的2023回顾",
-      "appYear": "2023",
-      "type": "其他",
-      "tags": [
-        "其他",
-        "2023"
-      ],
-      "author": "派大鑫的2023回顾",
-      "source": "语雀 · 各平台年终报告",
-      "url": "https://www.yuque.com/paidaxin/dkopg8/gqpfgysdw0wiqwmh#ub1f9bfda",
-      "dateAdded": "2023-12-31",
-      "createdAt": "2023-12-31T00:00:00.000Z",
-      "description": "11 张 2023 年度回顾截图",
-      "cover": "./assets/app-recap-archive/2023/2023-ba8c1cbdec/20b34c5eafa3f2228bac.webp",
-      "coverWidth": 1600,
-      "coverHeight": 2133,
-      "preview": "./assets/app-recap-archive/2023/2023-ba8c1cbdec/20b34c5eafa3f2228bac.preview.webp",
-      "imageCount": 11,
-      "appIcon": "",
-      "materialsUrl": "./data/app-recap-details/app-recap-2023-2023-ba8c1cbdec.json",
-      "details": [
-        {
-          "label": "年份",
-          "value": "2023"
-        },
-        {
-          "label": "产品",
-          "value": "派大鑫的2023回顾"
-        },
-        {
-          "label": "类别",
-          "value": "其他"
-        }
-      ],
-      "size": "portrait"
-    },
-    {
       "id": "app-recap-2023-stresswatch-484a6f2f57",
       "section": "app-recap",
       "layout": "app-recap",

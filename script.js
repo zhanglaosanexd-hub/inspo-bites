@@ -299,7 +299,7 @@ async function loadCollectionData() {
   try {
     const [sectionsResponse, itemsResponse] = await Promise.all([
       fetch(`./data/sections.json?v=${DATA_VERSION}`, { cache: "no-store" }),
-      fetch(`./data/items.json?v=${DATA_VERSION}`, { cache: "no-store" }),
+      fetch(`./data/items.json?v=20261225-remove-paidaxin { cache: "no-store" }),
     ]);
 
     if (!sectionsResponse.ok || !itemsResponse.ok) {
