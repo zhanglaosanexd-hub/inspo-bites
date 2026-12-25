@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "version": "20261224-leke-recap",
+  "version": "20261225-dingdong-recap",
   "publishedAt": "2026-12-08T00:00:00.000Z",
   "products": [
     {"folder":"01 Bonjour","product":"Bonjour","category":"效率","cover":"0.png","expectedImages":16,"icon":"./assets/app-recap-icons/2026/bonjour.webp"},
@@ -17,6 +17,6 @@
     {"folder":"12 淘宝闪购","product":"淘宝闪购","category":"购物","cover":"1.png","expectedImages":10,"icon":"./assets/app-recap-cache/TaoBaoShanGou/icon.png.webp","publishedAt":"2026-12-18T08:30:57.000Z"},
     {"folder":"13 淘宝","product":"淘宝","category":"购物","cover":"1.png","expectedImages":15,"icon":"./assets/app-recap-cache/TaoBao/icon.png.webp","publishedAt":"2026-12-18T08:58:17.000Z"},
     {"folder":"14 bilibili","product":"哔哩哔哩","category":"娱乐","cover":"01-宝藏博物馆.png","expectedImages":15,"icon":"./assets/app-recap-cache/BiliBili/icon.jpeg.webp","publishedAt":"2026-12-19T09:16:36.000Z"},     {"folder":"15 Douyin","product":"抖音","category":"娱乐","cover":"DouYin_01.png","expectedImages":8,"icon":"./assets/app-recap-cache/DouYin/icon.png.webp","publishedAt":"2026-12-22T09:38:20.000Z"},{"folder":"16 行山记","product":"行山记","category":"健康健美","cover":"HikeMemo_01.png","expectedImages":12,"icon":"./assets/app-recap-cache/XingShanJi/icon.png.webp","publishedAt":"2026-12-23T08:07:59.000Z"},
-    {"folder":"15 Douyin","product":"抖音","category":"娱乐","cover":"DouYin_01.png","expectedImages":8,"icon":"./assets/app-recap-cache/DouYin/icon.png.webp","publishedAt":"2026-12-22T09:38:20.000Z"},{"folder":"16 行山记","product":"行山记","category":"健康健美","cover":"HikeMemo_01.png","expectedImages":12,"icon":"./assets/app-recap-cache/XingShanJi/icon.png.webp","publishedAt":"2026-12-23T08:07:59.000Z"},{"folder":"17 乐刻运动","product":"乐刻运动","category":"健康健美","cover":"1.jpg","expectedImages":12,"icon":"./assets/app-recap-cache/LeKeYunDong/icon.png.webp","publishedAt":"2026-12-24T09:01:00.000Z"}
+    {"folder":"15 Douyin","product":"抖音","category":"娱乐","cover":"DouYin_01.png","expectedImages":8,"icon":"./assets/app-recap-cache/DouYin/icon.png.webp","publishedAt":"2026-12-22T09:38:20.000Z"},{"folder":"16 行山记","product":"行山记","category":"健康健美","cover":"HikeMemo_01.png","expectedImages":12,"icon":"./assets/app-recap-cache/XingShanJi/icon.png.webp","publishedAt":"2026-12-23T08:07:59.000Z"},{"folder":"17 乐刻运动","product":"乐刻运动","category":"健康健美","cover":"1.jpg","expectedImages":12,"icon":"./assets/app-recap-cache/LeKeYunDong/icon.png.webp","publishedAt":"2026-12-24T09:01:00.000Z"},{"folder":"18 叮咚买菜","product":"叮咚买菜","category":"生活","cover":"1.png","expectedImages":7,"icon":"./assets/app-recap-cache/DingDongMaiCai/icon.png.webp","publishedAt":"2026-12-25T02:35:00.000Z"}
   ]
 }
