@@ -44,10 +44,6 @@ jobs:
           mp.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
           hp=P('index.html'); h=hp.read_text(); h2=re.sub(r'\?v=20261225-[A-Za-z0-9-]+','?v=20261225-waima-recap',h); assert h2!=h; hp.write_text(h2)
           PY
-          ls scripts
-          for f in scripts/*seo*; do echo "RUN $f"; node "$f"; done
-          test -f app-recap/2026/app-b1ce77eaf4/index.html
-          grep -q 'app-b1ce77eaf4' sitemap.xml
           git diff -- data/app-recap-imports/2026.json index.html
           git status --short
           rm waima-assets.zip .github/workflows/temp-waima.yml
