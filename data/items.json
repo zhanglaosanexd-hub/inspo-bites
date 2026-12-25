@@ -5433,10 +5433,10 @@
       "id": "app-recap-leke",
       "section": "app-recap",
       "layout": "app-recap",
-      "title": "乐刻",
+      "title": "乐刻运动",
       "description": "12 张 2025 年度回顾截图",
-      "author": "乐刻",
-      "appIcon": "./assets/app-recap-cache/LeKe/icon.jpeg.webp",
+      "author": "乐刻运动",
+      "appIcon": "./assets/app-recap-cache/LeKeYunDong/icon.png.webp",
       "source": "2025 App 年度回顾",
       "type": "健康健美",
       "tags": [
@@ -5460,7 +5460,7 @@
         }
       ],
       "size": "portrait",
-      "productName": "乐刻",
+      "productName": "乐刻运动",
       "coverWidth": 750,
       "coverHeight": 1626,
       "preview": "./assets/app-recap-archive/2025/app-recap-leke/31c1e51c494e593f5fe0.preview.webp",
