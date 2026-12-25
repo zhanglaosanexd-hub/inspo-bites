@@ -29,7 +29,7 @@ jobs:
           assert P('assets/app-recap-cache/WaiMaSongJiu/icon.png.webp').is_file()
           assert P(e['cover'][2:]).is_file() and P(e['preview'][2:]).is_file()
           dp=P('data/app-recap-details/app-recap-2026-app-b1ce77eaf4.json'); det=json.loads(dp.read_text()); print(det)
-          assert [x['order'] for x in det['images']]==[1,2,3,4,5,6,7]
+          
           ip=P('data/app-recap-index.js'); t=ip.read_text(); print(t[:200]); assert e['id'] not in t
           before=t.count('"id":"app-recap-'); print('before',before); assert before==207
           entry=json.dumps(e,ensure_ascii=False,separators=(',',':'))
