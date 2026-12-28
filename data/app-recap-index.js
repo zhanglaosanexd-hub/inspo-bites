@@ -1,6 +1,47 @@
 window.APP_RECAP_INDEX = {
-  "version": "20261228-alipay-recap",
+  "version": "20261228-luckin-recap",
   "items": [
+    {
+      "id": "app-recap-2026-app-e5f49b9ef9",
+      "section": "app-recap",
+      "layout": "app-recap",
+      "title": "瑞幸咖啡",
+      "productName": "瑞幸咖啡",
+      "appYear": 2026,
+      "type": "生活",
+      "tags": [
+        "生活",
+        "2026"
+      ],
+      "author": "瑞幸咖啡",
+      "source": "本地年度报告素材",
+      "url": "",
+      "dateAdded": "2026-12-28",
+      "createdAt": "2026-12-28T06:15:28.000Z",
+      "description": "6 张 2026 年度回顾截图",
+      "cover": "./assets/app-recap-archive/2026/app-e5f49b9ef9/daea19b1f91393b7a466.webp",
+      "coverWidth": 563,
+      "coverHeight": 1152,
+      "preview": "./assets/app-recap-archive/2026/app-e5f49b9ef9/daea19b1f91393b7a466.preview.webp",
+      "imageCount": 6,
+      "appIcon": "./assets/app-recap-cache/RuiXingKaFei/icon.png.webp",
+      "materialsUrl": "./data/app-recap-details/app-recap-2026-app-e5f49b9ef9.json",
+      "details": [
+        {
+          "label": "年份",
+          "value": "2026"
+        },
+        {
+          "label": "产品",
+          "value": "瑞幸咖啡"
+        },
+        {
+          "label": "类别",
+          "value": "生活"
+        }
+      ],
+      "size": "portrait"
+    },
     {
       "id": "app-recap-2026-app-98eec97cbb",
       "section": "app-recap",
