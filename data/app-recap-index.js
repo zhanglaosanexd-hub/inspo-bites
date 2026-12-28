@@ -1,6 +1,47 @@
 window.INSPO_APP_RECAP_INDEX = {
-  "version": "20261228-alipay-express-recap",
+  "version": "20261228-figma-recap",
   "items": [
+    {
+      "id": "app-recap-2026-app-2aec84257f",
+      "section": "app-recap",
+      "layout": "app-recap",
+      "title": "Figma",
+      "productName": "Figma",
+      "appYear": 2026,
+      "type": "设计",
+      "tags": [
+        "设计",
+        "2026"
+      ],
+      "author": "Figma",
+      "source": "本地年度报告素材",
+      "url": "",
+      "dateAdded": "2026-12-28",
+      "createdAt": "2026-12-28T08:27:21.000Z",
+      "description": "10 张 2026 年度回顾截图",
+      "cover": "./assets/app-recap-archive/2026/app-2aec84257f/cc7c438f541beb9c91af.webp",
+      "coverWidth": 563,
+      "coverHeight": 972,
+      "preview": "./assets/app-recap-archive/2026/app-2aec84257f/cc7c438f541beb9c91af.preview.webp",
+      "imageCount": 10,
+      "appIcon": "./assets/app-recap-cache/Figma/icon.png.webp",
+      "materialsUrl": "./data/app-recap-details/app-recap-2026-app-2aec84257f.json",
+      "details": [
+        {
+          "label": "年份",
+          "value": "2026"
+        },
+        {
+          "label": "产品",
+          "value": "Figma"
+        },
+        {
+          "label": "类别",
+          "value": "设计"
+        }
+      ],
+      "size": "portrait"
+    },
     {
       "id": "app-recap-2026-app-42164b5082",
       "section": "app-recap",
