@@ -1,6 +1,47 @@
 window.INSPO_APP_RECAP_INDEX = {
   "version": "20261228-figma-recap",
   "items": [
+        {
+            "id": "app-recap-2026-app-b61ac66412",
+            "section": "app-recap",
+            "layout": "app-recap",
+            "title": "顺丰",
+            "productName": "顺丰",
+            "appYear": 2026,
+            "type": "生活",
+            "tags": [
+                "生活",
+                "2026"
+            ],
+            "author": "顺丰",
+            "source": "本地年度报告素材",
+            "url": "",
+            "dateAdded": "2026-12-28",
+            "createdAt": "2026-12-28T09:06:46.000Z",
+            "description": "13 张 2026 年度回顾截图",
+            "cover": "./assets/app-recap-archive/2026/app-b61ac66412/e19eca0d3a3b01cdae4e.webp",
+            "coverWidth": 563,
+            "coverHeight": 1152,
+            "preview": "./assets/app-recap-archive/2026/app-b61ac66412/e19eca0d3a3b01cdae4e.preview.webp",
+            "imageCount": 13,
+            "appIcon": "./assets/app-recap-cache/ShunFeng/icon.png.webp",
+            "materialsUrl": "./data/app-recap-details/app-recap-2026-app-b61ac66412.json",
+            "details": [
+                {
+                    "label": "年份",
+                    "value": "2026"
+                },
+                {
+                    "label": "产品",
+                    "value": "顺丰"
+                },
+                {
+                    "label": "类别",
+                    "value": "生活"
+                }
+            ],
+            "size": "portrait"
+        },
     {
       "id": "app-recap-2026-app-2aec84257f",
       "section": "app-recap",
@@ -2903,7 +2944,7 @@ window.INSPO_APP_RECAP_INDEX = {
       "title": "顺丰",
       "description": "12 张 2025 年度回顾截图",
       "author": "顺丰",
-      "appIcon": "./assets/app-recap-cache/ShunFeng/icon.jpeg.webp",
+      "appIcon": "./assets/app-recap-cache/ShunFeng/icon.png.webp",
       "source": "2025 App 年度回顾",
       "type": "生活",
       "tags": [
@@ -5245,7 +5286,7 @@ window.INSPO_APP_RECAP_INDEX = {
       "coverHeight": 1560,
       "preview": "./assets/app-recap-archive/2023/app-4005e80ed2/76d7c5c826521de54b87.preview.webp",
       "imageCount": 17,
-      "appIcon": "./assets/app-recap-cache/ShunFeng/icon.jpeg.webp",
+      "appIcon": "./assets/app-recap-cache/ShunFeng/icon.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2023-app-4005e80ed2.json",
       "details": [
         {
@@ -7787,7 +7828,7 @@ window.INSPO_APP_RECAP_INDEX = {
       "coverHeight": 1280,
       "preview": "./assets/app-recap-archive/2022/app-4005e80ed2/6e3b42371eb6095d3e0c.preview.webp",
       "imageCount": 20,
-      "appIcon": "./assets/app-recap-cache/ShunFeng/icon.jpeg.webp",
+      "appIcon": "./assets/app-recap-cache/ShunFeng/icon.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2022-app-4005e80ed2.json",
       "details": [
         {
