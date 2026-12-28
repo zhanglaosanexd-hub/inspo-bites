@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "version": "20261225-waima-recap",
+  "version": "20261228-xiaoyuzhou-recap",
   "publishedAt": "2026-12-08T00:00:00.000Z",
   "products": [
     {
@@ -218,6 +218,15 @@
       "cover": "1.png",
       "expectedImages": 17,
       "icon": "./assets/app-recap-cache/HangLvZongHeng/icon.png.webp"
+    },
+    {
+      "folder": "27 小宇宙",
+      "product": "小宇宙",
+      "category": "娱乐",
+      "cover": "1.png",
+      "expectedImages": 17,
+      "icon": "./assets/app-recap-cache/XiaoYuZhou/icon-v2.png.webp",
+      "publishedAt": "2026-12-28T07:29:54.000Z"
     }
   ]
 }

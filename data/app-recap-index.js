@@ -1,6 +1,47 @@
 window.INSPO_APP_RECAP_INDEX = {
-  "version": "20261228-luckin-recap",
+  "version": "20261228-xiaoyuzhou-recap",
   "items": [
+    {
+      "id": "app-recap-2026-app-cc594a9c3a",
+      "section": "app-recap",
+      "layout": "app-recap",
+      "title": "小宇宙",
+      "productName": "小宇宙",
+      "appYear": 2026,
+      "type": "娱乐",
+      "tags": [
+        "娱乐",
+        "2026"
+      ],
+      "author": "小宇宙",
+      "source": "本地年度报告素材",
+      "url": "",
+      "dateAdded": "2026-12-28",
+      "createdAt": "2026-12-28T07:29:54.000Z",
+      "description": "17 张 2026 年度回顾截图",
+      "cover": "./assets/app-recap-archive/2026/app-cc594a9c3a/834c679aaf659f1cfb81.webp",
+      "coverWidth": 563,
+      "coverHeight": 1152,
+      "preview": "./assets/app-recap-archive/2026/app-cc594a9c3a/834c679aaf659f1cfb81.preview.webp",
+      "imageCount": 17,
+      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon-v2.png.webp",
+      "materialsUrl": "./data/app-recap-details/app-recap-2026-app-cc594a9c3a.json",
+      "details": [
+        {
+          "label": "年份",
+          "value": "2026"
+        },
+        {
+          "label": "产品",
+          "value": "小宇宙"
+        },
+        {
+          "label": "类别",
+          "value": "娱乐"
+        }
+      ],
+      "size": "portrait"
+    },
     {
       "id": "app-recap-2026-app-e5f49b9ef9",
       "section": "app-recap",
@@ -2998,7 +3039,7 @@ window.INSPO_APP_RECAP_INDEX = {
       "title": "小宇宙",
       "description": "16 张 2025 年度回顾截图",
       "author": "小宇宙",
-      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon-v2.png.webp",
       "source": "2025 App 年度回顾",
       "type": "娱乐",
       "tags": [
@@ -4179,7 +4220,7 @@ window.INSPO_APP_RECAP_INDEX = {
       "coverHeight": 1920,
       "preview": "./assets/app-recap-archive/2024/app-f805ff19b9/4c484d18f3d09bf29019.preview.webp",
       "imageCount": 29,
-      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2024-app-f805ff19b9.json",
       "details": [
         {
@@ -5942,7 +5983,7 @@ window.INSPO_APP_RECAP_INDEX = {
       "coverHeight": 1560,
       "preview": "./assets/app-recap-archive/2023/app-f805ff19b9/5f0dcf987c6d68b93d05.preview.webp",
       "imageCount": 17,
-      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2023-app-f805ff19b9.json",
       "details": [
         {
@@ -7131,7 +7172,7 @@ window.INSPO_APP_RECAP_INDEX = {
       "coverHeight": 1280,
       "preview": "./assets/app-recap-archive/2022/app-f805ff19b9/b8fbcb6aefd4d7dba1a6.preview.webp",
       "imageCount": 24,
-      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/XiaoYuZhou/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2022-app-f805ff19b9.json",
       "details": [
         {
