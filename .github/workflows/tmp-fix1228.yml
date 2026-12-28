@@ -2,36 +2,52 @@ name: tmp-fix1228
 on: {push: {paths: ['.github/workflows/tmp-fix1228.yml']}}
 permissions: {contents: write}
 jobs:
-  diag:
+  fix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - name: Diagnose shared scripts
+      - name: Repair data syntax
         run: |
           python3 - <<'PY'
-          import subprocess, json, re, os, glob
-          files=['script.js','app-recap-products.js','motion.js','data/app-recap-media.js','data/app-recap-index.js','data/inspiration-media.js','data/app-recap-icons.js','data/media-config.js','data/content.js','data/changelog.js','data/motion.js']
-          for f in files:
-              r=subprocess.run(['node','--check',f],capture_output=True,text=True)
-              print('CHECK',f,r.returncode,(r.stderr or '')[:2000])
-          for f in ['data/items.json','data/en.json','data/sections.json']:
+          import subprocess, json, re, os
+          def check_bytes(b,name):
+              open('/tmp/x.js','wb').write(b)
+              r=subprocess.run(['node','--check','/tmp/x.js'],capture_output=True,text=True)
+              return r.returncode
+          for f in ['data/content.js','data/changelog.js']:
+              for c in ['f42d303^','f42d303','9746391','cff69ac','b0cf2f8','HEAD']:
+                  b=subprocess.run(['git','show',c+':'+f],capture_output=True).stdout
+                  print('HISTORY',f,c,check_bytes(b,f),len(b))
+              s=open(f,encoding='utf-8',errors='replace').read()
+              print('FILE',f,'len',len(s),'head',repr(s[:120]),'tail',repr(s[-120:]))
+              print('CTRL',[(i,hex(ord(ch)),repr(s[max(0,i-60):i+60])) for i,ch in enumerate(s) if ord(ch)<32 and ch not in '\n\r\t'][:20])
+              print('REPLACEMENT',s.count('\ufffd'))
+              payload=s.split('=',1)[1].strip()
+              if payload.endswith(';'): payload=payload[:-1]
               try:
-                  d=json.load(open(f)); print('JSON OK',f,type(d),len(d) if hasattr(d,'__len__') else '')
-                  if isinstance(d,dict): print(' keys',list(d)[:10])
-              except Exception as e: print('JSON ERR',f,e)
-          print('IMPORTS',re.findall(r"from\s+['\"]([^'\"]+)",open('script.js').read()))
-          print('INDEX SCRIPTS',re.findall(r'<script[^>]+src="([^"]+)"',open('index.html').read()))
-          for c in ['f42d303','9746391','cff69ac','b0cf2f8']:
-              print('COMMIT',c)
-              print(subprocess.run(['git','show','--stat','--oneline',c,'--','script.js','index.html','data/content.js','data/items.json','data/app-recap-index.js','data/app-recap-media.js','data/app-recap-icons.js','app-recap-products.js','data/motion.js','motion.js'],capture_output=True,text=True).stdout)
+                  d=json.loads(payload,strict=False)
+                  print('JSON PAYLOAD OK',f,type(d),len(d))
+                  prefix=s.split('=',1)[0]+'= '
+                  open(f,'w',encoding='utf-8').write(prefix+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')
+              except Exception as e:
+                  print('JSON PAYLOAD ERR',f,e)
+                  pos=getattr(e,'pos',0); print('CTX',repr(payload[max(0,pos-200):pos+200]))
+          idx=open('index.html',encoding='utf-8').read()
+          idx=re.sub(r'(data/(?:content|changelog)\.js\?v=)[^"\']+',r'\g<1>20261228-fix1',idx)
+          open('index.html','w',encoding='utf-8').write(idx)
+          for f in ['data/content.js','data/changelog.js','script.js']:
+              r=subprocess.run(['node','--check',f],capture_output=True,text=True); print('AFTER CHECK',f,r.returncode,r.stderr[:500])
           PY
           node - <<'JS'
-          const fs=require('fs'),vm=require('vm');
-          const ctx={window:{},console}; ctx.globalThis=ctx.window; vm.createContext(ctx);
-          for(const f of ['data/app-recap-media.js','data/app-recap-index.js','data/inspiration-media.js','data/app-recap-icons.js','data/media-config.js','data/content.js','data/changelog.js','data/motion.js']){
-            try{vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});console.log('EVAL OK',f,Object.keys(ctx.window))}catch(e){console.log('EVAL ERR',f,e.stack)}
-          }
-          const d=ctx.window.INSPO_STATIC_DATA; console.log('STATIC keys',d&&Object.keys(d));
-          try{console.log('sections type',typeof d.sections,Array.isArray(d.sections)); const s=d.sections.sections||d.sections; const items=d.sections.items||d.items; console.log('sections',s.map(x=>x.id)); const cnt={}; for(const i of items)cnt[i.section]=(cnt[i.section]||0)+1; console.log('item counts',cnt,'total',items.length)}catch(e){console.log('STATIC ERR',e.stack)}
+          const fs=require('fs'),vm=require('vm');const ctx={window:{},console};vm.createContext(ctx);
+          for(const f of ['data/app-recap-media.js','data/app-recap-index.js','data/inspiration-media.js','data/app-recap-icons.js','data/media-config.js','data/content.js','data/changelog.js','data/motion.js']){try{vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});console.log('EVAL OK',f)}catch(e){console.log('EVAL ERR',f,e.message)}}
+          const d=ctx.window.INSPO_STATIC_DATA;const items=(d.sections&&d.sections.items)||d.items||[];const cnt={};for(const i of items)cnt[i.section]=(cnt[i.section]||0)+1;console.log('COUNTS',cnt,items.length);
           JS
+          git config user.name github-actions
+          git config user.email actions@github.com
+          rm .github/workflows/tmp-fix1228.yml
+          git add -A
+          git diff --cached --stat
+          git commit -m 'fix: repair data/content.js and changelog.js syntax breaking all tabs' || echo 'nothing to commit'
+          git push
