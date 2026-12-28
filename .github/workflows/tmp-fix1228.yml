@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - name: Repair cff69ac damage
+      - name: Repair cff69ac damage v2
         run: |
           python3 - <<'PY'
           import subprocess, json, re, glob
@@ -18,7 +18,7 @@ jobs:
           def parse(s):
               p=s.split('=',1)[1].strip().rstrip(';'); return json.loads(p)
           s=open('data/content.js',encoding='utf-8').read()
-          s2,n=pat.subn(r'\1",',s); print('FIXED OCCURRENCES',n)
+          s2,n=pat.subn(r'\1","',s); print('FIXED OCCURRENCES',n)
           d=parse(s2)
           old=parse(subprocess.run(['git','show','9746391:data/content.js'],capture_output=True,text=True).stdout)
           def items(x): return (x.get('sections') or {}).get('items') or x.get('items') or []
