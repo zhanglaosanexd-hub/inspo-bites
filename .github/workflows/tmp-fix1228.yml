@@ -7,36 +7,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - name: Repair cff69ac damage v2
+      - name: Repair cff69ac damage v3
         run: |
           python3 - <<'PY'
-          import subprocess, json, re, glob
+          import subprocess, re
           pat=re.compile(r'("[A-Za-z]+":")(?=[A-Za-z]+":)')
-          for f in glob.glob('data/*.js')+glob.glob('data/*.json')+['script.js','index.html','app-recap-products.js']:
-              s=open(f,encoding='utf-8',errors='ignore').read(); m=pat.findall(s)
-              if m: print('BROKEN PATTERN',f,len(m),m[:10])
-          def parse(s):
-              p=s.split('=',1)[1].strip().rstrip(';'); return json.loads(p)
           s=open('data/content.js',encoding='utf-8').read()
-          s2,n=pat.subn(r'\1","',s); print('FIXED OCCURRENCES',n)
-          d=parse(s2)
-          old=parse(subprocess.run(['git','show','9746391:data/content.js'],capture_output=True,text=True).stdout)
-          def items(x): return (x.get('sections') or {}).get('items') or x.get('items') or []
-          oldmap={i.get('id'):i for i in items(old)}
-          for i in items(d):
-              o=oldmap.get(i.get('id'),{})
-              for k in ['cover','preview','appIcon','icon']:
-                  if i.get(k)=='' and o.get(k):
-                      v=o[k].replace('DouYin/icon.png.webp','DouYin/icon-v2.png.webp').replace('DouYinSouSuo/icon.png.webp','DouYinSouSuo/icon-v2.png.webp')
-                      print('RESTORE',i.get('id'),k,v); i[k]=v
-          open('data/content.js','w',encoding='utf-8').write('window.INSPO_STATIC_DATA = '+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';\n')
-          cnt={}
-          for i in items(d): cnt[i.get('section')]=cnt.get(i.get('section'),0)+1
-          print('COUNTS',cnt,len(items(d)))
-          print('CHANGELOG REPR',repr(open('data/changelog.js',encoding='utf-8').read()))
+          s,n=pat.subn(r'\1","',s); print('FIXED',n)
+          old=subprocess.run(['git','show','9746391:data/content.js'],capture_output=True,text=True).stdout
+          for key,nxt,val in re.findall(r'"(\w+)":"","(\w+)":(\d+)',s):
+              m=re.search(r'"'+key+r'":"([^"]*)","'+nxt+r'":'+val,old)
+              print('CANDIDATE',key,nxt,val,m.group(1) if m else None)
+              if m:
+                  v=m.group(1).replace('DouYin/icon.png.webp','DouYin/icon-v2.png.webp').replace('DouYinSouSuo/icon.png.webp','DouYinSouSuo/icon-v2.png.webp')
+                  s=s.replace('"'+key+'":"","'+nxt+'":'+val,'"'+key+'":"'+v+'","'+nxt+'":'+val,1)
+          open('data/content.js','w',encoding='utf-8').write(s)
           idx=open('index.html',encoding='utf-8').read()
           idx=re.sub(r'(data/content\.js\?v=)[^"\']+',r'\g<1>20261228-fix1',idx)
           open('index.html','w',encoding='utf-8').write(idx)
+          print('CHANGELOG',repr(open('data/changelog.js',encoding='utf-8').read()))
           PY
           node --check data/content.js && echo CONTENT_SYNTAX_OK
           git config user.name github-actions
