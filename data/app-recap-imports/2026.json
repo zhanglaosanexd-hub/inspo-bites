@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "version": "20261228-weread-recap",
+  "version": "20261228-alipay-express-recap",
   "publishedAt": "2026-12-08T00:00:00.000Z",
   "products": [
     {
@@ -236,6 +236,15 @@
       "expectedImages": 12,
       "icon": "./assets/app-recap-cache/WeiXinDuShu/icon-v2.png.webp",
       "publishedAt": "2026-12-28T08:04:23.000Z"
+    },
+    {
+      "folder": "29 支付宝我的快递",
+      "product": "支付宝快递",
+      "category": "生活",
+      "cover": "1.png",
+      "expectedImages": 12,
+      "icon": "./assets/app-recap-cache/ZhiFuBaoKuaiDi/icon.jpg.webp",
+      "publishedAt": "2026-12-28T08:05:13.000Z"
     }
   ]
 }

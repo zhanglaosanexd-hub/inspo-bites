@@ -1,6 +1,47 @@
 window.INSPO_APP_RECAP_INDEX = {
-  "version": "20261228-weread-recap",
+  "version": "20261228-alipay-express-recap",
   "items": [
+    {
+      "id": "app-recap-2026-app-42164b5082",
+      "section": "app-recap",
+      "layout": "app-recap",
+      "title": "支付宝快递",
+      "productName": "支付宝快递",
+      "appYear": 2026,
+      "type": "生活",
+      "tags": [
+        "生活",
+        "2026"
+      ],
+      "author": "支付宝快递",
+      "source": "本地年度报告素材",
+      "url": "",
+      "dateAdded": "2026-12-28",
+      "createdAt": "2026-12-28T08:05:13.000Z",
+      "description": "12 张 2026 年度回顾截图",
+      "cover": "./assets/app-recap-archive/2026/app-42164b5082/526c8b208cf219604786.webp",
+      "coverWidth": 563,
+      "coverHeight": 1152,
+      "preview": "./assets/app-recap-archive/2026/app-42164b5082/526c8b208cf219604786.preview.webp",
+      "imageCount": 12,
+      "appIcon": "./assets/app-recap-cache/ZhiFuBaoKuaiDi/icon.jpg.webp",
+      "materialsUrl": "./data/app-recap-details/app-recap-2026-app-42164b5082.json",
+      "details": [
+        {
+          "label": "年份",
+          "value": "2026"
+        },
+        {
+          "label": "产品",
+          "value": "支付宝快递"
+        },
+        {
+          "label": "类别",
+          "value": "生活"
+        }
+      ],
+      "size": "portrait"
+    },
     {
       "id": "app-recap-2026-app-3d1ec2b1f5",
       "section": "app-recap",
