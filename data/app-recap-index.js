@@ -1,6 +1,47 @@
 window.INSPO_APP_RECAP_INDEX = {
-  "version": "20261228-xiaoyuzhou-recap",
+  "version": "20261228-weread-recap",
   "items": [
+    {
+      "id": "app-recap-2026-app-3d1ec2b1f5",
+      "section": "app-recap",
+      "layout": "app-recap",
+      "title": "微信读书",
+      "productName": "微信读书",
+      "appYear": 2026,
+      "type": "图书",
+      "tags": [
+        "图书",
+        "2026"
+      ],
+      "author": "微信读书",
+      "source": "本地年度报告素材",
+      "url": "",
+      "dateAdded": "2026-12-28",
+      "createdAt": "2026-12-28T08:04:23.000Z",
+      "description": "12 张 2026 年度回顾截图",
+      "cover": "./assets/app-recap-archive/2026/app-3d1ec2b1f5/23492c08982caab4bbd1.webp",
+      "coverWidth": 563,
+      "coverHeight": 1152,
+      "preview": "./assets/app-recap-archive/2026/app-3d1ec2b1f5/23492c08982caab4bbd1.preview.webp",
+      "imageCount": 12,
+      "appIcon": "./assets/app-recap-cache/WeiXinDuShu/icon-v2.png.webp",
+      "materialsUrl": "./data/app-recap-details/app-recap-2026-app-3d1ec2b1f5.json",
+      "details": [
+        {
+          "label": "年份",
+          "value": "2026"
+        },
+        {
+          "label": "产品",
+          "value": "微信读书"
+        },
+        {
+          "label": "类别",
+          "value": "图书"
+        }
+      ],
+      "size": "portrait"
+    },
     {
       "id": "app-recap-2026-app-cc594a9c3a",
       "section": "app-recap",
