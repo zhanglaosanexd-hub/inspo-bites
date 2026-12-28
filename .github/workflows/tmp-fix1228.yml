@@ -1,0 +1,37 @@
+name: tmp-fix1228
+on: {push: {paths: ['.github/workflows/tmp-fix1228.yml']}}
+permissions: {contents: write}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Diagnose shared scripts
+        run: |
+          python3 - <<'PY'
+          import subprocess, json, re, os, glob
+          files=['script.js','app-recap-products.js','motion.js','data/app-recap-media.js','data/app-recap-index.js','data/inspiration-media.js','data/app-recap-icons.js','data/media-config.js','data/content.js','data/changelog.js','data/motion.js']
+          for f in files:
+              r=subprocess.run(['node','--check',f],capture_output=True,text=True)
+              print('CHECK',f,r.returncode,(r.stderr or '')[:2000])
+          for f in ['data/items.json','data/en.json','data/sections.json']:
+              try:
+                  d=json.load(open(f)); print('JSON OK',f,type(d),len(d) if hasattr(d,'__len__') else '')
+                  if isinstance(d,dict): print(' keys',list(d)[:10])
+              except Exception as e: print('JSON ERR',f,e)
+          print('IMPORTS',re.findall(r"from\s+['\"]([^'\"]+)",open('script.js').read()))
+          print('INDEX SCRIPTS',re.findall(r'<script[^>]+src="([^"]+)"',open('index.html').read()))
+          for c in ['f42d303','9746391','cff69ac','b0cf2f8']:
+              print('COMMIT',c)
+              print(subprocess.run(['git','show','--stat','--oneline',c,'--','script.js','index.html','data/content.js','data/items.json','data/app-recap-index.js','data/app-recap-media.js','data/app-recap-icons.js','app-recap-products.js','data/motion.js','motion.js'],capture_output=True,text=True).stdout)
+          PY
+          node - <<'JS'
+          const fs=require('fs'),vm=require('vm');
+          const ctx={window:{},console}; ctx.globalThis=ctx.window; vm.createContext(ctx);
+          for(const f of ['data/app-recap-media.js','data/app-recap-index.js','data/inspiration-media.js','data/app-recap-icons.js','data/media-config.js','data/content.js','data/changelog.js','data/motion.js']){
+            try{vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});console.log('EVAL OK',f,Object.keys(ctx.window))}catch(e){console.log('EVAL ERR',f,e.stack)}
+          }
+          const d=ctx.window.INSPO_STATIC_DATA; console.log('STATIC keys',d&&Object.keys(d));
+          try{console.log('sections type',typeof d.sections,Array.isArray(d.sections)); const s=d.sections.sections||d.sections; const items=d.sections.items||d.items; console.log('sections',s.map(x=>x.id)); const cnt={}; for(const i of items)cnt[i.section]=(cnt[i.section]||0)+1; console.log('item counts',cnt,'total',items.length)}catch(e){console.log('STATIC ERR',e.stack)}
+          JS
