@@ -1,6 +1,47 @@
 window.INSPO_APP_RECAP_INDEX = {
   "version": "20261228-figma-recap",
   "items": [
+    {
+      "id": "app-recap-2026-app-8ef15f9d77",
+      "section": "app-recap",
+      "layout": "app-recap",
+      "title": "携程旅行",
+      "productName": "携程旅行",
+      "appYear": 2026,
+      "type": "旅游",
+      "tags": [
+        "旅游",
+        "2026"
+      ],
+      "author": "携程旅行",
+      "source": "本地年度报告素材",
+      "url": "",
+      "dateAdded": "2026-12-28",
+      "createdAt": "2026-12-28T09:56:51.000Z",
+      "description": "14 张 2026 年度回顾截图",
+      "cover": "./assets/app-recap-archive/2026/app-8ef15f9d77/d687a75162a981a4e9b4.webp",
+      "coverWidth": 563,
+      "coverHeight": 1152,
+      "preview": "./assets/app-recap-archive/2026/app-8ef15f9d77/d687a75162a981a4e9b4.preview.webp",
+      "imageCount": 14,
+      "appIcon": "./assets/app-recap-cache/XieChengLvXing/icon-v2.png.webp",
+      "materialsUrl": "./data/app-recap-details/app-recap-2026-app-8ef15f9d77.json",
+      "details": [
+        {
+          "label": "年份",
+          "value": "2026"
+        },
+        {
+          "label": "产品",
+          "value": "携程旅行"
+        },
+        {
+          "label": "类别",
+          "value": "旅游"
+        }
+      ],
+      "size": "portrait"
+    },
         {
             "id": "app-recap-2026-app-b61ac66412",
             "section": "app-recap",
@@ -1831,10 +1872,10 @@ window.INSPO_APP_RECAP_INDEX = {
       "id": "app-recap-xiechenglvxing",
       "section": "app-recap",
       "layout": "app-recap",
-      "title": "携程旅游",
+      "title": "携程旅行",
       "description": "8 张 2025 年度回顾截图",
-      "author": "携程旅游",
-      "appIcon": "./assets/app-recap-cache/XieChengLvXing/icon.png.webp",
+      "author": "携程旅行",
+      "appIcon": "./assets/app-recap-cache/XieChengLvXing/icon-v2.png.webp",
       "source": "2025 App 年度回顾",
       "type": "旅游",
       "tags": [
@@ -1858,7 +1899,7 @@ window.INSPO_APP_RECAP_INDEX = {
         }
       ],
       "size": "portrait",
-      "productName": "携程旅游",
+      "productName": "携程旅行",
       "coverWidth": 750,
       "coverHeight": 1624,
       "preview": "./assets/app-recap-archive/2025/app-recap-xiechenglvxing/6f7c4e5cf0d5d06e80d9.preview.webp",
@@ -4630,7 +4671,7 @@ window.INSPO_APP_RECAP_INDEX = {
       "coverHeight": 1564,
       "preview": "./assets/app-recap-archive/2024/app-fe4c4ddefc/c425f90f609c65222511.preview.webp",
       "imageCount": 22,
-      "appIcon": "",
+      "appIcon": "./assets/app-recap-cache/XieChengLvXing/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2024-app-fe4c4ddefc.json",
       "details": [
         {
