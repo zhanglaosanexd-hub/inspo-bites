@@ -5214,7 +5214,7 @@
       "title": "抖音搜索",
       "description": "10 张 2025 年度回顾截图",
       "author": "抖音搜索",
-      "appIcon": "./assets/app-recap-cache/DouYinSouSuo/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/DouYin/icon-v2.png.webp",
       "source": "2025 App 年度回顾",
       "type": "娱乐",
       "tags": [
@@ -6897,7 +6897,7 @@
       "coverHeight": 1560,
       "preview": "./assets/app-recap-archive/2024/app-d077d0b18e/456733696f336c5c43de.preview.webp",
       "imageCount": 47,
-      "appIcon": "./assets/app-recap-cache/DouYinSouSuo/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/DouYin/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2024-app-d077d0b18e.json",
       "details": [
         {
@@ -7881,7 +7881,7 @@
       "coverHeight": 1560,
       "preview": "./assets/app-recap-archive/2023/app-d077d0b18e/34ae81c488c0cb42c0a1.preview.webp",
       "imageCount": 43,
-      "appIcon": "./assets/app-recap-cache/DouYinSouSuo/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/DouYin/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2023-app-d077d0b18e.json",
       "details": [
         {
@@ -7999,10 +7999,10 @@
       "dateAdded": "2023-12-31",
       "createdAt": "2023-12-31T00:00:00.000Z",
       "description": "26 张 2023 年度回顾截图",
-      "cover": "./assets/app-recap-archive/2023/app-bc0b7d4766/53f60f3ce2763a836ce9.webp",
+      "cover": 
       "coverWidth": 720,
       "coverHeight": 1560,
-      "preview": "./assets/app-recap-archive/2023/app-bc0b7d4766/53f60f3ce2763a836ce9.preview.webp",
+      "preview": 
       "imageCount": 26,
       "appIcon": "",
       "materialsUrl": "./data/app-recap-details/app-recap-2023-app-bc0b7d4766.json",
@@ -9562,7 +9562,7 @@
       "coverHeight": 1280,
       "preview": "./assets/app-recap-archive/2022/app-d077d0b18e/43d00a836c9787e97e5f.preview.webp",
       "imageCount": 14,
-      "appIcon": "./assets/app-recap-cache/DouYinSouSuo/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/DouYin/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2022-app-d077d0b18e.json",
       "details": [
         {

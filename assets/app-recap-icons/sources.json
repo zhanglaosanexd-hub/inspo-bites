@@ -240,14 +240,14 @@
     },
     {
       "product": "站酷",
-      "iconUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d6/db/91/d6db9141-8563-0d21-438b-98367a07aa0b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+      "iconUrl": "assets/app-recap-cache/ZhanKu/icon-v2.png.webp",
       "sourceUrl": "https://apps.apple.com/cn/app/zcool%E7%AB%99%E9%85%B7-%E8%AE%BE%E8%AE%A1%E5%B8%88%E8%B5%9A%E9%92%B1-%E6%89%BE%E7%81%B5%E6%84%9F-%E7%9C%8B%E8%B5%84%E8%AE%AF%E7%A4%BE%E5%8C%BA/id1014933300?uo=4",
       "sourceKind": "Apple App Store official catalog",
       "storeName": "ZCOOL站酷 - 设计师赚钱、找灵感、看资讯社区",
       "developer": "北京站酷网络科技有限公司",
       "bundleId": "com.zcool.ZCoolCommunity",
       "trackId": 1014933300,
-      "file": "./assets/app-recap-icons/app-bc0b7d4766.webp",
+      "file": "assets/app-recap-cache/ZhanKu/icon-v2.png.webp",
       "width": 128,
       "height": 128,
       "bytes": 1574

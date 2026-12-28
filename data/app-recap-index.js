@@ -3974,7 +3974,7 @@ window.APP_RECAP_INDEX = {
       "coverHeight": 1560,
       "preview": "./assets/app-recap-archive/2024/app-d077d0b18e/456733696f336c5c43de.preview.webp",
       "imageCount": 47,
-      "appIcon": "./assets/app-recap-cache/DouYinSouSuo/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/DouYin/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2024-app-d077d0b18e.json",
       "details": [
         {
@@ -4958,7 +4958,7 @@ window.APP_RECAP_INDEX = {
       "coverHeight": 1560,
       "preview": "./assets/app-recap-archive/2023/app-d077d0b18e/34ae81c488c0cb42c0a1.preview.webp",
       "imageCount": 43,
-      "appIcon": "./assets/app-recap-cache/DouYinSouSuo/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/DouYin/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2023-app-d077d0b18e.json",
       "details": [
         {
@@ -5080,8 +5080,8 @@ window.APP_RECAP_INDEX = {
       "coverWidth": 720,
       "coverHeight": 1560,
       "preview": "./assets/app-recap-archive/2023/app-bc0b7d4766/53f60f3ce2763a836ce9.preview.webp",
-      "imageCount": 26,
-      "appIcon": "",
+      "imageCount": 20,
+      "appIcon": "./assets/app-recap-cache/ZhanKu/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2023-app-bc0b7d4766.json",
       "details": [
         {
@@ -6639,7 +6639,7 @@ window.APP_RECAP_INDEX = {
       "coverHeight": 1280,
       "preview": "./assets/app-recap-archive/2022/app-d077d0b18e/43d00a836c9787e97e5f.preview.webp",
       "imageCount": 14,
-      "appIcon": "./assets/app-recap-cache/DouYinSouSuo/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/DouYin/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2022-app-d077d0b18e.json",
       "details": [
         {
