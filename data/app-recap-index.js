@@ -1,4 +1,4 @@
-window.APP_RECAP_INDEX = {
+window.INSPO_APP_RECAP_INDEX = {
   "version": "20261228-luckin-recap",
   "items": [
     {
