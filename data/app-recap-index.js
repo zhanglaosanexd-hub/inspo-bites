@@ -434,7 +434,7 @@ window.APP_RECAP_INDEX = {
       "coverHeight": 1220,
       "preview": "./assets/app-recap-archive/2026/app-220ec8c07b/45a8270bd7f692748345.preview.webp",
       "imageCount": 8,
-      "appIcon": "./assets/app-recap-cache/DouYin/icon.png.webp",
+      "appIcon": "./assets/app-recap-cache/DouYin/icon-v2.png.webp",
       "materialsUrl": "./data/app-recap-details/app-recap-2026-app-220ec8c07b.json",
       "details": [
         {
